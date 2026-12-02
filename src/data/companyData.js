@@ -21,6 +21,8 @@ export const COMPANY_INFO = {
     "https://wa.me/923363925950?text=Hi%20HTM%20AI%20Automation!%20I%20want%20to%20automate%20my%20business%20workflows.",
   whatsappUrl2:
     "https://wa.me/923141151571?text=Hi%20HTM%20AI%20Automation!%20I%20want%20to%20automate%20my%20business%20workflows.",
+  instagramUrl: "https://www.instagram.com/htmaiautomation/",
+  instagramHandle: "@htmaiautomation",
   email: "htm69404@gmail.com",
   address: "International & Global Operations",
   city: "Global Hub",

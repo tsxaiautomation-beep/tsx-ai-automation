@@ -680,6 +680,7 @@ export function buildSchemaGraph(pathname = '/') {
         },
       ],
       sameAs: [
+        'https://www.instagram.com/htmaiautomation/',
         'https://wa.me/923363925950',
         'https://wa.me/923141151571',
       ],

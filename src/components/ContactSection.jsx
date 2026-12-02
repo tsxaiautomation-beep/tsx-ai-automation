@@ -220,6 +220,20 @@ export function ContactSection({ onOpenModal }) {
             </svg>
             <span>Global &amp; International Operations 🌍</span>
           </span>
+
+          <a
+            href={COMPANY_INFO.instagramUrl}
+            target="_blank"
+            rel="noreferrer"
+            style={{ color: '#D1D5DB', display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EC4899" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            <span>Instagram: {COMPANY_INFO.instagramHandle}</span>
+          </a>
         </div>
 
         {/* Both numbers WhatsApp note & Fast Email info */}
@@ -550,6 +564,25 @@ export function FooterSection({ onNavigate }) {
               </div>
             </a>
 
+            {/* Instagram */}
+            <a
+              href={COMPANY_INFO.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: '#D1D5DB', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}
+              onMouseEnter={e => e.currentTarget.style.color = '#F472B6'}
+              onMouseLeave={e => e.currentTarget.style.color = '#D1D5DB'}
+            >
+              <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'rgba(236,72,153,0.14)', border: '1px solid rgba(236,72,153,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F472B6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </div>
+              <span>Instagram: {COMPANY_INFO.instagramHandle}</span>
+            </a>
+
             {/* Location */}
             <div style={{ color: '#9CA3AF', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -570,6 +603,10 @@ export function FooterSection({ onNavigate }) {
         <span>© {new Date().getUTCFullYear()} HTM AI Automation. All rights reserved.</span>
         <span style={{ opacity: 0.4 }}>|</span>
         <span>Global Operations 🌍</span>
+        <span style={{ opacity: 0.4 }}>|</span>
+        <a href={COMPANY_INFO.instagramUrl} target="_blank" rel="noreferrer" style={{ color: '#9CA3AF', textDecoration: 'none' }} onMouseEnter={e => e.currentTarget.style.color = '#F472B6'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
+          Instagram ({COMPANY_INFO.instagramHandle})
+        </a>
         <span style={{ opacity: 0.4 }}>|</span>
         <a href={`mailto:${COMPANY_INFO.email}`} style={{ color: '#6B7280', textDecoration: 'none' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#6B7280'}>
           {COMPANY_INFO.email}

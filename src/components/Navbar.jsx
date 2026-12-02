@@ -413,6 +413,30 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
               ✉️ htm69404@gmail.com
               <span style={{ fontSize: '11px', background: '#EF4444', color: '#fff', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>Fast Reply</span>
             </a>
+            <a
+              href={COMPANY_INFO.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                width: '100%',
+                background: 'rgba(236, 72, 153, 0.1)',
+                border: '1px solid rgba(236, 72, 153, 0.35)',
+                color: '#FFFFFF',
+                padding: '12px',
+                borderRadius: '12px',
+                fontWeight: 600,
+                fontSize: '13.5px',
+                textAlign: 'center',
+                boxSizing: 'border-box',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                textDecoration: 'none',
+              }}
+            >
+              📸 Instagram: {COMPANY_INFO.instagramHandle}
+            </a>
           </div>
         </div>
       )}
