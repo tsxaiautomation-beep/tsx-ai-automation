@@ -100,7 +100,7 @@ export function AnnouncementBar({ onOpenModal }) {
   );
 }
 
-export function Navbar({ onOpenModal }) {
+export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -112,8 +112,26 @@ export function Navbar({ onOpenModal }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleNav = (e, to) => {
+    setMobileMenuOpen(false);
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(to);
+    }
+  };
+
+  const navItems = [
+    { label: 'AI Chatbots', href: '/ai-chatbots/' },
+    { label: 'WhatsApp AI', href: '/whatsapp-chatbot/' },
+    { label: 'Voice AI', href: '/ai-voice-agents/' },
+    { label: 'Automation', href: '/workflow-automation/' },
+    { label: 'Web AI', href: '/ai-web-development/' },
+    { label: 'Industries', href: '/industries/' },
+    { label: 'Pricing', href: '/pricing/' },
+  ];
+
   return (
-    <nav style={{
+    <nav aria-label="Main navigation" style={{
       position: 'relative',
       zIndex: 40,
       background: isScrolled ? 'rgba(7, 5, 11, 0.96)' : 'rgba(8, 7, 12, 0.92)',
@@ -134,7 +152,7 @@ export function Navbar({ onOpenModal }) {
         gap: '16px',
       }}>
         {/* Logo with Real HTM AI Automation Emblem */}
-        <a href="#top" style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#FFFFFF' }}>
+        <a href="/" onClick={(e) => handleNav(e, '/')} style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#FFFFFF', flexShrink: 0 }}>
           <div style={{
             position: 'relative',
             width: '44px',
@@ -150,8 +168,11 @@ export function Navbar({ onOpenModal }) {
             background: '#050408',
           }}>
             <img
-              src="/htm-logo.png"
+              src="/htm-logo-sm.png"
               alt="HTM AI Automation Logo"
+              width="44"
+              height="44"
+              decoding="async"
               style={{ width: '100%', height: '100%', objectFit: 'contain' }}
             />
           </div>
@@ -171,39 +192,29 @@ export function Navbar({ onOpenModal }) {
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex" style={{ alignItems: 'center', gap: '28px', fontSize: '14px', color: '#9CA3AF', fontWeight: 500, fontFamily: "'Inter', sans-serif" }}>
-          <a
-            href="#services"
-            style={{ transition: 'color 0.2s' }}
-            onMouseEnter={e => e.currentTarget.style.color = '#FFFFFF'}
-            onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}
-          >
-            Services
-          </a>
-          <a
-            href="#compare"
-            style={{ transition: 'color 0.2s' }}
-            onMouseEnter={e => e.currentTarget.style.color = '#FFFFFF'}
-            onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}
-          >
-            Why Automate
-          </a>
-          <a
-            href="#process"
-            style={{ transition: 'color 0.2s' }}
-            onMouseEnter={e => e.currentTarget.style.color = '#FFFFFF'}
-            onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}
-          >
-            How It Works
-          </a>
-          <a
-            href="#faq"
-            style={{ transition: 'color 0.2s' }}
-            onMouseEnter={e => e.currentTarget.style.color = '#FFFFFF'}
-            onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}
-          >
-            FAQ
-          </a>
+        <div className="hidden lg:flex" style={{ alignItems: 'center', gap: '18px', fontSize: '13.5px', color: '#9CA3AF', fontWeight: 500, fontFamily: "'Inter', sans-serif" }}>
+          {navItems.map((item) => {
+            const isActive = currentPath === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleNav(e, item.href)}
+                style={{
+                  color: isActive ? '#FFFFFF' : '#9CA3AF',
+                  fontWeight: isActive ? 700 : 500,
+                  borderBottom: isActive ? '2px solid #EF4444' : '2px solid transparent',
+                  paddingBottom: '2px',
+                  transition: 'color 0.2s',
+                  whiteSpace: 'nowrap',
+                }}
+                onMouseEnter={e => e.currentTarget.style.color = '#FFFFFF'}
+                onMouseLeave={e => e.currentTarget.style.color = isActive ? '#FFFFFF' : '#9CA3AF'}
+              >
+                {item.label}
+              </a>
+            );
+          })}
 
           <a
             href={COMPANY_INFO.whatsappUrl}
@@ -220,6 +231,7 @@ export function Navbar({ onOpenModal }) {
               background: 'rgba(255, 255, 255, 0.04)',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               transition: 'all 0.2s',
+              whiteSpace: 'nowrap',
             }}
             onMouseEnter={e => {
               e.currentTarget.style.background = 'rgba(34, 197, 94, 0.12)';
@@ -231,7 +243,7 @@ export function Navbar({ onOpenModal }) {
             }}
           >
             <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#22C55E', boxShadow: '0 0 8px #22C55E' }} />
-            <span>WhatsApp Us</span>
+            <span>WhatsApp</span>
           </a>
 
           <button
@@ -240,14 +252,15 @@ export function Navbar({ onOpenModal }) {
               background: 'linear-gradient(135deg, #EF4444, #B91C1C)',
               boxShadow: '0 8px 24px rgba(220, 38, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25)',
               color: '#FFFFFF',
-              padding: '11px 22px',
+              padding: '10px 18px',
               borderRadius: '12px',
               fontWeight: 700,
-              fontSize: '14px',
+              fontSize: '13.5px',
               border: 'none',
               cursor: 'pointer',
               fontFamily: "'Inter', sans-serif",
               transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+              whiteSpace: 'nowrap',
             }}
             onMouseEnter={e => {
               e.currentTarget.style.transform = 'translateY(-2px)';
@@ -265,7 +278,7 @@ export function Navbar({ onOpenModal }) {
         {/* Mobile Hamburger Toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden"
+          className="lg:hidden"
           style={{
             background: 'rgba(255, 255, 255, 0.05)',
             border: '1px solid rgba(255, 255, 255, 0.15)',
@@ -276,6 +289,7 @@ export function Navbar({ onOpenModal }) {
             cursor: 'pointer',
           }}
           aria-label="Toggle navigation"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? '✕' : '☰'}
         </button>
@@ -289,12 +303,21 @@ export function Navbar({ onOpenModal }) {
           padding: '20px 24px 28px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '16px',
-        }} className="md:hidden">
-          <a href="#services" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', color: '#E5E7EB', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>Services</a>
-          <a href="#compare" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', color: '#E5E7EB', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>Why Automate</a>
-          <a href="#process" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', color: '#E5E7EB', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>How It Works</a>
-          <a href="#faq" onClick={() => setMobileMenuOpen(false)} style={{ fontSize: '15px', color: '#E5E7EB', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>FAQ</a>
+          gap: '12px',
+        }} className="lg:hidden">
+          <a href="/" onClick={(e) => handleNav(e, '/')} style={{ fontSize: '15px', color: '#E5E7EB', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>Home Overview</a>
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => handleNav(e, item.href)}
+              style={{ fontSize: '15px', color: currentPath === item.href ? '#FCA5A5' : '#E5E7EB', fontWeight: currentPath === item.href ? 700 : 500, padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a href="/ai-email-marketing/" onClick={(e) => handleNav(e, '/ai-email-marketing/')} style={{ fontSize: '15px', color: '#E5E7EB', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>Email Outreach AI</a>
+          <a href="/#faq" onClick={(e) => handleNav(e, '/#faq')} style={{ fontSize: '15px', color: '#E5E7EB', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>FAQ</a>
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '8px' }}>
             <button

@@ -1,0 +1,23 @@
+{
+  "name": "HTM AI Automation",
+  "short_name": "HTM AI",
+  "description": "Global AI Automation Agency building custom AI chatbots, WhatsApp Business API bots, AI voice agents, n8n workflows, CRM integrations, and high-speed websites.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050508",
+  "theme_color": "#EF4444",
+  "icons": [
+    {
+      "src": "/htm-logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/htm-logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

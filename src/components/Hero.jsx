@@ -104,7 +104,7 @@ const AUTOMATIONS = [
   },
 ];
 
-export function Hero({ onOpenModal }) {
+export function Hero({ onOpenModal, onNavigate }) {
   const [selectedAutoIndex, setSelectedAutoIndex] = useState(0);
   const [isSimulating, setIsSimulating] = useState(false);
   const [activeStepIndex, setActiveStepIndex] = useState(-1);
@@ -158,7 +158,7 @@ export function Hero({ onOpenModal }) {
   const metric3Val = currentAuto.baseMetrics.metric3.value + (delta > 0 ? 1 : 0);
 
   return (
-    <div id="top" style={{ position: 'relative', overflow: 'hidden' }}>
+    <section id="top" aria-labelledby="hero-heading" style={{ position: 'relative', overflow: 'hidden' }}>
       {/* Background Grids & Glows in Cyber Red & Dark Black */}
       <div style={{
         position: 'absolute',
@@ -247,31 +247,31 @@ export function Hero({ onOpenModal }) {
         </div>
 
         {/* Headline */}
-        <h1 style={{
+        <h1 id="hero-heading" style={{
           margin: '22px auto 0',
-          maxWidth: '960px',
+          maxWidth: '980px',
           fontFamily: "'Plus Jakarta Sans', sans-serif",
           fontWeight: 800,
-          fontSize: 'clamp(32px, 5.5vw, 68px)',
+          fontSize: 'clamp(32px, 5.2vw, 64px)',
           lineHeight: 1.1,
           letterSpacing: '-0.035em',
           padding: '0 4px',
           color: '#FFFFFF',
         }}>
-          Put your business on <span className="anim-shimmer">AI autopilot</span>
+          AI Automation Agency: Put your business on <span className="anim-shimmer">AI autopilot</span>
         </h1>
 
         {/* Subtitle */}
         <p style={{
           margin: '18px auto 0',
-          maxWidth: '700px',
+          maxWidth: '760px',
           fontFamily: "'Plus Jakarta Sans', sans-serif",
           fontSize: 'clamp(15px, 1.8vw, 18px)',
           lineHeight: 1.65,
           color: '#9CA3AF',
           padding: '0 8px',
         }}>
-          <strong style={{ color: '#FFFFFF', fontWeight: 600 }}>Smarter Solutions. A Smarter Tomorrow.</strong> We engineer custom AI agents, automated sales pipelines, and intelligent cloud systems that reply to customers, capture leads, and scale your operations 24/7.
+          <strong style={{ color: '#FFFFFF', fontWeight: 600 }}>Smarter Solutions. A Smarter Tomorrow.</strong> We build custom AI chatbots, official WhatsApp Business API bots, human-sounding AI voice agents, n8n/CRM workflows, and AI-powered websites for businesses in Pakistan and worldwide.
         </p>
 
         {/* Action Buttons */}
@@ -382,8 +382,15 @@ export function Hero({ onOpenModal }) {
             };
 
             return (
-              <div
+              <a
                 key={idx}
+                href={pillar.href || '#services'}
+                onClick={(e) => {
+                  if (onNavigate && pillar.href) {
+                    e.preventDefault();
+                    onNavigate(pillar.href);
+                  }
+                }}
                 style={{
                   background: 'linear-gradient(145deg, rgba(18, 15, 26, 0.85) 0%, rgba(10, 8, 15, 0.95) 100%)',
                   border: '1px solid rgba(239, 68, 68, 0.24)',
@@ -396,7 +403,9 @@ export function Hero({ onOpenModal }) {
                   boxShadow: '0 12px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06)',
                   backdropFilter: 'blur(12px)',
                   transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                  cursor: 'default',
+                  cursor: 'pointer',
+                  textDecoration: 'none',
+                  color: '#FFFFFF',
                 }}
                 onMouseEnter={e => {
                   e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.6)';
@@ -431,7 +440,7 @@ export function Hero({ onOpenModal }) {
                     {pillar.desc}
                   </div>
                 </div>
-              </div>
+              </a>
             );
           })}
         </div>
@@ -1202,6 +1211,6 @@ export function Hero({ onOpenModal }) {
         </div>
 
       </div>
-    </div>
+    </section>
   );
 }

@@ -18,7 +18,7 @@ export function BeforeAfter() {
   ];
 
   return (
-    <div id="compare" style={{
+    <section id="compare" aria-labelledby="compare-heading" style={{
       maxWidth: '1240px',
       margin: '0 auto',
       padding: 'clamp(56px, 8vw, 96px) 20px',
@@ -48,7 +48,7 @@ export function BeforeAfter() {
           WHY AUTOMATE WITH HTM AI Automation
           <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#EF4444', boxShadow: '0 0 10px #EF4444' }} />
         </div>
-        <h2 style={{
+        <h2 id="compare-heading" style={{
           margin: 0,
           fontFamily: "'Plus Jakarta Sans', sans-serif",
           fontWeight: 800,
@@ -145,11 +145,11 @@ export function BeforeAfter() {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-export function ServicesSection() {
+export function ServicesSection({ onNavigate }) {
   const cardStyle = {
     background: 'linear-gradient(145deg, rgba(16, 14, 24, 0.88) 0%, rgba(9, 8, 14, 0.96) 100%)',
     border: '1px solid rgba(239, 68, 68, 0.22)',
@@ -176,7 +176,7 @@ export function ServicesSection() {
   };
 
   return (
-    <div id="services" style={{ position: 'relative', borderTop: '1px solid rgba(239,68,68,0.15)' }}>
+    <section id="services" aria-labelledby="services-heading" style={{ position: 'relative', borderTop: '1px solid rgba(239,68,68,0.15)' }}>
       {/* Dynamic Keyframe Animations for Showcase Elements */}
       <style>{`
         @keyframes htmTypingBounce {
@@ -245,7 +245,7 @@ export function ServicesSection() {
             COMPLETE AI AUTOMATION SUITE
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#EF4444', boxShadow: '0 0 10px #EF4444' }} />
           </div>
-          <h2 style={{
+          <h2 id="services-heading" style={{
             margin: 0,
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             fontWeight: 800,
@@ -1117,7 +1117,59 @@ export function ServicesSection() {
           </div>
 
         </div>
+
+        {/* Dedicated SEO Solution Guides Directory */}
+        <div style={{
+          marginTop: '36px',
+          background: 'rgba(255,255,255,0.025)',
+          border: '1px solid rgba(239,68,68,0.22)',
+          borderRadius: '22px',
+          padding: '24px 26px',
+        }}>
+          <div style={{ fontSize: '11.5px', fontWeight: 800, color: '#FCA5A5', letterSpacing: '1.6px', textTransform: 'uppercase', marginBottom: '14px' }}>
+            Explore Detailed AI Automation Service Guides
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+            {[
+              { title: 'Custom AI Chatbot Development', href: '/ai-chatbots/' },
+              { title: 'Official WhatsApp Business API Bots', href: '/whatsapp-chatbot/' },
+              { title: '24/7 AI Voice Agents & Receptionists', href: '/ai-voice-agents/' },
+              { title: 'n8n, Make & CRM Workflow Automation', href: '/workflow-automation/' },
+              { title: 'AI-Powered Websites & E-Commerce', href: '/ai-web-development/' },
+              { title: 'AI Cold Email & Sales Funnels', href: '/ai-email-marketing/' },
+              { title: 'Restaurant, Clinic & Real Estate Bots', href: '/industries/' },
+              { title: 'AI Chatbot Cost & ROI Breakdown', href: '/pricing/' },
+            ].map((guide) => (
+              <a
+                key={guide.href}
+                href={guide.href}
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate(guide.href);
+                  }
+                }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px',
+                  padding: '11px 14px',
+                  borderRadius: '12px',
+                  background: 'rgba(239,68,68,0.06)',
+                  border: '1px solid rgba(239,68,68,0.25)',
+                  color: '#F3F4F6',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                }}
+              >
+                <span>{guide.title}</span>
+                <span style={{ color: '#EF4444' }}>→</span>
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

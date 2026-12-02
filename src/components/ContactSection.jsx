@@ -50,7 +50,7 @@ export function ContactSection({ onOpenModal }) {
   };
 
   return (
-    <div id="contact" style={{ position: 'relative', padding: '96px 20px', boxSizing: 'border-box' }}>
+    <section id="contact" aria-labelledby="contact-heading" style={{ position: 'relative', padding: '96px 20px', boxSizing: 'border-box' }}>
       {/* Background Radial Glow */}
       <div style={{
         position: 'absolute',
@@ -99,7 +99,7 @@ export function ContactSection({ onOpenModal }) {
           Your Partner in Digital Transformation
         </div>
 
-        <h2 style={{
+        <h2 id="contact-heading" style={{
           margin: 0,
           fontFamily: "'Plus Jakarta Sans', sans-serif",
           fontWeight: 800,
@@ -377,13 +377,20 @@ export function ContactSection({ onOpenModal }) {
           )}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-export function FooterSection() {
+export function FooterSection({ onNavigate }) {
+  const handleNav = (e, to) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(to);
+    }
+  };
+
   return (
-    <div style={{ borderTop: '1px solid rgba(239,68,68,0.15)', background: '#050508' }}>
+    <footer style={{ borderTop: '1px solid rgba(239,68,68,0.15)', background: '#050508', paddingBottom: '28px' }}>
       <div style={{
         maxWidth: '1240px',
         margin: '0 auto',
@@ -391,15 +398,19 @@ export function FooterSection() {
         boxSizing: 'border-box',
         display: 'flex',
         flexWrap: 'wrap',
-        alignItems: 'center',
+        alignItems: 'flex-start',
         justifyContent: 'space-between',
-        gap: '24px',
+        gap: '28px',
       }}>
         {/* Brand */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <img
-            src="/htm-logo.png"
+            src="/htm-logo-sm.png"
             alt="HTM AI Automation Logo"
+            width="42"
+            height="42"
+            loading="lazy"
+            decoding="async"
             style={{
               width: '42px',
               height: '42px',
@@ -421,50 +432,53 @@ export function FooterSection() {
           </div>
         </div>
 
-        {/* Column 2: Services */}
+        {/* Column 2: AI Solutions (SEO Internal Links) */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#FFFFFF', letterSpacing: '0.3px', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-            Services
-          </h4>
+          <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#FFFFFF', letterSpacing: '0.3px', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            AI Solutions
+          </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13.5px' }}>
-            <a href="#services" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
-              AI Chatbots &amp; Voice Agents
+            <a href="/ai-chatbots/" onClick={(e) => handleNav(e, '/ai-chatbots/')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
+              Custom AI Chatbots
             </a>
-            <a href="#services" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
-              Workflow Automation
+            <a href="/whatsapp-chatbot/" onClick={(e) => handleNav(e, '/whatsapp-chatbot/')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
+              WhatsApp Business API Bots
             </a>
-            <a href="#services" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
-              AI Integrations &amp; APIs
+            <a href="/ai-voice-agents/" onClick={(e) => handleNav(e, '/ai-voice-agents/')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
+              AI Voice Agents &amp; Receptionists
             </a>
-            <a href="#services" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
-              Custom AI Solutions
+            <a href="/workflow-automation/" onClick={(e) => handleNav(e, '/workflow-automation/')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
+              n8n, Make &amp; CRM Automation
             </a>
-            <a href="#services" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
+            <a href="/ai-web-development/" onClick={(e) => handleNav(e, '/ai-web-development/')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
+              AI Websites &amp; E-Commerce
+            </a>
+            <a href="/ai-email-marketing/" onClick={(e) => handleNav(e, '/ai-email-marketing/')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
               AI Email Marketing &amp; Outreach
-            </a>
-            <a href="#services" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
-              All Business ERP &amp; Operations
             </a>
           </div>
         </div>
 
         {/* Column 3: Quick Links */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#FFFFFF', letterSpacing: '0.3px', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-            Quick Links
-          </h4>
+          <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#FFFFFF', letterSpacing: '0.3px', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+            Company &amp; Guides
+          </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13.5px' }}>
-            <a href="#why" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
-              Why HTM AI Automation
+            <a href="/" onClick={(e) => handleNav(e, '/')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
+              Agency Overview
             </a>
-            <a href="#compare" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
-              Before &amp; After Comparison
+            <a href="/industries/" onClick={(e) => handleNav(e, '/industries/')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
+              Industry AI Solutions
             </a>
-            <a href="#process" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
-              How It Works (4 Steps)
+            <a href="/pricing/" onClick={(e) => handleNav(e, '/pricing/')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
+              Pricing, Cost &amp; ROI Guide
             </a>
-            <a href="#faq" style={{ color: '#9CA3AF', textDecoration: 'none', transition: 'color 0.2s ease' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
-              FAQ &amp; Pricing
+            <a href="/#case-studies" onClick={(e) => handleNav(e, '/#case-studies')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
+              Client Case Studies
+            </a>
+            <a href="/#faq" onClick={(e) => handleNav(e, '/#faq')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
+              FAQ &amp; Timelines
             </a>
             <a href={COMPANY_INFO.whatsappUrl} target="_blank" rel="noreferrer" style={{ color: '#4ADE80', fontWeight: 700, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span>● Direct WhatsApp Chat</span>
@@ -472,11 +486,11 @@ export function FooterSection() {
           </div>
         </div>
 
-        {/* Column 4: Contact Us (Both Numbers + Email) */}
+        {/* Column 4: Contact Us */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#FFFFFF', letterSpacing: '0.3px', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+          <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: '#FFFFFF', letterSpacing: '0.3px', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             Contact Us
-          </h4>
+          </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13.5px' }}>
             {/* Primary WhatsApp */}
             <a
@@ -553,7 +567,7 @@ export function FooterSection() {
 
       {/* Copyright */}
       <div style={{ fontSize: '13px', color: '#6B7280', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px 20px', alignItems: 'center' }}>
-        <span>© {new Date().getFullYear()} HTM AI Automation. All rights reserved.</span>
+        <span>© {new Date().getUTCFullYear()} HTM AI Automation. All rights reserved.</span>
         <span style={{ opacity: 0.4 }}>|</span>
         <span>Global Operations 🌍</span>
         <span style={{ opacity: 0.4 }}>|</span>
@@ -561,6 +575,6 @@ export function FooterSection() {
           {COMPANY_INFO.email}
         </a>
       </div>
-    </div>
+    </footer>
   );
 }

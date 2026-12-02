@@ -131,9 +131,21 @@ app.get('/api/leads', (req, res) => {
 // Serve static frontend if dist exists
 const distDir = path.join(__dirname, 'dist');
 if (fs.existsSync(distDir)) {
-  app.use(express.static(distDir));
+  app.use('/assets', express.static(path.join(distDir, 'assets'), {
+    maxAge: '1y',
+    immutable: true,
+  }));
+  app.use(express.static(distDir, {
+    extensions: ['html'],
+    maxAge: '1h',
+  }));
   app.get('*', (req, res) => {
-    res.sendFile(path.join(distDir, 'index.html'));
+    const cleanPath = req.path.replace(/^\/|\/$/g, '');
+    const candidate = cleanPath ? path.join(distDir, cleanPath, 'index.html') : path.join(distDir, 'index.html');
+    if (fs.existsSync(candidate)) {
+      return res.sendFile(candidate);
+    }
+    return res.sendFile(path.join(distDir, 'index.html'));
   });
 }
 

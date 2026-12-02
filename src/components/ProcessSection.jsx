@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { FAQS } from '../data/companyData';
 
 export function ProcessSection() {
   const steps = [
@@ -29,7 +30,7 @@ export function ProcessSection() {
   ];
 
   return (
-    <div id="process" style={{ borderTop: '1px solid rgba(239,68,68,0.15)', background: '#07060A' }}>
+    <section id="process" aria-labelledby="process-heading" style={{ borderTop: '1px solid rgba(239,68,68,0.15)', background: '#07060A' }}>
       <div style={{
         maxWidth: '1240px',
         margin: '0 auto',
@@ -60,7 +61,7 @@ export function ProcessSection() {
             HOW IT WORKS
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#EF4444', boxShadow: '0 0 10px #EF4444' }} />
           </div>
-          <h2 style={{
+          <h2 id="process-heading" style={{
             margin: 0,
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             fontWeight: 800,
@@ -156,11 +157,11 @@ export function ProcessSection() {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-export function WhySection() {
+export function WhySection({ onNavigate }) {
   const industries = [
     'Restaurants',
     'Clinics & Hospitals',
@@ -213,7 +214,7 @@ export function WhySection() {
   ];
 
   return (
-    <div id="why" style={{ position: 'relative', borderTop: '1px solid rgba(239,68,68,0.15)', background: '#050508' }}>
+    <section id="why" aria-labelledby="why-heading" style={{ position: 'relative', borderTop: '1px solid rgba(239,68,68,0.15)', background: '#050508' }}>
       <div style={{
         position: 'absolute',
         left: '-250px',
@@ -250,7 +251,7 @@ export function WhySection() {
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#EF4444', boxShadow: '0 0 10px #EF4444' }} />
             WHY HTM AI Automation
           </div>
-          <h2 style={{
+          <h2 id="why-heading" style={{
             margin: 0,
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             fontWeight: 800,
@@ -271,8 +272,15 @@ export function WhySection() {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               {industries.map((ind) => (
-                <span
+                <a
                   key={ind}
+                  href="/industries/"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate('/industries/');
+                    }
+                  }}
                   style={{
                     border: '1px solid rgba(239,68,68,0.25)',
                     background: 'rgba(239,68,68,0.06)',
@@ -294,7 +302,7 @@ export function WhySection() {
                   }}
                 >
                   {ind}
-                </span>
+                </a>
               ))}
             </div>
           </div>
@@ -353,32 +361,15 @@ export function WhySection() {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-export function FaqSection() {
-  const faqs = [
-    {
-      q: 'Do I or my team need any technical coding skills?',
-      a: 'Absolutely not. HTM AI Automation builds and configures everything turnkey. We provide an intuitive dashboard and train your team on how to manage everyday tasks with zero code.',
-    },
-    {
-      q: 'Which platforms and tools can HTM AI Automation connect with?',
-      a: 'We integrate with WhatsApp Business API, Gmail/Outlook, HubSpot, Salesforce, Google Sheets, Shopify, Stripe, Slack, custom SQL databases, and internal REST APIs.',
-    },
-    {
-      q: 'How fast can our company go live with an automation?',
-      a: 'Quick automated pipelines (e.g. WhatsApp Auto-responder + CRM Lead capture) launch in 3–5 business days. Full enterprise multi-agent workflows usually take 1–2 weeks.',
-    },
-    {
-      q: 'What happens if our business needs to expand or modify workflows later?',
-      a: 'HTM AI Automation provides continuous post-launch support and SLA guarantees. As your traffic, team, or processes evolve, we adapt and expand your automations immediately.',
-    },
-  ];
+export function FaqSection({ onNavigate }) {
+  const [openIndex, setOpenIndex] = useState(-1);
 
   return (
-    <div id="faq" style={{ borderTop: '1px solid rgba(239,68,68,0.15)', background: '#07060A' }}>
+    <section id="faq" aria-labelledby="faq-heading" style={{ borderTop: '1px solid rgba(239,68,68,0.15)', background: '#07060A' }}>
       <div style={{
         maxWidth: '1240px',
         margin: '0 auto',
@@ -406,10 +397,10 @@ export function FaqSection() {
             fontFamily: "'Plus Jakarta Sans', sans-serif",
           }}>
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#EF4444', boxShadow: '0 0 10px #EF4444' }} />
-            FAQ
+            FAQ &amp; AUTOMATION GUIDE
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#EF4444', boxShadow: '0 0 10px #EF4444' }} />
           </div>
-          <h2 style={{
+          <h2 id="faq-heading" style={{
             margin: 0,
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             fontWeight: 800,
@@ -420,49 +411,66 @@ export function FaqSection() {
           }}>
             Frequently Asked <span style={{ background: 'linear-gradient(180deg,#FFFFFF,#EF4444)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>Questions</span>
           </h2>
+          <p style={{ margin: 0, fontSize: 'clamp(14px, 1.8vw, 16.5px)', color: '#9CA3AF', lineHeight: 1.65 }}>
+            Answers about AI chatbots, WhatsApp Business API bots, AI voice agents, n8n workflows, cost guides, and global deployment.{' '}
+            <a
+              href="/pricing/"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('/pricing/');
+                }
+              }}
+              style={{ color: '#FCA5A5', fontWeight: 700, textDecoration: 'underline' }}
+            >
+              See Cost &amp; ROI Guide →
+            </a>
+          </p>
         </div>
 
         <div style={{
           marginTop: '48px',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
           gap: '20px',
         }}>
-          {faqs.map((f, idx) => (
-            <div
-              key={idx}
+          {FAQS.map((f, idx) => (
+            <article
+              key={f.question}
+              onClick={() => setOpenIndex(openIndex === idx ? -1 : idx)}
               style={{
                 background: 'linear-gradient(145deg, rgba(16, 14, 24, 0.85) 0%, rgba(9, 8, 14, 0.95) 100%)',
-                border: '1px solid rgba(239,68,68,0.22)',
+                border: openIndex === idx ? '1px solid rgba(239, 68, 68, 0.55)' : '1px solid rgba(239,68,68,0.22)',
                 borderRadius: '22px',
                 padding: '28px',
                 boxSizing: 'border-box',
                 boxShadow: '0 16px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06)',
                 backdropFilter: 'blur(16px)',
                 transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+                cursor: 'pointer',
               }}
               onMouseEnter={e => {
                 e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.55)';
                 e.currentTarget.style.transform = 'translateY(-3px)';
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'rgba(239, 68, 68, 0.22)';
+                e.currentTarget.style.borderColor = openIndex === idx ? 'rgba(239, 68, 68, 0.55)' : 'rgba(239, 68, 68, 0.22)';
                 e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#EF4444', boxShadow: '0 0 8px #EF4444', marginTop: '8px', flexShrink: 0 }} />
-                <h3 style={{ margin: 0, fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '18px', color: '#FFFFFF', letterSpacing: '-0.3px', lineHeight: 1.35 }}>
-                  {f.q}
+                <h3 style={{ margin: 0, fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '17.5px', color: '#FFFFFF', letterSpacing: '-0.3px', lineHeight: 1.35 }}>
+                  {f.question}
                 </h3>
               </div>
-              <p style={{ margin: '14px 0 0 18px', fontSize: '14.5px', lineHeight: 1.65, color: '#9CA3AF', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                {f.a}
+              <p style={{ margin: '14px 0 0 18px', fontSize: '14.5px', lineHeight: 1.65, color: '#D1D5DB', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                {f.answer}
               </p>
-            </div>
+            </article>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

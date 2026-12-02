@@ -166,8 +166,11 @@ export default function AiChatWidget({ onOpenModal }) {
                 boxShadow: '0 0 14px rgba(239, 68, 68, 0.25)',
               }}>
                 <img
-                  src="/htm-logo.png"
+                  src="/htm-logo-sm.png"
                   alt="HTM AI Automation Logo"
+                  width="50"
+                  height="50"
+                  decoding="async"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -258,8 +261,11 @@ export default function AiChatWidget({ onOpenModal }) {
                   }}
                 >
                   <img
-                    src="/htm-logo.png"
+                    src="/htm-logo-sm.png"
                     alt="HTM AI Automation"
+                    width="42"
+                    height="42"
+                    decoding="async"
                     style={{
                       width: '100%',
                       height: '100%',

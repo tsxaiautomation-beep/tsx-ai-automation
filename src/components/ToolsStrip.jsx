@@ -121,7 +121,7 @@ export function NumbersBand() {
 /* ══════════════════════════════════════════════
    WE SERVE GLOBAL & INTERNATIONAL INDUSTRIES BAND
 ══════════════════════════════════════════════ */
-export function IndustriesBand() {
+export function IndustriesBand({ onNavigate }) {
   const industries = [
     {
       name: 'Restaurants',
@@ -214,19 +214,39 @@ export function IndustriesBand() {
 
         {/* Section Header */}
         <div style={{
-          fontSize: '11px',
-          fontWeight: 800,
-          color: '#9CA3AF',
-          letterSpacing: '2.5px',
-          textTransform: 'uppercase',
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
-          marginBottom: '18px',
           display: 'flex',
+          flexWrap: 'wrap',
           alignItems: 'center',
-          gap: '8px',
+          justifyContent: 'space-between',
+          gap: '10px',
+          marginBottom: '18px',
         }}>
-          <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#EF4444', boxShadow: '0 0 8px #EF4444' }} />
-          WE SERVE TOP GLOBAL & INTERNATIONAL INDUSTRIES:
+          <div style={{
+            fontSize: '11px',
+            fontWeight: 800,
+            color: '#9CA3AF',
+            letterSpacing: '2.5px',
+            textTransform: 'uppercase',
+            fontFamily: "'Plus Jakarta Sans',sans-serif",
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+          }}>
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#EF4444', boxShadow: '0 0 8px #EF4444' }} />
+            WE SERVE TOP GLOBAL &amp; INTERNATIONAL INDUSTRIES:
+          </div>
+          <a
+            href="/industries/"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('/industries/');
+              }
+            }}
+            style={{ fontSize: '12.5px', fontWeight: 700, color: '#FCA5A5' }}
+          >
+            Explore Industry Solutions →
+          </a>
         </div>
 
         {/* Pills Flex */}
@@ -494,7 +514,7 @@ export function HubDiagram() {
 
           {/* Central Logo Disk */}
           <circle cx="500" cy="270" r="82" fill="#000000" stroke="#DC2626" strokeWidth="2.5" />
-          <image href="/htm-logo.png" x="420" y="190" width="160" height="160" clipPath="url(#desk-logo-clip)" preserveAspectRatio="xMidYMid meet" />
+          <image href="/htm-logo-sm.png" x="420" y="190" width="160" height="160" clipPath="url(#desk-logo-clip)" preserveAspectRatio="xMidYMid meet" />
           <circle cx="500" cy="270" r="82" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="1.2" />
           <circle cx="500" cy="270" r="82" fill="none" stroke="#EF4444" strokeWidth="2" strokeOpacity="0.8" />
 
@@ -711,7 +731,7 @@ export function HubDiagram() {
 
           {/* Central Logo Disk */}
           <circle cx="195" cy="280" r="44" fill="#000000" stroke="#DC2626" strokeWidth="2" />
-          <image href="/htm-logo.png" x="151" y="236" width="88" height="88" clipPath="url(#mob-logo-clip)" preserveAspectRatio="xMidYMid meet" />
+          <image href="/htm-logo-sm.png" x="151" y="236" width="88" height="88" clipPath="url(#mob-logo-clip)" preserveAspectRatio="xMidYMid meet" />
           <circle cx="195" cy="280" r="44" fill="none" stroke="#EF4444" strokeWidth="1.5" strokeOpacity="0.75" />
 
           {/* ══════════════════════════════════════

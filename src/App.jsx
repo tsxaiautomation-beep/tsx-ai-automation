@@ -1,20 +1,83 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import SparklingStarsCanvas from './components/SparklingStarsCanvas';
 import { AnnouncementBar, Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ToolsStrip, NumbersBand, IndustriesBand, HubDiagram } from './components/ToolsStrip';
 import { BeforeAfter, ServicesSection } from './components/ServicesSection';
+import { CaseStudiesAndTestimonials } from './components/CaseStudiesAndTestimonials';
 import { ProcessSection, WhySection, FaqSection } from './components/ProcessSection';
+import { ServiceDetailPage } from './components/ServiceDetailPage';
 import { ContactSection, FooterSection } from './components/ContactSection';
 import { ConsultationModal, MobileBottomBar } from './components/ConsultationModal';
 import AiChatWidget from './components/AiChatWidget';
+import { getRouteConfig, normalizePath, buildSchemaGraph, SITE_URL } from './data/seoPages';
 
-export default function App() {
+export default function App({ initialPath = '/' }) {
+  const [currentPath, setCurrentPath] = useState(() => normalizePath(initialPath));
   const [modalOpen, setModalOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
+  const route = getRouteConfig(currentPath);
+
   const handleOpenModal = () => setModalOpen(true);
   const handleCloseModal = () => setModalOpen(false);
+
+  const navigate = useCallback((to) => {
+    if (typeof window === 'undefined') return;
+    const [rawPath, hashPart] = to.split('#');
+    const targetPath = normalizePath(rawPath || '/');
+
+    if (targetPath !== currentPath) {
+      window.history.pushState({}, '', targetPath + (hashPart ? `#${hashPart}` : ''));
+      setCurrentPath(targetPath);
+    } else if (hashPart) {
+      window.history.pushState({}, '', `${targetPath}#${hashPart}`);
+    }
+
+    if (hashPart) {
+      setTimeout(() => {
+        const el = document.getElementById(hashPart);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [currentPath]);
+
+  // Listen to browser Back / Forward buttons
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Keep <head> SEO tags synchronized when navigating between routes on client
+  useEffect(() => {
+    const canonicalUrl = `${SITE_URL}${route.path}`;
+    document.title = route.title;
+
+    const setMeta = (selector, attrName, attrVal) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attrName, attrVal);
+    };
+
+    setMeta('meta[name="description"]', 'content', route.description);
+    setMeta('meta[name="keywords"]', 'content', route.keywords);
+    setMeta('link[rel="canonical"]', 'href', canonicalUrl);
+    setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+    setMeta('meta[property="og:title"]', 'content', route.title);
+    setMeta('meta[property="og:description"]', 'content', route.description);
+    setMeta('meta[name="twitter:url"]', 'content', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', 'content', route.title);
+    setMeta('meta[name="twitter:description"]', 'content', route.description);
+
+    const schemaScript = document.getElementById('seo-schema');
+    if (schemaScript) {
+      schemaScript.textContent = JSON.stringify(buildSchemaGraph(route.path));
+    }
+  }, [route]);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 500);
@@ -48,21 +111,32 @@ export default function App() {
         boxSizing: 'border-box',
       }}>
         <AnnouncementBar onOpenModal={handleOpenModal} />
-        <Navbar onOpenModal={handleOpenModal} />
+        <Navbar onOpenModal={handleOpenModal} onNavigate={navigate} currentPath={route.path} />
       </header>
 
-      <Hero onOpenModal={handleOpenModal} />
-      <ToolsStrip />
-      <NumbersBand />
-      <IndustriesBand />
-      <HubDiagram />
-      <BeforeAfter />
-      <ServicesSection />
-      <ProcessSection />
-      <WhySection />
-      <FaqSection />
-      <ContactSection onOpenModal={handleOpenModal} />
-      <FooterSection />
+      <main id="main-content">
+        {route.id === 'home' ? (
+          <>
+            <Hero onOpenModal={handleOpenModal} onNavigate={navigate} />
+            <ToolsStrip />
+            <NumbersBand />
+            <IndustriesBand onNavigate={navigate} />
+            <HubDiagram />
+            <BeforeAfter />
+            <ServicesSection onNavigate={navigate} />
+            <CaseStudiesAndTestimonials onOpenModal={handleOpenModal} onNavigate={navigate} />
+            <ProcessSection />
+            <WhySection onNavigate={navigate} />
+            <FaqSection onNavigate={navigate} />
+          </>
+        ) : (
+          <ServiceDetailPage route={route} onOpenModal={handleOpenModal} onNavigate={navigate} />
+        )}
+
+        <ContactSection onOpenModal={handleOpenModal} />
+      </main>
+
+      <FooterSection onNavigate={navigate} />
 
       {/* MOBILE BOTTOM ACTION BAR */}
       <MobileBottomBar onOpenModal={handleOpenModal} />
