@@ -271,7 +271,7 @@ export function Hero({ onOpenModal, onNavigate }) {
           color: '#9CA3AF',
           padding: '0 8px',
         }}>
-          <strong style={{ color: '#FFFFFF', fontWeight: 600 }}>Smarter Solutions. A Smarter Tomorrow.</strong> We build custom AI chatbots, official WhatsApp Business API bots, human-sounding AI voice agents, n8n/CRM workflows, and AI-powered websites for businesses in Pakistan and worldwide.
+          <strong style={{ color: '#FFFFFF', fontWeight: 600 }}>Smarter Solutions. A Smarter Tomorrow.</strong> We deliver custom AI automation services—AI chatbots, official WhatsApp Business API bots, AI voice agents, n8n/CRM workflows, and AI-powered websites for businesses in Pakistan and worldwide.
         </p>
 
         {/* Action Buttons */}

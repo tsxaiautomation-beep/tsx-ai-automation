@@ -16,9 +16,9 @@ export const SEO_ROUTES = [
     shortLabel: 'Overview',
     priority: '1.0',
     changefreq: 'weekly',
-    title: 'HTM AI Automation | Global AI Agency, Chatbots & Voice AI',
+    title: 'HTM AI Automation — AI Automation Agency, Chatbots & Web AI',
     description:
-      'HTM AI Automation builds custom AI chatbots, WhatsApp Business API bots, AI voice agents, n8n workflows & AI websites worldwide and in Pakistan.',
+      'Leading AI Automation Agency for Pakistan & global businesses. Custom AI automation services, WhatsApp chatbots, AI voice agents, n8n workflows & web AI.',
     keywords:
       'HTM AI Automation, AI automation agency, AI chatbot development company, WhatsApp Business API chatbot, AI voice agent, AI receptionist, n8n automation expert, Make.com Zapier automation, AI powered website development, CRM automation, ecommerce website with AI chatbot, Pakistan, Karachi, Global',
     badge: 'GLOBAL AI AUTOMATION AGENCY',
