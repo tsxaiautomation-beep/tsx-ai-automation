@@ -357,6 +357,6 @@ export const FAQS = [
   {
     question: "Where does HTM AI Automation operate and how quickly can we launch?",
     answer:
-      "HTM AI Automation serves clients worldwide—including the USA, UK, UAE, Saudi Arabia, Europe, and Pakistan (Karachi, Lahore, Islamabad). Standard chatbots launch in 3–7 days and full business automation suites go live within 7–14 days. Reach us anytime at htm69404@gmail.com or WhatsApp +92 336 3925950 / +92 314 1151571.",
+      "HTM AI Automation is an international AI automation agency and custom AI software development company serving clients worldwide—across the USA, UK, UAE, Saudi Arabia, Europe, and Pakistan (including AI bot & chatbot development in Karachi, Lahore, and Islamabad). Standard chatbots launch in 3–7 days and full business automation suites go live within 7–14 days. Reach our AI developers at htm69404@gmail.com or WhatsApp +92 336 3925950 / +92 314 1151571.",
   },
 ];

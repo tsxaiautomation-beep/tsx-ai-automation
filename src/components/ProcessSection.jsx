@@ -263,7 +263,7 @@ export function WhySection({ onNavigate }) {
             Cutting-Edge AI. <span style={{ background: 'linear-gradient(180deg,#FFFFFF,#EF4444)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>Engineered for Real Revenue.</span>
           </h2>
           <p style={{ margin: 0, fontSize: 'clamp(14.5px, 1.8vw, 17px)', lineHeight: 1.7, color: '#9CA3AF', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-            You do not need to decipher AI models or technical infrastructure. At HTM AI Automation, we translate complex neural workflows and automations into reliable digital engines for your company.
+            You do not need to decipher AI models or technical infrastructure. As a full-stack AI automation agency and custom AI software company, HTM AI Automation’s experienced AI developers turn complex workflows into reliable revenue engines for your business.
           </p>
 
           <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '14px' }}>

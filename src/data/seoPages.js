@@ -20,7 +20,7 @@ export const SEO_ROUTES = [
     description:
       'Leading AI Automation Agency for Pakistan & global businesses. Custom AI automation services, WhatsApp chatbots, AI voice agents, n8n workflows & web AI.',
     keywords:
-      'HTM AI Automation, AI automation agency, AI chatbot development company, WhatsApp Business API chatbot, AI voice agent, AI receptionist, n8n automation expert, Make.com Zapier automation, AI powered website development, CRM automation, ecommerce website with AI chatbot, Pakistan, Karachi, Global',
+      'HTM AI Automation, AI automation agency, AI automation company, AI automation services, AI software, AI developers in Pakistan, AI chatbot automation agency, WhatsApp Business API chatbot, AI voice agent, n8n automation expert, AI powered website development, Pakistan, Karachi, Global',
     badge: 'GLOBAL AI AUTOMATION AGENCY',
     h1: 'AI Automation Agency for Custom Chatbots, Voice Agents & Web Systems',
     heroLead: '',
@@ -34,11 +34,11 @@ export const SEO_ROUTES = [
     shortLabel: 'Custom AI Chatbots',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'Custom AI Chatbot Development | Website & Support Bots — HTM AI',
+    title: 'AI Chatbot Automation Agency & Development — HTM AI',
     description:
-      'Build a custom ChatGPT AI chatbot for your website and customer support. Automate 78%+ tickets, qualify leads 24/7, and sync with CRM. Book a free audit.',
+      'Custom AI chatbot automation agency building ChatGPT website bots & AI software. Automate 78%+ customer support, capture leads 24/7 & sync your CRM.',
     keywords:
-      'custom AI chatbot for business, AI chatbot development company, ChatGPT chatbot for website, AI customer support chatbot, AI agent development, AI chatbot Pakistan, customer support automation',
+      'AI chatbot automation agency, custom AI chatbot for business, AI chatbot development company, ChatGPT chatbot for website, AI customer support chatbot, AI software, Karachi AI bot, AI chatbot Pakistan, customer support automation',
     badge: 'CUSTOM AI CHATBOT ENGINEERING',
     h1: 'Custom AI Chatbot Development for Websites & 24/7 Customer Support',
     heroLead:
@@ -250,11 +250,11 @@ export const SEO_ROUTES = [
     shortLabel: 'n8n & CRM Automation',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'n8n, Make.com, Zapier & CRM Automation Agency — HTM AI',
+    title: 'AI Automation Company — n8n, Make.com & CRM Systems | HTM AI',
     description:
-      'Automate business workflows with n8n, Make.com, Zapier, HubSpot & custom ERPs. Cut manual data entry by 85%, sync leads & save 40+ hours weekly.',
+      'Full-service AI automation company building custom AI software, n8n workflows, Make.com & CRM integrations. Save 40+ hours weekly worldwide & in Pakistan.',
     keywords:
-      'business automation, n8n automation expert, Make.com Zapier automation, CRM automation, AI lead generation automation, AI sales automation, workflow automation agency, ERP integration',
+      'AI automation company, business automation, n8n automation expert, Make.com Zapier automation, CRM automation, AI software, AI lead generation automation, AI sales automation, automation services, ERP integration',
     badge: 'N8N • MAKE • ZAPIER • CUSTOM ERP',
     h1: 'Business Workflow, n8n, Make.com & CRM Automation Engineering',
     heroLead:
