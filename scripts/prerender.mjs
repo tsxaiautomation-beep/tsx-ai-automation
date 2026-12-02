@@ -25,7 +25,7 @@ async function runPrerender() {
   });
 
   try {
-    const { renderRoute, SEO_ROUTES, SITE_URL } = await vite.ssrLoadModule('/src/entry-server.jsx');
+    const { renderRoute, SEO_ROUTES, LEGACY_REDIRECTS, SITE_URL } = await vite.ssrLoadModule('/src/entry-server.jsx');
     const today = new Date().toISOString().split('T')[0];
 
     for (const route of SEO_ROUTES) {
@@ -45,6 +45,37 @@ async function runPrerender() {
         const outFile = path.join(routeDir, 'index.html');
         fs.writeFileSync(outFile, pageHtml, 'utf-8');
         console.log(`✅ Prerendered ${route.path} -> dist/${slug}/index.html (${(pageHtml.length / 1024).toFixed(1)} KB)`);
+      }
+    }
+
+    // Generate clean redirect + canonical HTML stubs for legacy crawled URLs so zero 404s occur
+    for (const [legacyPath, targetPath] of Object.entries(LEGACY_REDIRECTS || {})) {
+      const targetUrl = `${SITE_URL}${targetPath}`;
+      const redirectHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting — HTM AI Automation</title>
+  <link rel="canonical" href="${targetUrl}" />
+  <meta name="robots" content="noindex, follow" />
+  <meta http-equiv="refresh" content="0;url=${targetPath}" />
+  <script>window.location.replace("${targetPath}");</script>
+</head>
+<body style="background:#050508;color:#fff;font-family:sans-serif;padding:40px;text-align:center">
+  <p>Moved permanently to <a href="${targetPath}" style="color:#EF4444">${targetUrl}</a></p>
+</body>
+</html>`;
+
+      const cleanLegacy = legacyPath.replace(/^\//, '');
+      if (cleanLegacy.endsWith('.html')) {
+        fs.writeFileSync(path.join(distDir, cleanLegacy), redirectHtml, 'utf-8');
+        console.log(`✅ Legacy redirect stub -> dist/${cleanLegacy} -> ${targetPath}`);
+      } else {
+        const cleanSlug = cleanLegacy.replace(/\/$/, '');
+        const legacyDir = path.join(distDir, cleanSlug);
+        fs.mkdirSync(legacyDir, { recursive: true });
+        fs.writeFileSync(path.join(legacyDir, 'index.html'), redirectHtml, 'utf-8');
+        console.log(`✅ Legacy redirect stub -> dist/${cleanSlug}/index.html -> ${targetPath}`);
       }
     }
 

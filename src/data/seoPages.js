@@ -2,10 +2,20 @@ import { COMPANY_INFO, FAQS, TESTIMONIALS } from './companyData';
 
 export const SITE_URL = 'https://htmaiautomation.com';
 
+export const LEGACY_REDIRECTS = {
+  '/ai-automation-and-website-development-company-pakistan.html': '/ai-web-development/',
+  '/ai-automation-and-website-development-company-pakistan/': '/ai-web-development/',
+  '/blog-whatsapp-ai-chatbots-karachi/': '/whatsapp-chatbot/',
+};
+
 export function normalizePath(pathname = '/') {
   if (!pathname || pathname === '/') return '/';
-  const clean = pathname.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
-  return clean === '/' ? '/' : `${clean}/`;
+  const rawClean = pathname.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+  if (rawClean.endsWith('.html')) {
+    return LEGACY_REDIRECTS[rawClean] || '/';
+  }
+  const normalized = rawClean === '/' ? '/' : `${rawClean}/`;
+  return LEGACY_REDIRECTS[normalized] || normalized;
 }
 
 export const SEO_ROUTES = [

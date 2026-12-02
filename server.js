@@ -128,6 +128,14 @@ app.get('/api/leads', (req, res) => {
   }
 });
 
+// 301 Permanent Redirects for previously crawled legacy SEO URLs
+app.get(['/ai-automation-and-website-development-company-pakistan.html', '/ai-automation-and-website-development-company-pakistan'], (req, res) => {
+  res.redirect(301, '/ai-web-development/');
+});
+app.get('/blog-whatsapp-ai-chatbots-karachi', (req, res) => {
+  res.redirect(301, '/whatsapp-chatbot/');
+});
+
 // Serve static frontend if dist exists
 const distDir = path.join(__dirname, 'dist');
 if (fs.existsSync(distDir)) {

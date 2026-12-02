@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App.jsx';
-import { SEO_ROUTES, getRouteConfig, buildSchemaGraph, SITE_URL } from './data/seoPages.js';
+import { SEO_ROUTES, LEGACY_REDIRECTS, getRouteConfig, buildSchemaGraph, SITE_URL } from './data/seoPages.js';
 
 function escapeAttr(str = '') {
   return String(str)
@@ -11,7 +11,7 @@ function escapeAttr(str = '') {
     .replace(/>/g, '&gt;');
 }
 
-export { SEO_ROUTES, SITE_URL };
+export { SEO_ROUTES, LEGACY_REDIRECTS, SITE_URL };
 
 export function renderRoute(pathname = '/') {
   const route = getRouteConfig(pathname);
