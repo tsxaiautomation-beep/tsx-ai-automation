@@ -263,7 +263,7 @@ export function WhySection({ onNavigate }) {
             Cutting-Edge AI. <span style={{ background: 'linear-gradient(180deg,#FFFFFF,#EF4444)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>Engineered for Real Revenue.</span>
           </h2>
           <p style={{ margin: 0, fontSize: 'clamp(14.5px, 1.8vw, 17px)', lineHeight: 1.7, color: '#9CA3AF', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-            You do not need to decipher AI models or technical infrastructure. As a full-stack AI automation agency and custom AI software company, HTM AI Automation’s experienced AI developers turn complex workflows into reliable revenue engines for your business.
+            You do not need to decipher AI models or technical infrastructure. As a full-stack AI automation agency, AI agent development company &amp; custom AI software team, HTM AI Automation’s experienced AI developers build high-ROI chatbots, AI call agents, and automated sales workflows for businesses in Karachi, Lahore, Islamabad, and worldwide.
           </p>
 
           <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '14px' }}>

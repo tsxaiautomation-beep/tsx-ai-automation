@@ -299,10 +299,10 @@ export function ServicesSection({ onNavigate }) {
                       ● NEXT-GEN AUDIO AI
                     </div>
                     <h3 style={{ margin: 0, fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '22px', color: '#FFFFFF', letterSpacing: '-0.3px' }}>
-                      AI Voice Agents &amp; Phone Calling
+                      AI Voice Agents &amp; AI Call Agent Systems
                     </h3>
                     <p style={{ margin: '8px 0 0 0', fontSize: '14px', lineHeight: 1.6, color: '#9CA3AF', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                      Human-sounding AI voice callers that handle inbound customer support, qualify leads, confirm appointments, and make outbound follow-ups with natural Urdu &amp; English accents.
+                      Human-sounding AI receptionists &amp; AI call agents that handle inbound customer support, qualify leads, confirm appointments, and make outbound follow-ups with natural Urdu &amp; English accents.
                     </p>
                   </div>
                 </div>
@@ -675,7 +675,7 @@ export function ServicesSection({ onNavigate }) {
                   Workflow &amp; CRM Automation
                 </h3>
                 <p style={{ margin: '8px 0 0 0', fontSize: '14px', lineHeight: 1.6, color: '#9CA3AF', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  We connect your fragmented business apps so leads, forms, spreadsheets, and invoices sync automatically with zero manual labor.
+                  We build custom workflow &amp; CRM automation with n8n, Make.com, and Zapier so leads, forms, spreadsheets, and invoices sync automatically with zero manual labor.
                 </p>
               </div>
 
@@ -783,10 +783,10 @@ export function ServicesSection({ onNavigate }) {
                   </div>
                   <div>
                     <h3 style={{ margin: 0, fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '22px', color: '#FFFFFF', letterSpacing: '-0.3px' }}>
-                      Lead Generation &amp; Funnels
+                      AI Lead Generation &amp; Funnels
                     </h3>
                     <p style={{ margin: '8px 0 0 0', fontSize: '14px', lineHeight: 1.6, color: '#9CA3AF', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                      Instant WhatsApp message dispatch within 10 seconds of Meta/Google ad click, turning cold inquiries into hot qualified appointments before competitors reply.
+                      Instant WhatsApp AI follow-up within 10 seconds of Meta or Google ad click—powering AI lead generation and AI sales automation before competitors reply.
                     </p>
                   </div>
                 </div>
@@ -895,10 +895,10 @@ export function ServicesSection({ onNavigate }) {
                   </svg>
                 </div>
                 <h3 style={{ margin: '14px 0 0 0', fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 800, fontSize: '22px', color: '#FFFFFF', letterSpacing: '-0.3px' }}>
-                  Web Development &amp; Platforms
+                  AI Powered Website &amp; E-Commerce Development
                 </h3>
                 <p style={{ margin: '8px 0 0 0', fontSize: '14px', lineHeight: 1.6, color: '#9CA3AF', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  Ultra-fast, responsive web platforms and custom client portals engineered with React 19, Next.js 15, and integrated with AI backends &amp; payment gateways.
+                  High-speed business websites and any ecommerce website with AI chatbot integration—built in React, Next.js &amp; Shopify with ChatGPT bots and payment gateways.
                 </p>
               </div>
 

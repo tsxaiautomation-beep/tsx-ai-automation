@@ -6,7 +6,7 @@ export const COMPANY_INFO = {
   slogan: "Smarter Solutions. A Smarter Tomorrow.",
   subTagline: "Your Partner in Digital Transformation",
   description:
-    "HTM AI Automation builds custom AI chatbots, official WhatsApp Business API bots, human-sounding AI voice agents, n8n/Make workflow automations, CRM integrations, and AI-powered websites for businesses in Pakistan and worldwide.",
+    "HTM AI Automation is an AI automation agency in Pakistan (Karachi, Lahore, Islamabad) and globally building custom AI chatbots, official WhatsApp Business API bots, AI voice & call agents, n8n/Make workflow automations, CRM pipelines, and AI-powered & e-commerce websites.",
   logoUrl: "/htm-logo-sm.png",
   logoHighResUrl: "/htm-logo-512.png",
   bannerUrl: "/htm-banner.jpg",

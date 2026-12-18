@@ -26,11 +26,11 @@ export const SEO_ROUTES = [
     shortLabel: 'Overview',
     priority: '1.0',
     changefreq: 'weekly',
-    title: 'HTM AI Automation — AI Automation Agency, Chatbots & Web AI',
+    title: 'HTM AI Automation — AI Automation Agency in Pakistan & Global',
     description:
-      'Leading AI Automation Agency for Pakistan & global businesses. Custom AI automation services, WhatsApp chatbots, AI voice agents, n8n workflows & web AI.',
+      'Leading AI automation agency in Pakistan (Karachi) and globally. Custom AI chatbots, WhatsApp bots, AI voice agents, n8n workflows, and web development.',
     keywords:
-      'HTM AI Automation, AI automation agency, AI automation company, AI automation services, AI software, AI developers in Pakistan, AI chatbot automation agency, WhatsApp Business API chatbot, AI voice agent, n8n automation expert, AI powered website development, Pakistan, Karachi, Global',
+      'HTM AI Automation, AI automation agency, AI automation agency Pakistan, AI automation agency Karachi, AI chatbot development Pakistan, AI agent development company Pakistan, custom AI chatbot for business, WhatsApp chatbot Pakistan, AI voice agent, AI receptionist, AI call agent, n8n automation expert, Make.com Zapier automation, AI powered website development, ecommerce website with AI chatbot, CRM automation, Global',
     badge: 'GLOBAL AI AUTOMATION AGENCY',
     h1: 'AI Automation Agency for Custom Chatbots, Voice Agents & Web Systems',
     heroLead: '',
@@ -44,13 +44,13 @@ export const SEO_ROUTES = [
     shortLabel: 'Custom AI Chatbots',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'AI Chatbot Automation Agency & Development — HTM AI',
+    title: 'AI Chatbot Development Pakistan & Global | HTM AI Automation',
     description:
-      'Custom AI chatbot automation agency building ChatGPT website bots & AI software. Automate 78%+ customer support, capture leads 24/7 & sync your CRM.',
+      'Custom AI chatbot and AI agent development company in Pakistan & globally. ChatGPT website bots and AI software automating 78%+ support and CRM leads.',
     keywords:
-      'AI chatbot automation agency, custom AI chatbot for business, AI chatbot development company, ChatGPT chatbot for website, AI customer support chatbot, AI software, Karachi AI bot, AI chatbot Pakistan, customer support automation',
-    badge: 'CUSTOM AI CHATBOT ENGINEERING',
-    h1: 'Custom AI Chatbot Development for Websites & 24/7 Customer Support',
+      'AI chatbot development Pakistan, AI agent development company Pakistan, AI chatbot automation agency, custom AI chatbot for business, ChatGPT chatbot for website, AI customer support chatbot, chatbot developer Karachi, AI software, customer support automation',
+    badge: 'CUSTOM AI CHATBOT & AGENT ENGINEERING',
+    h1: 'Custom AI Chatbot & AI Agent Development for Websites & Support',
     heroLead:
       'Deploy intelligent, brand-trained GPT-4o and Claude chatbots on your website, WhatsApp, and Instagram to answer questions accurately, qualify buyers, capture leads, and resolve 78%+ of customer support tickets automatically—without robotic scripts.',
     highlights: [
@@ -116,13 +116,13 @@ export const SEO_ROUTES = [
     shortLabel: 'WhatsApp Business Bots',
     priority: '0.95',
     changefreq: 'weekly',
-    title: 'WhatsApp Business API AI Chatbot & Booking Bot — HTM AI',
+    title: 'WhatsApp Chatbot Pakistan & Business API Bots | HTM AI',
     description:
-      'Official WhatsApp Business API AI chatbot replying in <3s in English & Roman Urdu. Understands voice notes, shares catalogs & books calls 24/7.',
+      'Official WhatsApp Business API AI chatbot in Pakistan & globally replying in under 3s in English and Roman Urdu. Understands voice notes and books calls 24/7.',
     keywords:
-      'WhatsApp Business API chatbot, WhatsApp AI bot for business, WhatsApp chatbot Pakistan, AI appointment booking bot, WhatsApp chatbot banwana hai, Roman Urdu WhatsApp bot',
+      'WhatsApp chatbot Pakistan, WhatsApp AI bot for business, WhatsApp Business API chatbot, AI appointment booking bot, WhatsApp chatbot banwana hai Pakistan mein, Roman Urdu WhatsApp bot',
     badge: 'OFFICIAL META WHATSAPP CLOUD API',
-    h1: 'Official WhatsApp Business API AI Chatbots & Booking Automation',
+    h1: 'Official WhatsApp Business API Chatbot & Appointment Booking Bot',
     heroLead:
       'Turn WhatsApp into your highest-converting sales and customer service channel. Our official WhatsApp Cloud API bots understand English, Urdu, Roman Urdu, and voice messages—qualifying leads in <10 seconds and booking appointments straight onto your calendar.',
     highlights: [
@@ -188,13 +188,13 @@ export const SEO_ROUTES = [
     shortLabel: 'AI Voice & Call Agents',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'AI Voice Agents & 24/7 AI Receptionist Calls — HTM AI Automation',
+    title: 'AI Voice Agent & AI Receptionist Call Agent | HTM AI',
     description:
-      'Human-sounding AI voice agents & AI receptionists (<600ms latency) in English & Urdu. Answer inbound calls, qualify leads & book appointments 24/7.',
+      'Human-sounding AI voice agents, AI receptionists, and AI call agents in Pakistan & globally in English and Urdu. Answer inbound calls and book meetings 24/7.',
     keywords:
-      'AI voice agent, AI receptionist, AI call agent, automated phone calling AI, AI voice agent Pakistan, AI appointment booking phone agent',
+      'AI voice agent Pakistan, AI receptionist, AI call agent, automated phone calling AI, AI voice agent, AI appointment booking phone agent',
     badge: 'SUB-600MS CONVERSATIONAL VOICE AI',
-    h1: 'AI Voice Agents & 24/7 AI Receptionist Call Systems',
+    h1: 'AI Voice Agents, AI Receptionist & 24/7 Automated AI Call Agents',
     heroLead:
       'Never leave a caller on hold or miss an after-hours inquiry again. HTM AI Automation engineers human-sounding inbound AI receptionists and outbound qualification call agents with natural accents, real-time interruption handling, and instant CRM sync.',
     highlights: [
@@ -260,13 +260,13 @@ export const SEO_ROUTES = [
     shortLabel: 'n8n & CRM Automation',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'AI Automation Company — n8n, Make.com & CRM Systems | HTM AI',
+    title: 'n8n, Make.com, Zapier & CRM Automation Company | HTM AI',
     description:
-      'Full-service AI automation company building custom AI software, n8n workflows, Make.com & CRM integrations. Save 40+ hours weekly worldwide & in Pakistan.',
+      'AI automation company in Pakistan & globally for n8n, Make.com, Zapier, AI lead generation, AI sales automation, and CRM sync. Save 40+ hours weekly.',
     keywords:
-      'AI automation company, business automation, n8n automation expert, Make.com Zapier automation, CRM automation, AI software, AI lead generation automation, AI sales automation, automation services, ERP integration',
-    badge: 'N8N • MAKE • ZAPIER • CUSTOM ERP',
-    h1: 'Business Workflow, n8n, Make.com & CRM Automation Engineering',
+      'AI automation company, business automation Pakistan, n8n automation expert Pakistan, Make.com Zapier automation Pakistan, CRM automation Pakistan, AI lead generation automation, AI sales automation, workflow automation agency, ERP integration',
+    badge: 'N8N • MAKE • ZAPIER • SALES & CRM AI',
+    h1: 'AI Sales, Lead Generation, n8n, Make.com & CRM Business Automation',
     heroLead:
       'Eliminate repetitive copy-pasting between WhatsApp, forms, spreadsheets, invoices, Shopify, and your CRM. We architect fault-tolerant n8n, Make.com, Zapier, and custom API workflows that automate sales follow-ups, operations, and daily executive reporting.',
     highlights: [
@@ -332,13 +332,13 @@ export const SEO_ROUTES = [
     shortLabel: 'AI-Powered Websites',
     priority: '0.9',
     changefreq: 'weekly',
-    title: 'AI-Powered Website & E-Commerce Development — HTM AI Automation',
+    title: 'AI-Powered Website & E-Commerce Chatbot Development | HTM AI',
     description:
-      'Fast, SEO-engineered business websites & Shopify stores built with Next.js, React & integrated ChatGPT + WhatsApp AI chatbots to capture leads 24/7.',
+      'Website development company in Karachi & globally building AI-powered business and ecommerce websites with AI chatbot integration, WhatsApp sync, and top SEO.',
     keywords:
-      'AI powered website development, website with AI chatbot, business website with chatbot integration, ecommerce website with AI chatbot, website development company, React Next.js agency, AI website builder',
+      'AI powered website development, website with AI chatbot, website development company Karachi, business website with chatbot integration, ecommerce website with AI chatbot, AI website builder Pakistan, React Next.js agency',
     badge: 'NEXT-GEN WEB ARCHITECTURE + AI',
-    h1: 'AI-Powered Website & E-Commerce Development with Built-In Chatbots',
+    h1: 'AI-Powered Business & E-Commerce Website Development with Chatbots',
     heroLead:
       'Most websites are silent digital brochures. HTM AI Automation builds lightning-fast, SEO-engineered websites, client portals, and e-commerce stores with native ChatGPT + WhatsApp AI assistants built in to convert visitors into booked revenue 24/7.',
     highlights: [
@@ -654,7 +654,8 @@ export function buildSchemaGraph(pathname = '/') {
       ],
       address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Global Operations',
+        addressLocality: 'Karachi',
+        addressRegion: 'Sindh',
         addressCountry: 'PK',
       },
       contactPoint: [
@@ -724,6 +725,8 @@ export function buildSchemaGraph(pathname = '/') {
       url: canonical,
       name: route.title,
       description: route.description,
+      inLanguage: 'en',
+      dateModified: new Date().toISOString().split('T')[0],
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
       primaryImageOfPage: {
@@ -762,6 +765,7 @@ export function buildSchemaGraph(pathname = '/') {
 
   // Add OfferCatalog & visible verified Reviews ONLY on homepage where TESTIMONIALS & all services are visibly rendered
   if (isHome) {
+    graph[0].hasOfferCatalog = { '@id': `${SITE_URL}/#catalog` };
     graph.push({
       '@type': 'OfferCatalog',
       '@id': `${SITE_URL}/#catalog`,

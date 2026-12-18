@@ -19,8 +19,12 @@ export function renderRoute(pathname = '/') {
   const schemaJson = JSON.stringify(buildSchemaGraph(route.path)).replace(/</g, '\\u003c');
   const canonicalUrl = `${SITE_URL}${route.path}`;
 
+  const today = new Date().toISOString().split('T')[0];
+
   const seoHead = `
   <link rel="canonical" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="en" href="${canonicalUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />
   <title>${escapeAttr(route.title)}</title>
   <meta name="description" content="${escapeAttr(route.description)}" />
   <meta name="keywords" content="${escapeAttr(route.keywords)}" />
@@ -34,9 +38,10 @@ export function renderRoute(pathname = '/') {
   <meta property="og:image" content="${SITE_URL}/htm-banner.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="HTM AI Automation — Global AI Automation Agency" />
+  <meta property="og:image:alt" content="HTM AI Automation — AI Automation Agency" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="en_PK" />
+  <meta property="article:modified_time" content="${today}" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />

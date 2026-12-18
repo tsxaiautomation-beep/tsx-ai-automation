@@ -25,15 +25,16 @@ async function runPrerender() {
   });
 
   try {
-    const { renderRoute, SEO_ROUTES, LEGACY_REDIRECTS, SITE_URL } = await vite.ssrLoadModule('/src/entry-server.jsx');
+    const { renderRoute, SEO_ROUTES, SITE_URL } = await vite.ssrLoadModule('/src/entry-server.jsx');
     const today = new Date().toISOString().split('T')[0];
 
     for (const route of SEO_ROUTES) {
       const { appHtml, seoHead } = renderRoute(route.path);
 
+      // Callback form prevents JavaScript String.replace from interpreting '$$' as '$'
       let pageHtml = template
-        .replace(/<!--SEO_START-->[\s\S]*?<!--SEO_END-->/, seoHead)
-        .replace('<!--APP_HTML-->', appHtml);
+        .replace(/<!--SEO_START-->[\s\S]*?<!--SEO_END-->/, () => seoHead)
+        .replace('<!--APP_HTML-->', () => appHtml);
 
       if (route.path === '/') {
         fs.writeFileSync(distIndexPath, pageHtml, 'utf-8');
@@ -48,38 +49,6 @@ async function runPrerender() {
       }
     }
 
-    // Generate clean redirect + canonical HTML stubs for legacy crawled URLs so zero 404s occur
-    for (const [legacyPath, targetPath] of Object.entries(LEGACY_REDIRECTS || {})) {
-      const targetUrl = `${SITE_URL}${targetPath}`;
-      const redirectHtml = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Redirecting — HTM AI Automation</title>
-  <link rel="canonical" href="${targetUrl}" />
-  <meta name="robots" content="noindex, follow" />
-  <meta http-equiv="refresh" content="0;url=${targetPath}" />
-  <script>window.location.replace("${targetPath}");</script>
-</head>
-<body style="background:#050508;color:#fff;font-family:sans-serif;padding:40px;text-align:center">
-  <p>Moved permanently to <a href="${targetPath}" style="color:#EF4444">${targetUrl}</a></p>
-</body>
-</html>`;
-
-      const cleanLegacy = legacyPath.replace(/^\//, '');
-      if (cleanLegacy.endsWith('.html')) {
-        fs.writeFileSync(path.join(distDir, cleanLegacy), redirectHtml, 'utf-8');
-        console.log(`✅ Legacy redirect stub -> dist/${cleanLegacy} -> ${targetPath}`);
-      } else {
-        const cleanSlug = cleanLegacy.replace(/\/$/, '');
-        const legacyDir = path.join(distDir, cleanSlug);
-        fs.mkdirSync(legacyDir, { recursive: true });
-        fs.writeFileSync(path.join(legacyDir, 'index.html'), redirectHtml, 'utf-8');
-        console.log(`✅ Legacy redirect stub -> dist/${cleanSlug}/index.html -> ${targetPath}`);
-      }
-    }
-
-    // Generate clean multi-route XML Sitemap with Image tags
     const sitemapEntries = SEO_ROUTES.map((r) => {
       const loc = `${SITE_URL}${r.path}`;
       return `  <url>
@@ -91,11 +60,11 @@ async function runPrerender() {
         ? `
     <image:image>
       <image:loc>${SITE_URL}/htm-banner.jpg</image:loc>
-      <image:title>HTM AI Automation — Global AI Automation Agency</image:title>
+      <image:title>HTM AI Automation — AI Automation Agency</image:title>
     </image:image>
     <image:image>
       <image:loc>${SITE_URL}/htm-logo-512.png</image:loc>
-      <image:title>HTM AI Automation Emblem Logo</image:title>
+      <image:title>HTM AI Automation Logo</image:title>
     </image:image>`
         : ''
     }

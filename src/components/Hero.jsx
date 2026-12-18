@@ -264,14 +264,14 @@ export function Hero({ onOpenModal, onNavigate }) {
         {/* Subtitle */}
         <p style={{
           margin: '18px auto 0',
-          maxWidth: '760px',
+          maxWidth: '800px',
           fontFamily: "'Plus Jakarta Sans', sans-serif",
           fontSize: 'clamp(15px, 1.8vw, 18px)',
           lineHeight: 1.65,
           color: '#9CA3AF',
           padding: '0 8px',
         }}>
-          <strong style={{ color: '#FFFFFF', fontWeight: 600 }}>Smarter Solutions. A Smarter Tomorrow.</strong> We deliver custom AI automation services—AI chatbots, official WhatsApp Business API bots, AI voice agents, n8n/CRM workflows, and AI-powered websites for businesses in Pakistan and worldwide.
+          <strong style={{ color: '#FFFFFF', fontWeight: 600 }}>Automate Today. Scale Tomorrow.</strong> As a full-stack AI automation agency &amp; AI agent development company serving Pakistan (Karachi, Lahore, Islamabad) and global businesses, we build custom AI chatbots, official WhatsApp Business API bots, AI voice &amp; call agents, AI lead generation &amp; sales automation, n8n/CRM workflows, and AI-powered &amp; e-commerce websites.
         </p>
 
         {/* Action Buttons */}
