@@ -9,7 +9,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
-import { submitLead } from '../utils/submitLead';
+import { submitLead, validateLeadInput } from '../utils/submitLead';
 
 const TOPIC_OPTIONS = [
   'Book Free 30-Minute Call',
@@ -46,9 +46,10 @@ export function ConsultationModal({ isOpen, onClose, initialTopic = '' }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.phone.trim()) {
+    const validationError = validateLeadInput(form);
+    if (validationError) {
       setStatus('error');
-      setErrorMsg('Please enter your name, email address, and WhatsApp/phone number.');
+      setErrorMsg(validationError);
       return;
     }
 
@@ -222,9 +223,20 @@ export function ConsultationModal({ isOpen, onClose, initialTopic = '' }) {
             </div>
 
             {status === 'error' && errorMsg && (
-              <div className="flex items-start gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
-                <span>{errorMsg}</span>
+              <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-200 space-y-2">
+                <div className="flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+                  <span>{errorMsg}</span>
+                </div>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 ml-6 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Continue on WhatsApp Now</span>
+                </a>
               </div>
             )}
 

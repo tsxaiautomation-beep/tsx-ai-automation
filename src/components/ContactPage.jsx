@@ -14,7 +14,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
-import { submitLead } from '../utils/submitLead';
+import { submitLead, validateLeadInput } from '../utils/submitLead';
 
 const SERVICE_OPTIONS = [
   'WhatsApp AI Agent (Official Cloud API)',
@@ -47,9 +47,15 @@ export default function ContactPage({ route, onNavigate }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.message.trim()) {
+    const validationError = validateLeadInput(form);
+    if (validationError) {
       setStatus('error');
-      setErrorMsg('Please fill in your Name, Email, WhatsApp/Phone, and Project Details.');
+      setErrorMsg(validationError);
+      return;
+    }
+    if (!form.message.trim()) {
+      setStatus('error');
+      setErrorMsg('Please briefly describe what you would like to automate.');
       return;
     }
 
@@ -274,9 +280,33 @@ export default function ContactPage({ route, onNavigate }) {
                 </div>
 
                 {status === 'error' && errorMsg && (
-                  <div className="flex items-start gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300">
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
-                    <span>{errorMsg}</span>
+                  <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-200 space-y-2">
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+                      <span>{errorMsg}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2 pl-6">
+                      <a
+                        href={whatsappDirect}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        <span>Send via WhatsApp Now</span>
+                      </a>
+                      <a
+                        href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+                          `${form.service} Inquiry — ${form.name || 'Client'}`
+                        )}&body=${encodeURIComponent(
+                          `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nCompany: ${form.company}\nService: ${form.service}\n\n${form.message}`
+                        )}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Open Email App</span>
+                      </a>
+                    </div>
                   </div>
                 )}
 

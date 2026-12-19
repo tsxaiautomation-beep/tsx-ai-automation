@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { SEO_ROUTES } from '../data/seoPages';
+import Reveal from './Reveal';
 
 export default function ServiceDetailPage({ route, onOpenModal, onNavigate }) {
   const [openFaq, setOpenFaq] = useState(0);
@@ -110,18 +111,20 @@ export default function ServiceDetailPage({ route, onOpenModal, onNavigate }) {
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {route.deliverables.map((item) => (
-                <div key={item.title} className="htm-card p-6 space-y-2">
-                  <div className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-red-500/15 border border-red-500/35 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3.5 h-3.5" />
-                    </span>
-                    <div>
-                      <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                      <p className="text-sm text-zinc-400 mt-1.5 leading-relaxed">{item.desc}</p>
+              {route.deliverables.map((item, idx) => (
+                <Reveal key={item.title} delay={idx * 60}>
+                  <div className="htm-card p-6 space-y-2 h-full">
+                    <div className="flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-full bg-red-500/15 border border-red-500/35 text-red-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3.5 h-3.5" />
+                      </span>
+                      <div>
+                        <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                        <p className="text-sm text-zinc-400 mt-1.5 leading-relaxed">{item.desc}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>

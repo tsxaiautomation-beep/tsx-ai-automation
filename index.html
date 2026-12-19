@@ -13,6 +13,7 @@
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="192x192" href="/htm-logo-192.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" as="image" href="/htm-logo-sm.png" />
 
   <meta name="author" content="HTM AI Automation" />
   <meta name="publisher" content="HTM AI Automation" />
@@ -47,13 +48,21 @@
   <script id="seo-schema" type="application/ld+json">{}</script>
   <!--SEO_END-->
 
-  <!-- Fonts: Preconnect + Async Display Swap -->
+  <!-- Fonts: Preconnect + Non-Blocking Swap -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
-    rel="stylesheet"
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
   <!-- Critical Above-The-Fold Dark Canvas Style (Zero White Flash) -->
   <style>

@@ -4,6 +4,22 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.htmaiautomation.com"
+        }
+      ],
+      "destination": "https://htmaiautomation.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/ai-automation-and-website-development-company-pakistan.html",
       "destination": "/ai-web-development/",
       "statusCode": 301
@@ -26,6 +42,46 @@
     {
       "source": "/blog-whatsapp-ai-chatbots-karachi/",
       "destination": "/whatsapp-chatbot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/ai-chatbots/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/",
+      "destination": "/ai-chatbots/",
+      "statusCode": 301
+    },
+    {
+      "source": "/whatsapp",
+      "destination": "/whatsapp-chatbot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/whatsapp/",
+      "destination": "/whatsapp-chatbot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "/",
       "statusCode": 301
     }
   ],

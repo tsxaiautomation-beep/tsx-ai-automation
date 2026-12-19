@@ -4,8 +4,8 @@
   "description": "AI Automation Agency building custom AI chatbots, WhatsApp Business API bots, AI voice agents, n8n workflows, CRM integrations, and AI-powered websites.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050508",
-  "theme_color": "#EF4444",
+  "background_color": "#09090B",
+  "theme_color": "#E11D48",
   "icons": [
     {
       "src": "/favicon-48x48.png",

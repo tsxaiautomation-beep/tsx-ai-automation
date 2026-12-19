@@ -130,16 +130,38 @@ app.get('/api/leads', (req, res) => {
   }
 });
 
-// 301 Permanent Redirects for previously crawled legacy SEO URLs
+// 301 Permanent Redirects for previously crawled legacy & intuitive SEO URLs
+app.get(['/index.html'], (req, res) => res.redirect(301, '/'));
 app.get(['/ai-automation-and-website-development-company-pakistan.html', '/ai-automation-and-website-development-company-pakistan'], (req, res) => {
   res.redirect(301, '/ai-web-development/');
 });
-app.get('/blog-whatsapp-ai-chatbots-karachi', (req, res) => {
+app.get(['/blog-whatsapp-ai-chatbots-karachi', '/whatsapp', '/whatsapp/'], (req, res) => {
   res.redirect(301, '/whatsapp-chatbot/');
+});
+app.get(['/contact-us', '/contact-us/'], (req, res) => {
+  res.redirect(301, '/contact/');
+});
+app.get(['/services', '/services/'], (req, res) => {
+  res.redirect(301, '/ai-chatbots/');
+});
+app.get(['/about', '/about/'], (req, res) => {
+  res.redirect(301, '/');
 });
 
 // Serve static frontend if dist exists
 const distDir = path.join(__dirname, 'dist');
+const VALID_SLUGS = new Set([
+  '',
+  'ai-chatbots',
+  'whatsapp-chatbot',
+  'ai-voice-agents',
+  'workflow-automation',
+  'ai-web-development',
+  'ai-email-marketing',
+  'industries',
+  'pricing',
+  'contact',
+]);
 if (fs.existsSync(distDir)) {
   app.use('/assets', express.static(path.join(distDir, 'assets'), {
     maxAge: '1y',
@@ -151,6 +173,9 @@ if (fs.existsSync(distDir)) {
   }));
   app.get('*', (req, res) => {
     const cleanPath = req.path.replace(/^\/|\/$/g, '');
+    if (!VALID_SLUGS.has(cleanPath)) {
+      return res.status(404).sendFile(path.join(distDir, 'index.html'));
+    }
     const candidate = cleanPath ? path.join(distDir, cleanPath, 'index.html') : path.join(distDir, 'index.html');
     if (fs.existsSync(candidate)) {
       return res.sendFile(candidate);

@@ -1,9 +1,19 @@
-import React, { useState } from 'react';
-import { ArrowRight, Check, CheckCheck, Sparkles, Calendar, MessageSquare } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import {
+  ArrowRight,
+  Check,
+  CheckCheck,
+  Sparkles,
+  Calendar,
+  Mic,
+  ShieldCheck,
+  Zap,
+} from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
 const CONVERSATIONS = {
   en: {
+    label: 'English',
     customerName: 'Daniel Brooks',
     channel: 'WhatsApp Business API',
     status: 'Booked • Saturday 3:00 PM',
@@ -16,7 +26,7 @@ const CONVERSATIONS = {
       {
         from: 'bot',
         time: '9:14 PM',
-        text: 'Hi! Yes, we reply 24/7 in seconds. We have open slots on Saturday at 11:00 AM, 3:00 PM, and 5:30 PM. Which works best for you?',
+        text: 'Hi! Yes, our automated assistant replies 24/7 in seconds. We have open slots on Saturday at 11:00 AM, 3:00 PM, and 5:30 PM. Which works best?',
       },
       {
         from: 'user',
@@ -26,14 +36,15 @@ const CONVERSATIONS = {
       {
         from: 'bot',
         time: '9:15 PM',
-        text: 'Confirmed for Daniel Brooks on Saturday at 3:00 PM. Your calendar invite is sent and our CRM lead record is updated.',
+        text: 'Booked for Daniel Brooks on Saturday at 3:00 PM. Your calendar invite is sent and lead synced to CRM.',
       },
     ],
   },
   ur: {
+    label: 'Roman Urdu',
     customerName: 'Saad Mahmood',
-    channel: 'WhatsApp Voice + Text',
-    status: 'Qualified • Demo Sent',
+    channel: 'WhatsApp + Web Chat',
+    status: 'Qualified • Quote Sent',
     messages: [
       {
         from: 'user',
@@ -43,17 +54,47 @@ const CONVERSATIONS = {
       {
         from: 'bot',
         time: '11:42 PM',
-        text: 'Wa Alaikum Assalam! Starter WhatsApp & website AI bot 3–7 days mein live ho jata hai. Apka business kis industry mein hai (Restaurant, Clinic, E-Commerce ya Real Estate)?',
+        text: 'Wa Alaikum Assalam! Starter website ya WhatsApp AI bot 3–7 days mein live ho jata hai. Aap kis industry mein kaam karte hain?',
       },
       {
         from: 'user',
         time: '11:43 PM',
-        text: 'Ecommerce store hai, Shopify orders tracking aur customer support automate karni hai.',
+        text: 'Ecommerce store hai, order tracking aur customer support automate karni hai.',
       },
       {
         from: 'bot',
         time: '11:43 PM',
-        text: 'Perfect! Hum Shopify order lookup + English/Roman Urdu support connect kar sakte hain. Free 30-min call kal book karein?',
+        text: 'Bilkul! Hum Shopify order lookup + English/Roman Urdu support connect karte hain. Kal free 30-min call schedule karein?',
+      },
+    ],
+  },
+  voice: {
+    label: 'Voice Note',
+    customerName: 'Ayesha K.',
+    channel: 'Audio + AI Voice',
+    status: 'Transcribed • Slot Reserved',
+    messages: [
+      {
+        from: 'user',
+        time: '10:08 PM',
+        isVoice: true,
+        duration: '0:14',
+        transcript: '“Assalam o Alaikum, I saw your real estate ad — can I book a site visit tomorrow at 4 PM?”',
+      },
+      {
+        from: 'bot',
+        time: '10:08 PM',
+        text: 'Got your voice note! Tomorrow at 4:00 PM is available. Shall I lock that in and share the Google Maps pin on WhatsApp?',
+      },
+      {
+        from: 'user',
+        time: '10:09 PM',
+        text: 'Yes please confirm it!',
+      },
+      {
+        from: 'bot',
+        time: '10:09 PM',
+        text: 'Done! Site visit confirmed for tomorrow 4:00 PM. Reminder scheduled & CRM updated automatically.',
       },
     ],
   },
@@ -66,9 +107,37 @@ const TRUST_STRIP = [
   'Support after launch',
 ];
 
+const INTEGRATIONS_MARQUEE = [
+  'Official WhatsApp Cloud API',
+  'OpenAI GPT-4o & Realtime',
+  'Anthropic Claude',
+  'n8n Self-Hosted Workflows',
+  'Make.com Scenarios',
+  'Zapier Pipelines',
+  'HubSpot CRM',
+  'GoHighLevel',
+  'Shopify & WooCommerce',
+  'Google Calendar Sync',
+  'Stripe & Payment Links',
+  'Twilio AI Voice',
+];
+
 export default function Hero({ onOpenModal, onNavigate }) {
   const [langMode, setLangMode] = useState('en');
+  const [typingSim, setTypingSim] = useState(false);
   const activeConvo = CONVERSATIONS[langMode];
+
+  const handleModeChange = (mode) => {
+    if (mode === langMode) return;
+    setLangMode(mode);
+    setTypingSim(true);
+  };
+
+  useEffect(() => {
+    if (!typingSim) return;
+    const t = setTimeout(() => setTypingSim(false), 550);
+    return () => clearTimeout(t);
+  }, [typingSim]);
 
   const handleHowItWorks = (e) => {
     e.preventDefault();
@@ -83,62 +152,79 @@ export default function Hero({ onOpenModal, onNavigate }) {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-[#09090B] pt-10 pb-12 sm:pt-16 sm:pb-16 border-b border-white/[0.06]"
+      className="relative overflow-hidden bg-[#09090B] pt-10 pb-10 sm:pt-16 sm:pb-14 border-b border-white/[0.06]"
     >
-      {/* Subtle Top Crimson Aura per ht.pdf */}
+      {/* Subtle Architectural Grid + Moving Crimson Aura */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 htm-grid-bg opacity-70" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[820px] h-[440px] rounded-full opacity-25 blur-[130px]"
-        style={{ background: 'radial-gradient(circle, rgba(225,29,72,0.7) 0%, rgba(9,9,11,0) 72%)' }}
+        className="pointer-events-none htm-beam absolute -top-40 left-1/2 w-[860px] h-[460px] rounded-full blur-[135px]"
+        style={{ background: 'radial-gradient(circle, rgba(225,29,72,0.72) 0%, rgba(9,9,11,0) 72%)' }}
       />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column — Copy & CTAs */}
+          {/* Left Column — Headline, Value Prop & CTAs */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Green-dot Global Onboarding Pill */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-zinc-200">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-              </span>
-              <span>Now onboarding clients worldwide</span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm font-medium text-zinc-200 backdrop-blur-sm">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                <span>Now onboarding clients worldwide</span>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/25 text-xs font-medium text-red-300">
+                <Zap className="w-3.5 h-3.5 text-red-400" />
+                <span>Replies in under 3s</span>
+              </div>
             </div>
 
             {/* Single Primary H1 matching ht.pdf Page 1 */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.08]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.45rem] font-extrabold tracking-tight text-white leading-[1.07]">
               Never miss a customer again.{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-500 to-red-500">
                 Let AI handle it.
               </span>
             </h1>
 
-            {/* Subtitle naturally blending global + Pakistan/Karachi SEO */}
             <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
               WhatsApp AI agents, AI voice receptionists, custom AI chatbots, and CRM dashboards that reply in seconds, save every lead, and book appointments day and night, in the language your customers use — engineered by an AI automation agency serving Karachi, Pakistan, and clients worldwide.
             </p>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <button
-                type="button"
-                onClick={() => onOpenModal && onOpenModal('Book Free 30-Minute Call')}
-                className="htm-btn-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold cursor-pointer"
-              >
-                <span>Book a free 30-minute call</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            {/* CTAs + Zero-Risk Guarantee Line */}
+            <div className="space-y-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => onOpenModal && onOpenModal('Book Free 30-Minute Call')}
+                  className="htm-btn-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold cursor-pointer"
+                >
+                  <span>Book a free 30-minute call</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-              <a
-                href="#how-it-works"
-                onClick={handleHowItWorks}
-                className="htm-btn-secondary inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold"
-              >
-                <span>See how it works</span>
-              </a>
+                <a
+                  href="#how-it-works"
+                  onClick={handleHowItWorks}
+                  className="htm-btn-secondary inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-semibold"
+                >
+                  <span>See how it works</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                  Free workflow audit
+                </span>
+                <span>• Fixed milestone price</span>
+                <span>• You own your system & data</span>
+              </div>
             </div>
 
-            {/* 3 Inline Key Metrics */}
+            {/* 3 Key Metrics */}
             <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-4 border-t border-white/[0.08] max-w-xl">
               <div>
                 <div className="text-xl sm:text-2xl font-bold text-white">24/7</div>
@@ -155,69 +241,89 @@ export default function Hero({ onOpenModal, onNavigate }) {
             </div>
           </div>
 
-          {/* Right Column — Your Business Assistant Live Preview Card (ht.pdf Page 1) */}
+          {/* Right Column — Animated Interactive Business Assistant Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-[#121215] border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.65)] overflow-hidden">
-              {/* Mockup Header */}
-              <div className="px-4 py-3.5 bg-[#16161B] border-b border-white/[0.07] flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+            <div className="rounded-2xl bg-[#121215]/95 border border-white/12 shadow-[0_24px_80px_rgba(0,0,0,0.72),0_0_50px_rgba(225,29,72,0.12)] overflow-hidden backdrop-blur-md">
+              {/* Mockup Top Bar */}
+              <div className="px-4 py-3.5 bg-[#16161B] border-b border-white/[0.07] flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2.5">
                   <img
                     src={COMPANY_INFO.logoUrl}
                     alt="HTM Assistant"
                     width={36}
                     height={36}
-                    className="w-9 h-9 rounded-full object-cover border border-red-500/40"
+                    className="w-9 h-9 rounded-full object-cover border border-red-500/45"
                   />
                   <div>
                     <div className="text-sm font-semibold text-white leading-tight">
                       Your Business Assistant
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-emerald-400 mt-0.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 mt-0.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       <span>online</span>
                       <span className="text-zinc-500">• {activeConvo.channel}</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Language Switcher for Interactive Preview */}
+                {/* Interactive Scenario Tabs */}
                 <div className="inline-flex rounded-lg bg-[#09090B] p-0.5 border border-white/10 text-[11px] font-medium">
-                  <button
-                    type="button"
-                    onClick={() => setLangMode('en')}
-                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
-                      langMode === 'en' ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white'
-                    }`}
-                  >
-                    English
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLangMode('ur')}
-                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
-                      langMode === 'ur' ? 'bg-red-600 text-white' : 'text-zinc-400 hover:text-white'
-                    }`}
-                  >
-                    Roman Urdu
-                  </button>
+                  {Object.entries(CONVERSATIONS).map(([key, cfg]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => handleModeChange(key)}
+                      className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
+                        langMode === key
+                          ? 'bg-red-600 text-white shadow-sm'
+                          : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      {cfg.label}
+                    </button>
+                  ))}
                 </div>
               </div>
 
               {/* Conversation Thread */}
-              <div className="p-4 space-y-3 bg-[#0D0D10]">
+              <div className="p-4 space-y-3 bg-[#0D0D10] min-h-[290px]">
                 {activeConvo.messages.map((msg, idx) => (
                   <div
                     key={`${langMode}-${idx}`}
-                    className={`flex ${msg.from === 'bot' ? 'justify-end' : 'justify-start'}`}
+                    style={{ animationDelay: `${idx * 75}ms` }}
+                    className={`htm-chat-bubble flex ${msg.from === 'bot' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed ${
+                      className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed ${
                         msg.from === 'bot'
                           ? 'bg-[#1F1216] border border-red-500/25 text-zinc-100 rounded-br-sm'
                           : 'bg-[#19191E] border border-white/[0.08] text-zinc-200 rounded-bl-sm'
                       }`}
                     >
-                      <p className="m-0">{msg.text}</p>
+                      {msg.isVoice ? (
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-2 text-red-400">
+                            <Mic className="w-3.5 h-3.5 shrink-0" />
+                            <div className="htm-voice-wave flex items-center gap-1 h-4 flex-1 text-red-400">
+                              {[0.4, 0.9, 0.6, 1, 0.5, 0.85, 0.45, 0.95, 0.65, 0.8, 0.5, 0.7].map(
+                                (h, bi) => (
+                                  <span
+                                    key={bi}
+                                    style={{
+                                      height: `${Math.round(h * 14)}px`,
+                                      animationDelay: `${bi * 90}ms`,
+                                    }}
+                                  />
+                                )
+                              )}
+                            </div>
+                            <span className="text-[10px] font-mono text-zinc-400">{msg.duration}</span>
+                          </div>
+                          <p className="m-0 text-[11px] text-zinc-400 italic">{msg.transcript}</p>
+                        </div>
+                      ) : (
+                        <p className="m-0">{msg.text}</p>
+                      )}
                       <div className="flex items-center justify-end gap-1 mt-1 text-[10px] text-zinc-500">
                         <span>{msg.time}</span>
                         {msg.from === 'bot' && <CheckCheck className="w-3 h-3 text-emerald-400" />}
@@ -225,12 +331,22 @@ export default function Hero({ onOpenModal, onNavigate }) {
                     </div>
                   </div>
                 ))}
+
+                {typingSim && (
+                  <div className="flex justify-end">
+                    <div className="px-3.5 py-2 rounded-2xl bg-[#1F1216] border border-red-500/25 inline-flex items-center gap-1.5">
+                      <span className="typing-dot-1 w-1.5 h-1.5 rounded-full bg-red-400" />
+                      <span className="typing-dot-2 w-1.5 h-1.5 rounded-full bg-red-400" />
+                      <span className="typing-dot-3 w-1.5 h-1.5 rounded-full bg-red-400" />
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* Card Bottom Sync Bar */}
+              {/* Card Bottom Telemetry Bar */}
               <div className="px-4 py-3 bg-[#151519] border-t border-white/[0.07] flex items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2 text-zinc-300 font-medium">
-                  <Calendar className="w-3.5 h-3.5 text-red-400" />
+                  <Calendar className="w-3.5 h-3.5 text-emerald-400" />
                   <span>{activeConvo.status}</span>
                 </div>
                 <button
@@ -239,7 +355,7 @@ export default function Hero({ onOpenModal, onNavigate }) {
                   className="inline-flex items-center gap-1 text-red-400 hover:text-red-300 font-semibold cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Get yours</span>
+                  <span>Build mine</span>
                 </button>
               </div>
             </div>
@@ -259,6 +375,29 @@ export default function Hero({ onOpenModal, onNavigate }) {
               <span>{item}</span>
             </div>
           ))}
+        </div>
+
+        {/* Clean Scrolling Platforms & Stack Marquee */}
+        <div className="mt-8 pt-6 border-t border-white/[0.05] relative overflow-hidden htm-marquee-wrap">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-16 z-10 bg-gradient-to-r from-[#09090B] to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-16 z-10 bg-gradient-to-l from-[#09090B] to-transparent"
+          />
+          <div className="htm-marquee-track gap-3">
+            {[...INTEGRATIONS_MARQUEE, ...INTEGRATIONS_MARQUEE].map((tech, idx) => (
+              <span
+                key={`${tech}-${idx}`}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.025] border border-white/[0.07] text-xs font-medium text-zinc-400 whitespace-nowrap"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-red-500/70" />
+                {tech}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

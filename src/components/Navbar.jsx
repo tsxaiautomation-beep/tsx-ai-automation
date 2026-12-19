@@ -20,9 +20,14 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPct(docHeight > 0 ? Math.min(100, Math.round((window.scrollY / docHeight) * 100)) : 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -192,6 +197,16 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
               {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
+        </div>
+        {/* Precision Scroll Progress Indicator */}
+        <div
+          aria-hidden="true"
+          className="h-[2px] w-full bg-transparent overflow-hidden"
+        >
+          <div
+            className="h-full bg-gradient-to-r from-red-600 via-rose-500 to-red-400 transition-[width] duration-150 ease-out"
+            style={{ width: `${scrollPct}%` }}
+          />
         </div>
       </nav>
 

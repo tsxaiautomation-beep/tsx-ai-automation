@@ -1,8 +1,42 @@
 import { COMPANY_INFO } from '../data/companyData';
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/**
+ * Validate contact inputs clearly before submission so no lead is lost to typos.
+ */
+export function validateLeadInput({ name = '', email = '', phone = '' }) {
+  if (!name.trim() || name.trim().length < 2) {
+    return 'Please enter your full name so we know who to address.';
+  }
+  if (!email.trim() || !EMAIL_RE.test(email.trim())) {
+    return 'Please enter a valid email address (for example: name@company.com).';
+  }
+  const digits = phone.replace(/\D/g, '');
+  if (!phone.trim() || digits.length < 7) {
+    return 'Please enter a valid WhatsApp or phone number with country/city code.';
+  }
+  return '';
+}
+
+async function postFormSubmit(recipient, payload) {
+  const res = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  const isOkFlag = data.success === true || data.success === 'true';
+  return { res, data, isOkFlag };
+}
+
 /**
  * Submit a lead or contact inquiry directly to both htm69404@gmail.com and
- * tahir@htmaiautomation.com via FormSubmit AJAX, plus local Express API when running locally.
+ * tahir@htmaiautomation.com via FormSubmit AJAX, plus secondary endpoint failover
+ * and local Express persistence when on localhost.
  */
 export async function submitLead({
   name,
@@ -14,53 +48,59 @@ export async function submitLead({
   source = 'HTM AI Automation Website',
   subjectPrefix = 'HTM AI Automation Lead',
 }) {
+  const validationError = validateLeadInput({ name, email, phone });
+  if (validationError) {
+    throw new Error(validationError);
+  }
+
   const payload = {
-    _subject: `${subjectPrefix}: ${name || 'New Inquiry'}`,
+    _subject: `${subjectPrefix}: ${name.trim()}`,
     _cc: COMPANY_INFO.formSubmitCc,
-    _replyto: email || COMPANY_INFO.email,
+    _replyto: email.trim(),
     _template: 'table',
     _captcha: 'false',
     _url: typeof window !== 'undefined' ? window.location.href : COMPANY_INFO.domain,
-    'Client Name': name || 'Not provided',
-    'WhatsApp / Phone': phone || 'Not provided',
-    'Client Email': email || 'Not provided',
-    ...(company ? { 'Company / Brand': company } : {}),
+    'Client Name': name.trim(),
+    'WhatsApp / Phone': phone.trim(),
+    'Client Email': email.trim(),
+    ...(company ? { 'Company / Brand': company.trim() } : {}),
     ...(service ? { 'Service Needed': service } : {}),
-    'Message / Requirements': message || 'Consultation request',
+    'Message / Requirements': message.trim() || 'Consultation request',
     'Submitted At': new Date().toISOString(),
     'Source': source,
   };
 
   let emailSent = false;
-  let needsActivation = false;
   let lastError = null;
 
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${COMPANY_INFO.formSubmitPrimary}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const data = await res.json().catch(() => ({}));
-    const isOkFlag = data.success === true || data.success === 'true';
-
-    if (res.ok && isOkFlag) {
+    const primary = await postFormSubmit(COMPANY_INFO.formSubmitPrimary, payload);
+    if (primary.res.ok && primary.isOkFlag) {
       emailSent = true;
-    } else if (typeof data.message === 'string' && /activate/i.test(data.message)) {
-      needsActivation = true;
-      lastError = data.message;
     } else {
-      lastError = data.message || `HTTP ${res.status}`;
+      lastError = primary.data?.message || `HTTP ${primary.res.status}`;
     }
   } catch (err) {
     lastError = err?.message || 'Network request failed';
   }
 
-  // Only attempt local dev API when actually running on localhost
+  // Automatic failover to business mailbox if primary endpoint fails or is unactivated
+  if (!emailSent && COMPANY_INFO.formSubmitCc) {
+    try {
+      const backupPayload = { ...payload, _cc: COMPANY_INFO.formSubmitPrimary };
+      const secondary = await postFormSubmit(COMPANY_INFO.formSubmitCc, backupPayload);
+      if (secondary.res.ok && secondary.isOkFlag) {
+        emailSent = true;
+        lastError = null;
+      } else if (!lastError) {
+        lastError = secondary.data?.message || `HTTP ${secondary.res.status}`;
+      }
+    } catch {
+      // Keep original error message
+    }
+  }
+
+  // Local dev API log when running on localhost
   if (
     typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
@@ -69,19 +109,22 @@ export async function submitLead({
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name,
-        phone,
-        email,
-        company,
+        name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        company: company.trim(),
         service,
-        details: message,
+        details: message.trim(),
       }),
     }).catch(() => {});
   }
 
-  if (!emailSent && !needsActivation) {
-    throw new Error(lastError || 'Failed to deliver email.');
+  if (!emailSent) {
+    throw new Error(
+      lastError ||
+        `Email service could not confirm delivery right now. Please click WhatsApp or email ${COMPANY_INFO.email}.`
+    );
   }
 
-  return { ok: true, needsActivation, message: lastError || 'Sent successfully' };
+  return { ok: true, message: 'Sent successfully' };
 }

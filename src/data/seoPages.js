@@ -28,7 +28,7 @@ export const SEO_ROUTES = [
     changefreq: 'weekly',
     title: 'HTM AI Automation — AI Automation Agency in Pakistan & Global',
     description:
-      'Leading AI automation agency in Pakistan (Karachi) and globally. Custom AI chatbots, WhatsApp bots, AI voice agents, n8n workflows, and web development.',
+      'Top AI automation agency in Pakistan (Karachi) & globally. WhatsApp AI chatbots, 24/7 voice agents, n8n workflows & web systems in 7–14 days.',
     keywords:
       'HTM AI Automation, AI automation agency, AI automation agency Pakistan, AI automation agency Karachi, AI chatbot development Pakistan, AI agent development company Pakistan, custom AI chatbot for business, WhatsApp chatbot Pakistan, AI voice agent, AI receptionist, AI call agent, n8n automation expert, Make.com Zapier automation, AI powered website development, ecommerce website with AI chatbot, CRM automation, Global',
     badge: 'GLOBAL AI AUTOMATION AGENCY',
@@ -118,7 +118,7 @@ export const SEO_ROUTES = [
     changefreq: 'weekly',
     title: 'WhatsApp Chatbot Pakistan & Business API Bots | HTM AI',
     description:
-      'Official WhatsApp Business API AI chatbot in Pakistan & globally replying in under 3s in English and Roman Urdu. Understands voice notes and books calls 24/7.',
+      'Official WhatsApp Business API AI chatbot in Pakistan & globally. Replies in <3s in English & Roman Urdu, understands voice notes, and books calls 24/7.',
     keywords:
       'WhatsApp chatbot Pakistan, WhatsApp AI bot for business, WhatsApp Business API chatbot, AI appointment booking bot, WhatsApp chatbot banwana hai Pakistan mein, Roman Urdu WhatsApp bot',
     badge: 'OFFICIAL META WHATSAPP CLOUD API',
@@ -190,7 +190,7 @@ export const SEO_ROUTES = [
     changefreq: 'weekly',
     title: 'AI Voice Agent & AI Receptionist Call Agent | HTM AI',
     description:
-      'Human-sounding AI voice agents, AI receptionists, and AI call agents in Pakistan & globally in English and Urdu. Answer inbound calls and book meetings 24/7.',
+      'Human-sounding AI voice agents, receptionists & call agents in Pakistan & globally (English & Urdu). Answer calls and book meetings 24/7.',
     keywords:
       'AI voice agent Pakistan, AI receptionist, AI call agent, automated phone calling AI, AI voice agent, AI appointment booking phone agent',
     badge: 'SUB-600MS CONVERSATIONAL VOICE AI',
@@ -334,7 +334,7 @@ export const SEO_ROUTES = [
     changefreq: 'weekly',
     title: 'AI-Powered Website & E-Commerce Chatbot Development | HTM AI',
     description:
-      'Website development company in Karachi & globally building AI-powered business and ecommerce websites with AI chatbot integration, WhatsApp sync, and top SEO.',
+      'Website development company in Karachi & globally building AI-powered websites & e-commerce stores with AI chatbot integration and top SEO.',
     keywords:
       'AI powered website development, website with AI chatbot, website development company Karachi, business website with chatbot integration, ecommerce website with AI chatbot, AI website builder Pakistan, React Next.js agency',
     badge: 'NEXT-GEN WEB ARCHITECTURE + AI',
@@ -607,7 +607,7 @@ export const SEO_ROUTES = [
     changefreq: 'weekly',
     title: 'Contact HTM AI Automation | Free AI Audit & WhatsApp Desk',
     description:
-      'Contact HTM AI Automation via email (tahir@htmaiautomation.com, htm69404@gmail.com) or 24/7 WhatsApp (+92 336 3925950). Book a free 30-minute AI automation audit.',
+      'Contact HTM AI Automation at tahir@htmaiautomation.com, htm69404@gmail.com, or WhatsApp +92 336 3925950 for a free 30-min AI audit.',
     keywords:
       'Contact HTM AI Automation, tahir@htmaiautomation.com, htm69404@gmail.com, AI automation agency contact Pakistan, book AI chatbot consultation, WhatsApp chatbot inquiry',
     badge: '24/7 CONSULTATION & INQUIRY DESK',
@@ -742,6 +742,16 @@ export function buildSchemaGraph(pathname = '/') {
         'E-Commerce Chatbot Integration',
         'Custom Enterprise ERP',
       ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: COMPANY_INFO.name,
+      alternateName: ['HTM AI', 'htmaiautomation.com'],
+      description: COMPANY_INFO.description,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      inLanguage: 'en',
     },
     {
       '@type': 'WebSite',
