@@ -30,7 +30,7 @@ export const SEO_ROUTES = [
     description:
       'Top AI automation agency in Pakistan (Karachi) & globally. WhatsApp AI chatbots, 24/7 voice agents, n8n workflows & web systems in 7–14 days.',
     keywords:
-      'HTM AI Automation, AI automation agency, AI automation agency Pakistan, AI automation agency Karachi, AI chatbot development Pakistan, AI agent development company Pakistan, custom AI chatbot for business, WhatsApp chatbot Pakistan, AI voice agent, AI receptionist, AI call agent, n8n automation expert, Make.com Zapier automation, AI powered website development, ecommerce website with AI chatbot, CRM automation, Global',
+      'HTM AI Automation, AI automation agency, best AI automation agency, AI automation company, AI automation services, business automation agency, workflow automation agency, AI agent development company, autonomous AI agents, enterprise AI automation, AI consulting services, AI integration services, custom AI software development, custom AI chatbot for business, AI chatbot development company, ChatGPT chatbot for website, OpenAI GPT-4o chatbot, Claude AI business agent, RAG AI chatbot, multilingual AI chatbot, AI customer support chatbot, customer support automation, WhatsApp chatbot, WhatsApp AI agent, WhatsApp Business API chatbot, WhatsApp Cloud API automation, Instagram DM automation bot, omnichannel AI messaging, AI voice agent, AI receptionist, 24/7 AI call agent, inbound outbound AI phone agent, AI appointment booking bot, n8n automation expert, Make.com automation consultant, Zapier workflow automation, CRM automation, HubSpot automation, GoHighLevel AI automation, Zoho Salesforce workflow sync, AI lead generation automation, AI sales automation, AI SDR agent, AI email marketing automation, B2B cold email automation, AI powered website development, website with AI chatbot, ecommerce website with AI chatbot, Shopify WooCommerce AI chatbot, AI automation agency Pakistan, AI automation agency Karachi, AI automation agency Lahore Islamabad, AI automation agency Dubai UAE, AI automation agency UK USA Saudi Arabia Global, WhatsApp chatbot banwana hai, AI chatbot kitne mein banta hai, customer support automate kaise karein',
     badge: 'GLOBAL AI AUTOMATION AGENCY',
     h1: 'AI Automation Agency for Custom Chatbots, Voice Agents & Web Systems',
     heroLead: '',
@@ -48,7 +48,7 @@ export const SEO_ROUTES = [
     description:
       'Custom AI chatbot and AI agent development company in Pakistan & globally. ChatGPT website bots and AI software automating 78%+ support and CRM leads.',
     keywords:
-      'AI chatbot development Pakistan, AI agent development company Pakistan, AI chatbot automation agency, custom AI chatbot for business, ChatGPT chatbot for website, AI customer support chatbot, chatbot developer Karachi, AI software, customer support automation',
+      'AI chatbot development, AI chatbot development Pakistan, AI agent development company, autonomous AI agents, enterprise AI agents, AI chatbot automation agency, custom AI chatbot for business, ChatGPT chatbot for website, OpenAI GPT-4o assistant, Claude AI chatbot, RAG knowledge base bot, AI customer support chatbot, chatbot developer Karachi, AI software development, customer support automation, multilingual AI chatbot, SaaS AI assistant',
     badge: 'CUSTOM AI CHATBOT & AGENT ENGINEERING',
     h1: 'Custom AI Chatbot & AI Agent Development for Websites & Support',
     heroLead:
@@ -118,9 +118,9 @@ export const SEO_ROUTES = [
     changefreq: 'weekly',
     title: 'WhatsApp Chatbot Pakistan & Business API Bots | HTM AI',
     description:
-      'Official WhatsApp Business API AI chatbot in Pakistan & globally. Replies in <3s in English & Roman Urdu, understands voice notes, and books calls 24/7.',
+      'Official WhatsApp Business API AI chatbot in Pakistan & globally. Replies in <3s in English & Urdu, understands voice notes & books calls 24/7.',
     keywords:
-      'WhatsApp chatbot Pakistan, WhatsApp AI bot for business, WhatsApp Business API chatbot, AI appointment booking bot, WhatsApp chatbot banwana hai Pakistan mein, Roman Urdu WhatsApp bot',
+      'WhatsApp chatbot, WhatsApp chatbot Pakistan, WhatsApp AI agent, WhatsApp AI bot for business, official WhatsApp Business API chatbot, WhatsApp Cloud API automation, WhatsApp order booking bot, WhatsApp customer service automation, AI appointment booking bot, Instagram DM automation, Messenger AI bot, voice note AI chatbot, Roman Urdu WhatsApp bot, WhatsApp chatbot banwana hai Pakistan mein, WhatsApp automation UAE UK USA',
     badge: 'OFFICIAL META WHATSAPP CLOUD API',
     h1: 'Official WhatsApp Business API Chatbot & Appointment Booking Bot',
     heroLead:
@@ -192,7 +192,7 @@ export const SEO_ROUTES = [
     description:
       'Human-sounding AI voice agents, receptionists & call agents in Pakistan & globally (English & Urdu). Answer calls and book meetings 24/7.',
     keywords:
-      'AI voice agent Pakistan, AI receptionist, AI call agent, automated phone calling AI, AI voice agent, AI appointment booking phone agent',
+      'AI voice agent, AI voice agent Pakistan, 24/7 AI receptionist, AI call agent, AI calling agent, AI phone assistant, automated phone calling AI, conversational voice AI, AI appointment booking phone agent, inbound outbound AI call center automation, Vapi Retell Twilio AI voice bot, AI cold calling & COD confirmation agent',
     badge: 'SUB-600MS CONVERSATIONAL VOICE AI',
     h1: 'AI Voice Agents, AI Receptionist & 24/7 Automated AI Call Agents',
     heroLead:
@@ -264,7 +264,7 @@ export const SEO_ROUTES = [
     description:
       'AI automation company in Pakistan & globally for n8n, Make.com, Zapier, AI lead generation, AI sales automation, and CRM sync. Save 40+ hours weekly.',
     keywords:
-      'AI automation company, business automation Pakistan, n8n automation expert Pakistan, Make.com Zapier automation Pakistan, CRM automation Pakistan, AI lead generation automation, AI sales automation, workflow automation agency, ERP integration',
+      'AI automation company, business automation services, workflow automation agency, business automation Pakistan, n8n automation expert, self-hosted n8n workflows, Make.com automation consultant, Zapier automation expert, CRM automation, HubSpot GoHighLevel Zoho Salesforce automation, Airtable Google Sheets automation, AI lead generation automation, AI sales automation, invoice OCR automation, custom API webhook ERP integration, done-for-you AI automation',
     badge: 'N8N • MAKE • ZAPIER • SALES & CRM AI',
     h1: 'AI Sales, Lead Generation, n8n, Make.com & CRM Business Automation',
     heroLead:
@@ -336,7 +336,7 @@ export const SEO_ROUTES = [
     description:
       'Website development company in Karachi & globally building AI-powered websites & e-commerce stores with AI chatbot integration and top SEO.',
     keywords:
-      'AI powered website development, website with AI chatbot, website development company Karachi, business website with chatbot integration, ecommerce website with AI chatbot, AI website builder Pakistan, React Next.js agency',
+      'AI powered website development, website with AI chatbot, ecommerce website with AI chatbot, Shopify AI chatbot, WooCommerce AI support bot, custom React Next.js website development, website development company Karachi, business website with chatbot integration, AI website builder Pakistan, SaaS web application development, conversion optimization web agency',
     badge: 'NEXT-GEN WEB ARCHITECTURE + AI',
     h1: 'AI-Powered Business & E-Commerce Website Development with Chatbots',
     heroLead:
@@ -408,7 +408,7 @@ export const SEO_ROUTES = [
     description:
       'Autonomous B2B cold email outreach with AI personalization, SPF/DKIM/DMARC setup, 99%+ inbox deliverability & instant WhatsApp reply sync.',
     keywords:
-      'AI email marketing, cold email automation, B2B lead generation automation, AI sales automation, automated outreach agency',
+      'AI email marketing automation, cold email automation, AI outreach agency, B2B lead generation automation, AI sales automation, AI SDR outbound agent, SPF DKIM DMARC deliverability setup, abandoned cart email & WhatsApp recovery',
     badge: '99.2% PRIMARY INBOX DELIVERABILITY',
     h1: 'AI Email Marketing & Autonomous B2B Cold Outreach Systems',
     heroLead:
@@ -469,7 +469,7 @@ export const SEO_ROUTES = [
     description:
       'Industry-tuned AI chatbots, WhatsApp bots & AI receptionists for Restaurants, Clinics, Real Estate agencies & E-Commerce stores worldwide.',
     keywords:
-      'AI chatbot for restaurant, AI chatbot for clinic, AI chatbot for real estate, AI chatbot for ecommerce, WhatsApp bot for clinics Pakistan, real estate AI automation, restaurant booking bot',
+      'AI automation for real estate, AI chatbot for restaurant, AI chatbot for clinic, AI chatbot for real estate, AI chatbot for ecommerce, WhatsApp bot for medical clinics, real estate property AI qualification, restaurant table booking AI bot, AI for education & universities, AI for auto dealerships, AI for law firms accounting & manufacturing',
     badge: 'TAILORED INDUSTRY AI BLUEPRINTS',
     h1: 'AI Automation Solutions for Restaurants, Clinics, Real Estate & E-Commerce',
     heroLead:
@@ -681,11 +681,17 @@ export function buildSchemaGraph(pathname = '/') {
         { '@type': 'Country', name: 'United Kingdom' },
         { '@type': 'Country', name: 'United Arab Emirates' },
         { '@type': 'Country', name: 'Saudi Arabia' },
+        { '@type': 'Country', name: 'Canada' },
+        { '@type': 'Country', name: 'Australia' },
+        { '@type': 'Country', name: 'Singapore' },
         { '@type': 'Country', name: 'Pakistan' },
+        { '@type': 'City', name: 'New York' },
+        { '@type': 'City', name: 'London' },
+        { '@type': 'City', name: 'Dubai' },
+        { '@type': 'City', name: 'Riyadh' },
         { '@type': 'City', name: 'Karachi' },
         { '@type': 'City', name: 'Lahore' },
         { '@type': 'City', name: 'Islamabad' },
-        { '@type': 'City', name: 'Dubai' },
       ],
       address: {
         '@type': 'PostalAddress',
@@ -730,17 +736,28 @@ export function buildSchemaGraph(pathname = '/') {
         'https://wa.me/923363925950',
       ],
       knowsAbout: [
-        'AI Automation',
+        'AI Automation Agency Services',
+        'Business Process Automation',
         'Custom AI Chatbot Development',
-        'WhatsApp Business API Chatbot',
-        'AI Voice Agents',
-        'AI Receptionist Systems',
-        'n8n Workflow Automation',
-        'Make.com & Zapier Automation',
-        'CRM Automation',
-        'AI-Powered Website Development',
-        'E-Commerce Chatbot Integration',
-        'Custom Enterprise ERP',
+        'Autonomous AI Agents',
+        'Enterprise AI Agent Development',
+        'Retrieval-Augmented Generation (RAG) Chatbots',
+        'OpenAI GPT-4o & Claude Integrations',
+        'WhatsApp Business Cloud API Chatbots',
+        'WhatsApp Order & Appointment Bots',
+        'Instagram DM & Messenger AI Automation',
+        'AI Voice Agents & Calling Bots',
+        '24/7 AI Phone Receptionists',
+        'Inbound & Outbound Voice AI',
+        'n8n Self-Hosted Workflow Automation',
+        'Make.com & Zapier Automation Pipelines',
+        'CRM Automation (HubSpot, GoHighLevel, Salesforce, Zoho, Pipedrive)',
+        'AI Lead Generation & AI SDR Sales Automation',
+        'AI Email Marketing & Cold Outreach Infrastructure',
+        'AI-Powered React & Next.js Website Development',
+        'Shopify & WooCommerce AI Shopping & Support Chatbots',
+        'AI Automation for Real Estate, Medical Clinics, Restaurants & E-Commerce',
+        'Custom API Webhooks & Enterprise ERP Synchronization',
       ],
     },
     {
@@ -749,17 +766,8 @@ export function buildSchemaGraph(pathname = '/') {
       url: `${SITE_URL}/`,
       name: COMPANY_INFO.name,
       alternateName: ['HTM AI', 'htmaiautomation.com'],
-      description: COMPANY_INFO.description,
-      publisher: { '@id': `${SITE_URL}/#organization` },
-      inLanguage: 'en',
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: `${SITE_URL}/`,
-      name: COMPANY_INFO.name,
       description:
-        'Global AI Automation Agency building custom AI chatbots, WhatsApp bots, AI voice agents, n8n workflows & high-speed websites.',
+        'Global AI Automation Agency building custom AI chatbots, WhatsApp Cloud API bots, AI voice agents, n8n workflows, CRM automations & high-speed websites.',
       inLanguage: ['en', 'ur'],
       publisher: { '@id': `${SITE_URL}/#organization` },
     },

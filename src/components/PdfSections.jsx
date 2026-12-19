@@ -261,6 +261,45 @@ const PRICING_TIERS = [
   },
 ];
 
+const GLOBAL_CAPABILITIES = [
+  {
+    title: 'AI Automation Agency & Custom AI Software',
+    desc: 'Done-for-you AI agency engineering, AI agent development, autonomous AI workflows, enterprise process automation, and AI consulting built cleanly around your internal team.',
+    path: '/ai-chatbots/',
+    tags: ['AI Agent Development', 'Autonomous Agents', 'AI Consulting'],
+  },
+  {
+    title: 'Custom ChatGPT, Claude & RAG Chatbots',
+    desc: 'Website AI chatbots, OpenAI GPT-4o assistants, knowledge-base RAG bots, and multilingual AI customer support resolving 78%+ of queries across SaaS, portals, and websites.',
+    path: '/ai-chatbots/',
+    tags: ['Custom AI Chatbot', 'ChatGPT Website Bot', 'RAG Support AI'],
+  },
+  {
+    title: 'WhatsApp Cloud API & Social DM Automation',
+    desc: 'Official WhatsApp Business API chatbot, WhatsApp order & appointment bots, Instagram DM automation, Messenger AI, and bilingual Roman Urdu + English voice note responders.',
+    path: '/whatsapp-chatbot/',
+    tags: ['WhatsApp Cloud API', 'Instagram DM Bot', 'Appointment Booking'],
+  },
+  {
+    title: '24/7 AI Voice Agents & Phone Receptionists',
+    desc: 'Human-sounding inbound AI receptionist, outbound AI sales & COD confirmation calling bots, real-time speech transcription, and instant calendar scheduling.',
+    path: '/ai-voice-agents/',
+    tags: ['AI Voice Agent', 'AI Receptionist', 'Outbound AI Calls'],
+  },
+  {
+    title: 'n8n, Make.com, Zapier & CRM Automation',
+    desc: 'Self-hosted n8n workflows, Make.com scenarios, Zapier integrations, HubSpot, GoHighLevel, Salesforce, Zoho, Airtable & Google Sheets CRM automation, AI lead generation, and B2B cold email.',
+    path: '/workflow-automation/',
+    tags: ['n8n & Make.com', 'HubSpot / GHL CRM', 'AI Sales & Cold Email'],
+  },
+  {
+    title: 'AI-Powered Websites & E-Commerce (Global)',
+    desc: 'Fast React/Next.js business websites, Shopify & WooCommerce stores with built-in AI shopping assistants — serving Karachi, Lahore, Islamabad, Dubai UAE, Saudi Arabia, UK, USA, Canada & worldwide.',
+    path: '/ai-web-development/',
+    tags: ['Shopify / WooCommerce AI', 'React Web Systems', 'Pakistan & Worldwide'],
+  },
+];
+
 function linkNav(e, path, onNavigate) {
   if (!onNavigate) return;
   e.preventDefault();
@@ -922,6 +961,66 @@ export default function PdfSections({ onOpenModal, onNavigate }) {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 10: Global AI Solutions & Worldwide Coverage Directory */}
+      <section className="py-14 sm:py-16 bg-[#09090B] border-b border-white/[0.06]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-red-400 mb-2">
+                  Complete Engineering Stack & Global Markets
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                  Everything we automate across channels, tools, and regions.
+                </h2>
+              </div>
+              <a
+                href="/contact/"
+                onClick={(e) => linkNav(e, '/contact/', onNavigate)}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-400 hover:text-red-300 shrink-0"
+              >
+                <span>Request custom integration</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {GLOBAL_CAPABILITIES.map((cap, idx) => (
+              <Reveal key={cap.title} delay={idx * 45}>
+                <a
+                  href={cap.path}
+                  onClick={(e) => linkNav(e, cap.path, onNavigate)}
+                  className="htm-card p-5 flex flex-col justify-between gap-4 h-full group"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <h3 className="text-base font-bold text-white group-hover:text-red-400 transition-colors leading-snug">
+                        {cap.title}
+                      </h3>
+                      <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:text-red-400 shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                      {cap.desc}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/[0.06]">
+                    {cap.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </a>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
