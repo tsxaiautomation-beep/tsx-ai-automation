@@ -40,7 +40,9 @@ export function renderRoute(pathname = '/') {
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="HTM AI Automation — AI Automation Agency" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="en_PK" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_CA" />
+  <meta property="og:locale:alternate" content="en_AE" />
   <meta property="article:modified_time" content="${today}" />
 
   <!-- Twitter Card -->

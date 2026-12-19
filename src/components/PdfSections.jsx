@@ -40,7 +40,7 @@ const CORE_SYSTEMS = [
     icon: MessageSquare,
     title: 'WhatsApp AI Agent',
     badge: 'Official WhatsApp Cloud API',
-    desc: 'Custom WhatsApp chatbot built on the official Meta Business API for Pakistan (Karachi, Lahore, Islamabad) and global businesses. Understands text and voice notes in English, Urdu, and Roman Urdu, shares catalogs, qualifies buyers, and books appointments live.',
+    desc: 'Custom WhatsApp chatbot built on the official Meta Business API for the UAE (Dubai, Abu Dhabi), Saudi Arabia, Qatar, UK, US, and Canada. Understands text and voice notes in English, Arabic, and international languages, shares catalogs, qualifies buyers, and books appointments live.',
     path: '/whatsapp-chatbot/',
     cta: 'Explore WhatsApp AI Agent',
   },
@@ -121,7 +121,7 @@ const PIPELINE_STEPS = [
   {
     step: '02',
     title: 'AI replies in seconds',
-    desc: 'Trained strictly on your catalog and rules, your agent answers clearly in English, Urdu, or the customer’s language.',
+    desc: 'Trained strictly on your catalog and rules, your agent responds naturally in English, Arabic, or your customer’s language.',
   },
   {
     step: '03',
@@ -136,10 +136,10 @@ const PIPELINE_STEPS = [
 ];
 
 const PIPELINE_SAMPLE = [
-  { name: 'Ayesha K.', source: 'WhatsApp', stage: 'Booked', time: 'Just now', tone: 'emerald' },
-  { name: 'Bilal R.', source: 'Instagram message', stage: 'Qualified', time: '2m ago', tone: 'amber' },
-  { name: 'Hina S.', source: 'Website form', stage: 'New', time: '5m ago', tone: 'zinc' },
-  { name: 'Usman T.', source: 'Phone call', stage: 'Booked', time: '12m ago', tone: 'emerald' },
+  { name: 'Sarah M. (New York)', source: 'WhatsApp Business API', stage: 'Booked', time: 'Just now', tone: 'emerald' },
+  { name: 'James W. (London)', source: 'Instagram message', stage: 'Qualified', time: '2m ago', tone: 'amber' },
+  { name: 'Tariq A. (Dubai, UAE)', source: 'Website form', stage: 'New', time: '5m ago', tone: 'zinc' },
+  { name: 'Liam K. (Toronto)', source: 'Phone call', stage: 'Booked', time: '12m ago', tone: 'emerald' },
 ];
 
 const INDUSTRIES_DATA = [
@@ -160,13 +160,13 @@ const INDUSTRIES_DATA = [
   },
   {
     name: 'E-commerce',
-    summary: 'Shopify/WooCommerce order tracking, COD verification via WhatsApp, abandoned cart recovery, and product sizing guidance.',
-    outcome: 'Automated support & COD confirmations',
+    summary: 'Shopify Plus & WooCommerce parcel lookup, instant sizing advice, abandoned cart recovery, and VIP WhatsApp support.',
+    outcome: 'Higher checkouts & fewer tickets',
   },
   {
     name: 'Education',
-    summary: 'Admissions fee inquiries, campus tour bookings, prospectus sharing, and automated follow-ups for open cohorts.',
-    outcome: 'Zero unanswered admission queries',
+    summary: 'Admissions inquiries, cohort schedules, program PDF delivery, and advisor call booking across international timezones.',
+    outcome: 'Zero unanswered enrollment inquiries',
   },
   {
     name: 'Auto dealerships',
@@ -193,23 +193,23 @@ const INDUSTRIES_DATA = [
 const WHY_HTM = [
   {
     icon: Globe,
-    title: 'Multilingual',
-    desc: 'Fluent across English, Urdu, Roman Urdu, and Arabic—answering voice notes and real buyer questions from "WhatsApp chatbot banwana hai" to "customer support automate kaise karein".',
+    title: 'Multilingual & Timezone-Ready',
+    desc: 'Fluent across English, Arabic, French, and Spanish—serving New York, London, Toronto, Dubai, and Riyadh round the clock.',
   },
   {
     icon: ShieldCheck,
     title: 'Official WhatsApp API',
-    desc: 'Compliant Meta Cloud API architecture built for reliable uptime, approved templates, and multi-agent escalation.',
+    desc: 'Compliant Meta Cloud API architecture engineered for enterprise reliability, approved templates, and multi-agent escalation.',
   },
   {
     icon: DollarSign,
-    title: 'Fixed scope and price',
-    desc: 'Every deliverable and milestone is agreed upfront—no runaway hourly retainers or unexpected add-ons.',
+    title: 'Fixed Scope (USD / GBP / AED)',
+    desc: 'Clear milestone pricing aligned to your business case—never open-ended hourly retainers or agency lock-in.',
   },
   {
     icon: Headphones,
-    title: 'Direct support',
-    desc: 'Talk directly with the engineering team building your bots, CRM webhooks, and website integrations.',
+    title: 'Direct Engineering Support',
+    desc: 'Work directly with the automation engineers building your voice agents, bots, HubSpot/GoHighLevel CRM webhooks, and storefronts.',
   },
 ];
 
@@ -220,9 +220,9 @@ const PRICING_TIERS = [
     desc: 'Ideal for launching a custom AI chatbot on your website or an official WhatsApp Cloud API FAQ & lead-capture assistant.',
     features: [
       'Custom website AI chatbot or WhatsApp AI bot',
-      'Trained on your catalog, pricing & FAQs',
-      'Google Sheets / email lead notifications',
-      'English + Roman Urdu language support',
+      'Trained on your catalog, pricing & SOPs',
+      'HubSpot / Google Sheets lead notifications',
+      'English, Arabic & multilingual support',
       '3 to 7 day rapid launch',
     ],
     recommended: false,
@@ -276,13 +276,13 @@ const GLOBAL_CAPABILITIES = [
   },
   {
     title: 'WhatsApp Cloud API & Social DM Automation',
-    desc: 'Official WhatsApp Business API chatbot, WhatsApp order & appointment bots, Instagram DM automation, Messenger AI, and bilingual Roman Urdu + English voice note responders.',
+    desc: 'Official WhatsApp Business API chatbot, WhatsApp order & appointment bots, Instagram DM automation, Messenger AI, and English + Arabic voice note responders.',
     path: '/whatsapp-chatbot/',
     tags: ['WhatsApp Cloud API', 'Instagram DM Bot', 'Appointment Booking'],
   },
   {
     title: '24/7 AI Voice Agents & Phone Receptionists',
-    desc: 'Human-sounding inbound AI receptionist, outbound AI sales & COD confirmation calling bots, real-time speech transcription, and instant calendar scheduling.',
+    desc: 'Human-sounding inbound AI receptionist, outbound AI sales & appointment-confirmation calling bots, real-time transcription, and instant calendar scheduling.',
     path: '/ai-voice-agents/',
     tags: ['AI Voice Agent', 'AI Receptionist', 'Outbound AI Calls'],
   },
@@ -293,10 +293,10 @@ const GLOBAL_CAPABILITIES = [
     tags: ['n8n & Make.com', 'HubSpot / GHL CRM', 'AI Sales & Cold Email'],
   },
   {
-    title: 'AI-Powered Websites & E-Commerce (Global)',
-    desc: 'Fast React/Next.js business websites, Shopify & WooCommerce stores with built-in AI shopping assistants — serving Karachi, Lahore, Islamabad, Dubai UAE, Saudi Arabia, UK, USA, Canada & worldwide.',
+    title: 'AI-Powered Websites & Global Markets',
+    desc: 'Fast React & Next.js business websites, Shopify Plus & WooCommerce stores with built-in AI shopping assistants — tailored for the USA, UK, Canada, Dubai UAE, Saudi Arabia, Qatar & worldwide.',
     path: '/ai-web-development/',
-    tags: ['Shopify / WooCommerce AI', 'React Web Systems', 'Pakistan & Worldwide'],
+    tags: ['Shopify / React AI', 'US • UK • Canada', 'Dubai • Saudi • Gulf'],
   },
 ];
 
@@ -410,7 +410,7 @@ export default function PdfSections({ onOpenModal, onNavigate }) {
                 Three systems that run your front desk.
               </h2>
               <p className="mt-3 text-base text-zinc-400">
-                Built for reliability across customer support, AI lead generation, and automated sales pipelines—tailored by our AI automation agency for Pakistan, Karachi, and international markets.
+                Built for reliability across customer support, AI lead generation, and automated sales pipelines—tailored by our AI automation agency for high-growth teams in the US, UK, Canada, UAE, and Gulf countries.
               </p>
             </div>
           </Reveal>
@@ -614,7 +614,7 @@ export default function PdfSections({ onOpenModal, onNavigate }) {
                     Built for businesses that live on messaging.
                   </h2>
                   <p className="mt-2 text-sm sm:text-base text-zinc-400">
-                    Click an industry below to see how HTM AI Automation handles inquiries, bookings, and sales across Pakistan and worldwide.
+                    Click an industry below to see how HTM AI Automation handles inquiries, bookings, and sales across North America, the UK, Europe, and the Gulf.
                   </p>
                 </div>
                 <a

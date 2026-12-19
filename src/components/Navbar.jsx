@@ -301,7 +301,7 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
                   Direct Global Desk
                 </div>
                 <p className="text-xs text-zinc-300 leading-relaxed mb-4">
-                  Now onboarding clients worldwide — serving businesses across the USA, UK, UAE, Saudi Arabia, Europe, and Pakistan.
+                  Timezone-aligned AI automation & web systems for businesses across the USA, UK, Canada, UAE, Saudi Arabia, Qatar & worldwide.
                 </p>
                 <div className="space-y-2.5 text-xs text-zinc-100 font-medium">
                   <a

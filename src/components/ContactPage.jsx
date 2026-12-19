@@ -392,7 +392,7 @@ export default function ContactPage({ route, onNavigate }) {
               </div>
               <div className="flex items-center gap-2.5 text-zinc-300">
                 <MapPin className="w-4 h-4 text-red-400 shrink-0" />
-                <span>Karachi, Pakistan — serving clients worldwide</span>
+                <span>Serving US, UK, Canada, UAE & Gulf Markets (EST • GMT • GST)</span>
               </div>
               <div className="flex items-center gap-2.5 text-zinc-300">
                 <Clock className="w-4 h-4 text-zinc-400 shrink-0" />

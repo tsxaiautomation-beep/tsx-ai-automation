@@ -14,10 +14,10 @@ import { COMPANY_INFO } from '../data/companyData';
 
 const CONVERSATIONS = {
   en: {
-    label: 'English',
+    label: 'US & Canada',
     customerName: 'Daniel Brooks',
     channel: 'WhatsApp Business API',
-    status: 'Booked • Saturday 3:00 PM',
+    status: 'Booked • Saturday 3:00 PM EST',
     messages: [
       {
         from: 'user',
@@ -27,7 +27,7 @@ const CONVERSATIONS = {
       {
         from: 'bot',
         time: '9:14 PM',
-        text: 'Hi! Yes, our automated assistant replies 24/7 in seconds. We have open slots on Saturday at 11:00 AM, 3:00 PM, and 5:30 PM. Which works best?',
+        text: 'Hi! Yes, our automated assistant replies 24/7 in seconds. We have open slots on Saturday at 11:00 AM, 3:00 PM, and 5:30 PM EST. Which works best?',
       },
       {
         from: 'user',
@@ -37,41 +37,41 @@ const CONVERSATIONS = {
       {
         from: 'bot',
         time: '9:15 PM',
-        text: 'Booked for Daniel Brooks on Saturday at 3:00 PM. Your calendar invite is sent and lead synced to CRM.',
+        text: 'Booked for Daniel Brooks on Saturday at 3:00 PM. Your calendar invite is sent and lead synced to HubSpot.',
       },
     ],
   },
-  ur: {
-    label: 'Roman Urdu',
-    customerName: 'Saad Mahmood',
-    channel: 'WhatsApp + Web Chat',
-    status: 'Qualified • Quote Sent',
+  gulf: {
+    label: 'UK & Gulf',
+    customerName: 'Tariq Al-Mansoor',
+    channel: 'WhatsApp • Dubai & London',
+    status: 'Qualified • AED Quote Sent',
     messages: [
       {
         from: 'user',
         time: '11:42 PM',
-        text: 'Salam! Humein apne business ke liye WhatsApp chatbot banwana hai, price aur launch time kya hoga?',
+        text: 'Marhaba! We run a clinic group in Dubai and London — can you automate WhatsApp bookings in English and Arabic?',
       },
       {
         from: 'bot',
         time: '11:42 PM',
-        text: 'Wa Alaikum Assalam! Starter website ya WhatsApp AI bot 3–7 days mein live ho jata hai. Aap kis industry mein kaam karte hain?',
+        text: 'Marhaba! Yes — our official Meta Cloud API bots handle English and Arabic 24/7, answer fee inquiries, and sync bookings directly to your calendar. How many locations do you manage?',
       },
       {
         from: 'user',
         time: '11:43 PM',
-        text: 'Ecommerce store hai, order tracking aur customer support automate karni hai.',
+        text: 'Three branches (Dubai Marina, Abu Dhabi, and Mayfair). Can we launch within two weeks?',
       },
       {
         from: 'bot',
         time: '11:43 PM',
-        text: 'Bilkul! Hum Shopify order lookup + English/Roman Urdu support connect karte hain. Kal free 30-min call schedule karein?',
+        text: 'Yes! Multi-branch clinic booking launches in 7–14 days with CRM syncing. Would tomorrow at 11:00 AM GST work for a 30-min call?',
       },
     ],
   },
   voice: {
     label: 'Voice Note',
-    customerName: 'Ayesha K.',
+    customerName: 'Sarah Mitchell',
     channel: 'Audio + AI Voice',
     status: 'Transcribed • Slot Reserved',
     messages: [
@@ -80,12 +80,12 @@ const CONVERSATIONS = {
         time: '10:08 PM',
         isVoice: true,
         duration: '0:14',
-        transcript: '“Assalam o Alaikum, I saw your real estate ad — can I book a site visit tomorrow at 4 PM?”',
+        transcript: '“Hi team, I saw your property listing in Toronto — can I schedule a private viewing tomorrow at 4 PM?”',
       },
       {
         from: 'bot',
         time: '10:08 PM',
-        text: 'Got your voice note! Tomorrow at 4:00 PM is available. Shall I lock that in and share the Google Maps pin on WhatsApp?',
+        text: 'Got your voice note! Tomorrow at 4:00 PM is available. Shall I lock that viewing in and send the calendar invite on WhatsApp?',
       },
       {
         from: 'user',
@@ -95,7 +95,7 @@ const CONVERSATIONS = {
       {
         from: 'bot',
         time: '10:09 PM',
-        text: 'Done! Site visit confirmed for tomorrow 4:00 PM. Reminder scheduled & CRM updated automatically.',
+        text: 'Done! Viewing confirmed for tomorrow 4:00 PM. Reminder scheduled & CRM updated automatically.',
       },
     ],
   },
@@ -251,7 +251,7 @@ export default function Hero({ onOpenModal, onNavigate }) {
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-              WhatsApp AI agents, AI voice receptionists, custom AI chatbots, and CRM dashboards that reply in seconds, save every lead, and book appointments day and night, in the language your customers use — engineered by an AI automation agency serving Karachi, Pakistan, and clients worldwide.
+              WhatsApp AI agents, 24/7 AI voice receptionists, custom ChatGPT & Claude chatbots, and n8n CRM pipelines that reply in seconds, qualify every lead, and book appointments day and night — built for ambitious businesses across the US, UK, Canada, UAE, and Gulf countries.
             </p>
 
             {/* CTAs + Zero-Risk Guarantee Line */}
@@ -297,7 +297,7 @@ export default function Hero({ onOpenModal, onNavigate }) {
               </div>
               <div>
                 <div className="text-xl sm:text-2xl font-bold text-white">Multilingual</div>
-                <div className="text-xs sm:text-sm text-zinc-400 mt-0.5">English, Urdu and more</div>
+                <div className="text-xs sm:text-sm text-zinc-400 mt-0.5">English, Arabic & more</div>
               </div>
             </div>
           </div>

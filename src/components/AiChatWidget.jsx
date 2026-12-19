@@ -3,27 +3,27 @@ import { MessageCircle, X, Send, Sparkles, ArrowRight, CheckCheck } from 'lucide
 import { COMPANY_INFO } from '../data/companyData';
 
 const QUICK_PROMPTS = [
-  'WhatsApp AI price?',
-  'WhatsApp chatbot banwana hai',
+  'Pricing in USD / GBP / AED?',
+  'WhatsApp & Arabic support?',
   'Book a free 30-min call',
   'Email & Instagram details',
 ];
 
 function generateReply(query) {
   const q = query.toLowerCase();
-  if (q.includes('banwana') || q.includes('kya') || q.includes('kitne') || q.includes('urdu') || q.includes('salam')) {
-    return `Wa Alaikum Assalam! Starter website ya WhatsApp Cloud API AI bot 3–7 days mein live ho jata hai, aur complete Growth suite (CRM + Voice + Booking) 7–14 days mein. Exact fixed quote ke liye apni requirement WhatsApp (${COMPANY_INFO.formattedPhone}) ya email (${COMPANY_INFO.email} / ${COMPANY_INFO.secondaryEmail}) par share karein.`;
+  if (q.includes('arabic') || q.includes('gulf') || q.includes('dubai') || q.includes('uae') || q.includes('saudi')) {
+    return `Yes! We serve clinics, real estate brokerages, and D2C brands across Dubai, Abu Dhabi, Riyadh, Qatar, the UK, US, and Canada. Our official WhatsApp Cloud API bots & voice agents converse naturally in English & Arabic (including voice notes) and launch in 7–14 days.`;
   }
-  if (q.includes('price') || q.includes('cost') || q.includes('plan') || q.includes('starter') || q.includes('growth')) {
-    return 'We work with fixed milestones across three tiers: Starter (single-channel website or WhatsApp AI bot), Growth (Recommended — full WhatsApp Cloud API agent + CRM pipeline + automated booking), and Custom (AI voice receptionists, e-commerce stores & ERP/n8n systems). Book a free 30-min call for an exact quote!';
+  if (q.includes('price') || q.includes('cost') || q.includes('usd') || q.includes('gbp') || q.includes('aed') || q.includes('plan')) {
+    return 'We operate on clear fixed-milestone pricing in USD, GBP, CAD, or AED across three tiers: Starter (single-channel website or WhatsApp AI bot), Growth (Recommended — full WhatsApp Cloud API agent + CRM pipeline + automated calendar booking), and Custom (24/7 AI voice receptionists, Shopify/Next.js stores & n8n systems). Book a free 30-min audit for an exact scope!';
   }
   if (q.includes('email') || q.includes('contact') || q.includes('insta') || q.includes('phone') || q.includes('whatsapp')) {
-    return `Reach our global desk anytime: Official Email: ${COMPANY_INFO.email} | Gmail: ${COMPANY_INFO.secondaryEmail} | WhatsApp: ${COMPANY_INFO.formattedPhone} | Instagram: ${COMPANY_INFO.instagramHandle}.`;
+    return `Reach our international desk anytime (EST / GMT / GST aligned): Official Email: ${COMPANY_INFO.email} | Support Email: ${COMPANY_INFO.secondaryEmail} | WhatsApp: ${COMPANY_INFO.formattedPhone} | Instagram: ${COMPANY_INFO.instagramHandle}.`;
   }
   if (q.includes('voice') || q.includes('call') || q.includes('receptionist')) {
-    return 'Our 24/7 AI Voice Agents handle inbound support calls and outbound appointment confirmations automatically with human-like pacing, qualifying leads directly into your CRM.';
+    return 'Our 24/7 AI Voice Agents answer inbound business calls with sub-600ms latency in natural US, UK, Canadian, or Arabic accents—qualifying leads and booking calendar slots live inside HubSpot, GoHighLevel, or Salesforce.';
   }
-  return `Thanks for asking! HTM AI Automation builds official WhatsApp AI agents, AI voice receptionists, custom chatbots, n8n/Make workflows, and AI-powered websites (typical launch 7 to 14 days). Email ${COMPANY_INFO.email} or click "Chat on WhatsApp" below for an instant demo!`;
+  return `Thanks for asking! HTM AI Automation builds official WhatsApp AI agents, 24/7 AI voice receptionists, custom chatbots, n8n/Make CRM workflows, and AI-powered websites for businesses in the US, UK, Canada & Gulf (launch in 7–14 days). Email ${COMPANY_INFO.email} or click "Chat on WhatsApp" below!`;
 }
 
 export default function AiChatWidget({ onOpenModal }) {
@@ -34,7 +34,7 @@ export default function AiChatWidget({ onOpenModal }) {
     {
       from: 'bot',
       time: 'Now',
-      text: 'Hi! Ask me about WhatsApp AI Agents, Voice Agents, fixed milestone pricing, or launching in 7–14 days (English or Roman Urdu).',
+      text: 'Hi! Ask about AI chatbots, official WhatsApp bots (English & Arabic), 24/7 AI voice agents, or fixed milestone pricing in USD / GBP / AED.',
     },
   ]);
   const endRef = useRef(null);
@@ -74,7 +74,6 @@ export default function AiChatWidget({ onOpenModal }) {
 
   return (
     <>
-      {/* Chat Assistant Dialog (WhatsApp Animated Theme) */}
       {open && (
         <div
           className="htm-chat-bubble chat-window-pos fixed bottom-20 right-5 z-50 w-[355px] max-w-[calc(100vw-24px)] rounded-2xl bg-[#121215] border border-white/15 shadow-2xl overflow-hidden flex flex-col"
@@ -102,7 +101,7 @@ export default function AiChatWidget({ onOpenModal }) {
                   {isTyping ? (
                     <span className="font-semibold text-emerald-300 animate-pulse">typing...</span>
                   ) : (
-                    <span>online • English & Roman Urdu</span>
+                    <span>online • US • UK • Canada • Gulf</span>
                   )}
                 </div>
               </div>
@@ -158,7 +157,6 @@ export default function AiChatWidget({ onOpenModal }) {
             <div ref={endRef} />
           </div>
 
-          {/* Quick Chips */}
           <div className="px-3 py-2 bg-[#121215] border-t border-white/[0.06] flex flex-wrap gap-1.5">
             {QUICK_PROMPTS.map((q) => (
               <button
@@ -188,7 +186,7 @@ export default function AiChatWidget({ onOpenModal }) {
           >
             <input
               type="text"
-              placeholder="Ask anything (English or Roman Urdu)..."
+              placeholder="Ask anything about AI automation..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               className="flex-1 px-3 py-2 rounded-xl bg-[#09090B] border border-white/10 focus:border-emerald-500 text-xs text-white placeholder-zinc-500 outline-none"
@@ -215,7 +213,6 @@ export default function AiChatWidget({ onOpenModal }) {
         </div>
       )}
 
-      {/* Bottom-right Launchers: Clean Page 10 Green "Chat on WhatsApp" Pill + AI Assistant Toggle */}
       <div className="chat-launcher-pos fixed bottom-5 right-5 z-40 hidden sm:flex items-center gap-2.5">
         <button
           type="button"

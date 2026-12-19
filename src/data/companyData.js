@@ -6,7 +6,7 @@ export const COMPANY_INFO = {
   slogan: "Smarter Solutions. A Smarter Tomorrow.",
   subTagline: "Your Partner in Digital Transformation",
   description:
-    "HTM AI Automation is an AI automation agency in Pakistan (Karachi, Lahore, Islamabad) and globally building custom AI chatbots, official WhatsApp Business API bots, AI voice & call agents, n8n/Make workflow automations, CRM pipelines, and AI-powered & e-commerce websites.",
+    "HTM AI Automation is an international AI automation agency serving businesses across the USA, UK, Canada, UAE (Dubai), Saudi Arabia, Qatar & Gulf markets—building custom AI chatbots, official WhatsApp Business API bots, 24/7 AI voice agents, n8n/Make workflow automations, CRM pipelines, and AI-powered websites.",
   logoUrl: "/htm-logo-sm.png",
   logoHighResUrl: "/htm-logo-512.png",
   bannerUrl: "/htm-banner.jpg",
@@ -85,7 +85,7 @@ export const CORE_SOLUTIONS = [
     title: "AI Voice Agents & Phone Calling",
     badge: "Next-Gen AI",
     simpleExplanation:
-      "Human-sounding AI voice agents & AI receptionists that make outbound follow-ups and answer inbound calls 24/7 in fluent Urdu and English.",
+      "Human-sounding AI voice agents & AI receptionists that handle outbound follow-ups and inbound calls 24/7 in fluent English, Arabic, and multilingual accents.",
     whatItDoes: [
       "Answers customer calls with sub-600ms latency and zero robotic tone",
       "Makes outbound appointment confirmations and payment follow-ups",
@@ -100,10 +100,10 @@ export const CORE_SOLUTIONS = [
     title: "Official WhatsApp AI Bots",
     badge: "Most In-Demand",
     simpleExplanation:
-      "An intelligent bot on your official WhatsApp Business API that talks to customers like a human in Roman Urdu or English.",
+      "An intelligent assistant on your official WhatsApp Business API that talks naturally in English, Arabic, French, and global languages.",
     whatItDoes: [
       "Replies to customers instantly in under 3 seconds (24/7)",
-      "Understands Roman Urdu, English, and audio voice notes",
+      "Understands multilingual messages and audio voice notes cleanly",
       "Sends product catalogs, pricing, and live inventory status",
       "Books appointments directly on Google Calendar & Calendly",
     ],
@@ -316,43 +316,43 @@ export const TESTIMONIALS = [
 
 export const FAQS = [
   {
-    question: "How does HTM AI Automation help businesses increase sales and cut manual work?",
+    question: "How does HTM AI Automation help US, UK, Canada & Gulf businesses scale without adding headcount?",
     answer:
-      "Most businesses lose 35–45% of potential buyers simply because inquiries wait hours for a reply. HTM AI Automation installs custom AI chatbots, official WhatsApp Business API agents, AI voice receptionists, and n8n/CRM workflows that engage leads in under 10 seconds, qualify buyers in English or Roman Urdu, sync data automatically, and book meetings 24/7.",
+      "Most high-growth service companies, clinics, real estate agencies, and e-commerce brands lose 35–45% of potential buyers when inbound messages or calls wait hours for a reply. HTM AI Automation installs custom AI chatbots, official WhatsApp Business API bots, 24/7 AI voice receptionists, and HubSpot/GoHighLevel CRM automations that engage prospects in under 10 seconds, qualify leads, sync pipelines, and book calendar appointments round the clock.",
   },
   {
-    question: "Do you build official WhatsApp Business API AI chatbots that understand Roman Urdu & voice notes?",
+    question: "Do your official WhatsApp Business API bots and chat agents support English, Arabic, and global languages?",
     answer:
-      "Yes! We build official Meta WhatsApp Business API chatbots trained on your catalog, pricing, and policies. Our bots understand natural English, Urdu, Roman Urdu (e.g., 'WhatsApp chatbot banwana hai' or 'price kya hai?'), and voice notes—and can book Google Calendar slots or escalate VIP chats to human managers.",
+      "Yes! We engineer official Meta WhatsApp Cloud API agents and web AI assistants tailored for the US, UK, Canada, UAE (Dubai & Abu Dhabi), Saudi Arabia, Qatar, and Europe. Our agents understand natural English, Arabic, French, Spanish, and voice notes—answering catalog questions, checking live slots, and escalating VIP deals directly to your sales team.",
   },
   {
-    question: "How much does an AI chatbot or automation system cost? (AI chatbot kitne mein banta hai?)",
+    question: "How much does an AI chatbot or automation system cost in USD, GBP, CAD, or AED?",
     answer:
-      "Costs depend on scope and integrations. Starter custom website or WhatsApp AI chatbots take 3–7 days and cost a fraction of a single monthly hire, while multi-channel AI voice callers, Shopify/ERP integrations, and n8n/Make enterprise suites are quoted with fixed milestone pricing after a free 30-minute architecture audit—no hidden fees.",
+      "We operate on clear scope and fixed milestone pricing rather than open-ended retainers. Starter website or WhatsApp AI chatbots launch in 3–7 days for a fraction of one monthly hire, while multi-channel AI voice agents, Shopify Plus integrations, and n8n/CRM automation suites are quoted transparently after a free 30-minute architecture audit.",
   },
   {
-    question: "How can I automate customer support and lead generation for my own business?",
+    question: "How quickly can you automate customer support and lead qualification for our business?",
     answer:
-      "You don't need any coding skills ('apne business ke liye AI chatbot aur customer support automate karne ke liye bas humein apna workflow batayein'). Step 1: Connect your website, Meta Ads, and WhatsApp Business number. Step 2: We train an AI support & lead agent on your FAQs and catalog. Step 3: Leads are qualified automatically and pushed to Google Sheets, HubSpot, GoHighLevel, or your CRM.",
+      "You need zero internal engineering resources. Step 1: Connect your website, Meta/Google Ads, phone line, or WhatsApp Business number. Step 2: We train your AI support and SDR agent strictly on your pricing, policies, and SOPs. Step 3: Every qualified lead syncs into HubSpot, Salesforce, GoHighLevel, Airtable, or Google Sheets in real time.",
   },
   {
-    question: "Do you build AI-powered websites and e-commerce stores with chatbot integration?",
+    question: "Do you build AI-powered business websites and Shopify or WooCommerce stores with AI assistants?",
     answer:
-      "Yes! We engineer ultra-fast, SEO-optimized custom websites, Shopify/WooCommerce e-commerce stores, and React/Next.js web applications with built-in AI sales chatbots, live order tracking, automated checkout recovery, and instant WhatsApp alerts.",
+      "Yes! We engineer high-speed, SEO-optimized custom websites, SaaS portals, and e-commerce storefronts with built-in AI sales assistants, live order status lookup, automated cart recovery, and instant CRM webhook alerts.",
   },
   {
-    question: "Can you automate workflows using n8n, Make.com, Zapier, HubSpot, and custom APIs?",
+    question: "Can you automate workflows using n8n, Make.com, Zapier, HubSpot, Salesforce, and GoHighLevel?",
     answer:
-      "Yes. Our automation engineers specialize in self-hosted n8n workflows, Make.com scenarios, Zapier pipelines, MongoDB Atlas, Firebase, Google Sheets, Stripe, and custom REST/webhook integrations—eliminating repetitive double data entry across departments.",
+      "Yes. Our engineers specialize in private self-hosted n8n workflows, Make.com scenarios, Zapier pipelines, HubSpot, GoHighLevel, Salesforce, Zoho, Airtable, Stripe, and custom REST APIs—eliminating double data entry and manual follow-ups across your revenue stack.",
   },
   {
-    question: "Which industries do your AI chatbots and AI voice receptionists support?",
+    question: "Which industries do your AI chatbots and AI voice receptionists work best for?",
     answer:
-      "We build tailored AI solutions globally for Restaurants (table booking & menu orders), Medical Clinics & Hospitals (appointment booking & patient triage), Real Estate Agencies (plot/property qualification & viewing scheduling), E-Commerce brands (order tracking & product recommendations), Education, Auto Dealerships, and B2B Service Companies.",
+      "We deploy proven AI solutions across Real Estate Brokerages (Dubai, London, New York, Toronto), Medical & Dental Clinics, Aesthetics & Wellness Practices, E-Commerce & Retail Brands, Restaurants & Hospitality, Auto Dealerships, Education, and B2B Consulting Agencies.",
   },
   {
-    question: "Where does HTM AI Automation operate and how quickly can we launch?",
+    question: "Which timezones and countries do you serve, and how fast can we launch?",
     answer:
-      "HTM AI Automation is an international AI automation agency and custom AI software development company serving clients worldwide—across the USA, UK, UAE, Saudi Arabia, Europe, and Pakistan (including AI bot & chatbot development in Karachi, Lahore, and Islamabad). Standard chatbots launch in 3–7 days and full business automation suites go live within 7–14 days. Reach our AI developers at tahir@htmaiautomation.com, htm69404@gmail.com, or WhatsApp +92 336 3925950.",
+      "We serve clients internationally across the United States (EST/CST/PST), United Kingdom (GMT/BST), Canada, United Arab Emirates (Dubai/Abu Dhabi GST), Saudi Arabia (Riyadh/Jeddah AST), Qatar, Kuwait, Bahrain, and Oman. Standard AI chatbots launch in 3–7 days and complete Growth automation systems go live in 7–14 days. Reach us anytime at tahir@htmaiautomation.com, htm69404@gmail.com, or WhatsApp +92 336 3925950.",
   },
 ];

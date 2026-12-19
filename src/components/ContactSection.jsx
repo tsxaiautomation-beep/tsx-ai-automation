@@ -113,7 +113,7 @@ export default function ContactSection({ onOpenModal, onNavigate }) {
               </div>
               <div className="flex items-center gap-3">
                 <MapPin className="w-4 h-4 text-zinc-400 shrink-0" />
-                <span>Karachi, Pakistan — serving clients worldwide</span>
+                <span>Serving US, UK, Canada, UAE & Gulf Countries (EST / GMT / GST)</span>
               </div>
             </div>
 
@@ -373,9 +373,9 @@ export default function ContactSection({ onOpenModal, onNavigate }) {
             </div>
 
             <div className="bg-[#09090B]/60 border border-white/[0.06] rounded-xl p-4">
-              <div className="text-zinc-500 font-medium mb-1">Location</div>
-              <div className="text-white font-semibold">Karachi, Pakistan</div>
-              <div className="text-zinc-400 text-xs mt-0.5">Serving clients worldwide</div>
+              <div className="text-zinc-500 font-medium mb-1">Markets Served</div>
+              <div className="text-white font-semibold">US • UK • Canada • Gulf</div>
+              <div className="text-zinc-400 text-xs mt-0.5">UAE, Saudi, Qatar & Worldwide</div>
             </div>
           </div>
         </div>
