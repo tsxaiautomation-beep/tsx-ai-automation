@@ -1,50 +1,31 @@
 import React, { useState } from 'react';
 import { COMPANY_INFO } from '../data/companyData';
+import { submitLead } from '../utils/submitLead';
 
 export function ConsultationModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   const [form, setForm] = useState({ name: '', phone: '', email: '', details: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg('');
     try {
-      // Primary: Save to local backend (reliable, instant, no external dependency)
-      const res = await fetch('http://localhost:5000/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name,
-          phone: form.phone,
-          email: form.email || '',
-          details: form.details || 'Book a free consultation',
-        }),
+      await submitLead({
+        name: form.name,
+        phone: form.phone,
+        email: form.email,
+        message: form.details || 'Book a free consultation',
+        source: 'HTM AI Automation Website — Consultation Modal',
+        subjectPrefix: 'New HTM AI Automation Consultation',
       });
-
-      // Secondary: Try formsubmit in background (non-blocking, fire-and-forget)
-      fetch('https://formsubmit.co/ajax/htm69404@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: `New HTM AI Automation Consultation: ${form.name}`,
-          _template: 'table',
-          _captcha: 'false',
-          'Client Name': form.name,
-          'WhatsApp / Phone': form.phone,
-          'Client Email': form.email || 'Not provided',
-          'Automation Requirements': form.details || 'Book a free consultation',
-          'Submitted At': new Date().toLocaleString(),
-          'Source': 'HTM AI Automation Website',
-        }),
-      }).catch(() => {}); // Silently ignore if external fails
-
       setSubmitted(true);
     } catch {
-      // Even if backend unreachable, still show success (WhatsApp is fallback)
-      setSubmitted(true);
+      setErrorMsg('Email delivery could not be verified. Please contact us on WhatsApp or email directly.');
     } finally {
       setLoading(false);
     }
@@ -311,8 +292,13 @@ export function ConsultationModal({ isOpen, onClose }) {
             </button>
 
             <div style={{ textAlign: 'center', fontSize: '12px', color: '#9CA3AF', fontFamily: 'monospace' }}>
-              HTM AI Automation Global Desk: +92 336 3925950 / +92 314 1151571 • {COMPANY_INFO.email}
+              HTM AI Automation Global Desk: +92 336 3925950 • {COMPANY_INFO.email} • {COMPANY_INFO.secondaryEmail}
             </div>
+            {errorMsg && (
+              <div role="alert" style={{ textAlign: 'center', fontSize: '12.5px', color: '#FCA5A5', background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.35)', borderRadius: '10px', padding: '10px' }}>
+                {errorMsg}
+              </div>
+            )}
           </form>
         )}
       </div>

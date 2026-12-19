@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Sparkles, CheckCircle2, MessageSquare } from 'lucide-react';
 import { COMPANY_INFO, CORE_SOLUTIONS } from '../data/companyData';
+import { submitLead } from '../utils/submitLead';
 
 export default function LeadModal({ isOpen, onClose, selectedService }) {
   if (!isOpen) return null;
@@ -15,47 +16,28 @@ export default function LeadModal({ isOpen, onClose, selectedService }) {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg('');
 
     try {
-      await fetch('https://formsubmit.co/ajax/htm69404@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: `New AI Audit Request: ${formData.name}`,
-          _template: 'table',
-          _captcha: 'false',
-          'Client Name': formData.name,
-          'Company': formData.company || 'Not provided',
-          'WhatsApp / Phone': formData.phone,
-          'Client Email': formData.email || 'Not provided',
-          'Selected Service': formData.service,
-          'Details': formData.details || 'Audit Request',
-          'Submitted At': new Date().toLocaleString(),
-          'Source': 'HTM AI Automation Website - Lead Modal',
-        }),
+      await submitLead({
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        company: formData.company,
+        service: formData.service,
+        message: formData.details || 'Audit Request',
+        source: 'HTM AI Automation Website — Lead Modal',
+        subjectPrefix: 'New AI Audit Request',
       });
-
-      try {
-        await fetch('http://localhost:5000/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
-        });
-      } catch {
-        // Fallback
-      }
-
       setSubmitted(true);
-    } catch (err) {
-      setSubmitted(true);
+    } catch {
+      setErrorMsg('Email could not be delivered right now. Please chat via WhatsApp or email directly.');
     } finally {
       setLoading(false);
     }
@@ -281,8 +263,13 @@ export default function LeadModal({ isOpen, onClose, selectedService }) {
             </button>
 
             <div style={{ textAlign: 'center', fontSize: 12, color: '#A8A3C2', fontFamily: 'monospace' }}>
-              Global Operations Desk: {COMPANY_INFO.phone} • {COMPANY_INFO.email}
+              Global Operations Desk: {COMPANY_INFO.phone} • {COMPANY_INFO.email} • {COMPANY_INFO.secondaryEmail}
             </div>
+            {errorMsg && (
+              <div role="alert" style={{ textAlign: 'center', fontSize: 12.5, color: '#FCA5A5', background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.35)', borderRadius: 10, padding: 10 }}>
+                {errorMsg}
+              </div>
+            )}
           </form>
         )}
       </div>

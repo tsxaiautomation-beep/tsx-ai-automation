@@ -1,49 +1,29 @@
 import React, { useState } from 'react';
 import { COMPANY_INFO } from '../data/companyData';
+import { submitLead } from '../utils/submitLead';
 
 export function ContactSection({ onOpenModal }) {
   const [formData, setFormData] = useState({ name: '', phone: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg('');
     try {
-      // Send direct email notification to htm69404@gmail.com
-      await fetch('https://formsubmit.co/ajax/htm69404@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: `HTM AI Automation Lead: ${formData.name}`,
-          _template: 'table',
-          _captcha: 'false',
-          'Client Name': formData.name,
-          'WhatsApp / Phone': formData.phone,
-          'Client Email': formData.email || 'Not provided',
-          'Message / Details': formData.message || 'Quick consultation request',
-          'Submitted At': new Date().toLocaleString(),
-          'Source': 'HTM AI Automation Website - Quick Contact Form',
-        }),
+      await submitLead({
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        message: formData.message || 'Quick consultation request',
+        source: 'HTM AI Automation Website — Quick Contact Form',
+        subjectPrefix: 'HTM AI Automation Lead',
       });
-
-      // Also save to local backend if running
-      try {
-        await fetch('http://localhost:5000/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
-        });
-      } catch {
-        // Fallback
-      }
-
       setSubmitted(true);
     } catch {
-      setSubmitted(true);
+      setErrorMsg('Email could not be delivered right now. Please message us on WhatsApp or email directly.');
     } finally {
       setLoading(false);
     }
@@ -196,7 +176,14 @@ export function ContactSection({ onOpenModal }) {
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
             </svg>
             <span>{COMPANY_INFO.email}</span>
-            <span style={{ fontSize: '10.5px', background: '#EF4444', color: '#fff', padding: '1px 7px', borderRadius: '4px', fontWeight: 700 }}>⚡ Fastest Reply</span>
+            <span style={{ fontSize: '10.5px', background: '#EF4444', color: '#fff', padding: '1px 7px', borderRadius: '4px', fontWeight: 700 }}>Official</span>
+          </a>
+          <a href={`mailto:${COMPANY_INFO.secondaryEmail}`} style={{ color: '#D1D5DB', display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>{COMPANY_INFO.secondaryEmail}</span>
           </a>
           <a href="https://wa.me/923363925950" target="_blank" rel="noreferrer" style={{ color: '#D1D5DB', display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="#22C55E">
@@ -250,7 +237,7 @@ export function ContactSection({ onOpenModal }) {
         }}>
           <span style={{ color: '#22C55E', fontWeight: 600 }}>● Dono numbers 24/7 WhatsApp par active hain</span>
           <span>•</span>
-          <span style={{ color: '#FCA5A5', fontWeight: 600 }}>Fastest reply ke liye email karein: {COMPANY_INFO.email}</span>
+          <span style={{ color: '#FCA5A5', fontWeight: 600 }}>Emails: {COMPANY_INFO.email} | {COMPANY_INFO.secondaryEmail}</span>
         </div>
 
         {/* Quick Consultation Form */}
@@ -387,6 +374,11 @@ export function ContactSection({ onOpenModal }) {
               >
                 {loading ? 'Transmitting Request...' : 'Send Inquiry to HTM AI Automation →'}
               </button>
+              {errorMsg && (
+                <div role="alert" style={{ fontSize: '12.5px', color: '#FECACA', background: 'rgba(239,68,68,0.14)', border: '1px solid rgba(239,68,68,0.4)', borderRadius: '8px', padding: '10px' }}>
+                  {errorMsg}
+                </div>
+              )}
             </form>
           )}
         </div>
@@ -494,6 +486,9 @@ export function FooterSection({ onNavigate }) {
             <a href="/#faq" onClick={(e) => handleNav(e, '/#faq')} style={{ color: '#9CA3AF', textDecoration: 'none' }}>
               FAQ &amp; Timelines
             </a>
+            <a href="/contact/" onClick={(e) => handleNav(e, '/contact/')} style={{ color: '#FCA5A5', fontWeight: 700, textDecoration: 'none' }}>
+              Contact Us Page →
+            </a>
             <a href={COMPANY_INFO.whatsappUrl} target="_blank" rel="noreferrer" style={{ color: '#4ADE80', fontWeight: 700, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span>● Direct WhatsApp Chat</span>
             </a>
@@ -545,7 +540,7 @@ export function FooterSection({ onNavigate }) {
               </span>
             </a>
 
-            {/* Email */}
+            {/* Official Business Email */}
             <a
               href={`mailto:${COMPANY_INFO.email}`}
               style={{ color: '#D1D5DB', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}
@@ -560,8 +555,24 @@ export function FooterSection({ onNavigate }) {
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <span style={{ wordBreak: 'break-all' }}>{COMPANY_INFO.email}</span>
-                <span style={{ fontSize: '11px', color: '#EF4444', fontWeight: 700 }}>⚡ Fastest Reply</span>
+                <span style={{ fontSize: '11px', color: '#EF4444', fontWeight: 700 }}>⚡ Official Business Email</span>
               </div>
+            </a>
+
+            {/* Backup Gmail */}
+            <a
+              href={`mailto:${COMPANY_INFO.secondaryEmail}`}
+              style={{ color: '#9CA3AF', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}
+              onMouseEnter={e => e.currentTarget.style.color = '#EF4444'}
+              onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}
+            >
+              <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </div>
+              <span style={{ wordBreak: 'break-all' }}>{COMPANY_INFO.secondaryEmail}</span>
             </a>
 
             {/* Instagram */}
@@ -608,8 +619,12 @@ export function FooterSection({ onNavigate }) {
           Instagram ({COMPANY_INFO.instagramHandle})
         </a>
         <span style={{ opacity: 0.4 }}>|</span>
-        <a href={`mailto:${COMPANY_INFO.email}`} style={{ color: '#6B7280', textDecoration: 'none' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#6B7280'}>
+        <a href={`mailto:${COMPANY_INFO.email}`} style={{ color: '#9CA3AF', textDecoration: 'none' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#9CA3AF'}>
           {COMPANY_INFO.email}
+        </a>
+        <span style={{ opacity: 0.4 }}>|</span>
+        <a href={`mailto:${COMPANY_INFO.secondaryEmail}`} style={{ color: '#6B7280', textDecoration: 'none' }} onMouseEnter={e => e.currentTarget.style.color = '#EF4444'} onMouseLeave={e => e.currentTarget.style.color = '#6B7280'}>
+          {COMPANY_INFO.secondaryEmail}
         </a>
       </div>
     </footer>

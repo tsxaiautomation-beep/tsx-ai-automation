@@ -126,8 +126,8 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
     { label: 'Voice AI', href: '/ai-voice-agents/' },
     { label: 'Automation', href: '/workflow-automation/' },
     { label: 'Web AI', href: '/ai-web-development/' },
-    { label: 'Industries', href: '/industries/' },
     { label: 'Pricing', href: '/pricing/' },
+    { label: 'Contact', href: '/contact/' },
   ];
 
   return (
@@ -316,6 +316,7 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
               {item.label}
             </a>
           ))}
+          <a href="/industries/" onClick={(e) => handleNav(e, '/industries/')} style={{ fontSize: '15px', color: '#E5E7EB', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>Industries</a>
           <a href="/ai-email-marketing/" onClick={(e) => handleNav(e, '/ai-email-marketing/')} style={{ fontSize: '15px', color: '#E5E7EB', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>Email Outreach AI</a>
           <a href="/#faq" onClick={(e) => handleNav(e, '/#faq')} style={{ fontSize: '15px', color: '#E5E7EB', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>FAQ</a>
           
@@ -391,7 +392,7 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
               WhatsApp 2: +92 314 1151571
             </a>
             <a
-              href="mailto:htm69404@gmail.com"
+              href={`mailto:${COMPANY_INFO.email}`}
               style={{
                 width: '100%',
                 background: 'rgba(239, 68, 68, 0.1)',
@@ -410,8 +411,30 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
                 textDecoration: 'none',
               }}
             >
-              ✉️ htm69404@gmail.com
-              <span style={{ fontSize: '11px', background: '#EF4444', color: '#fff', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>Fast Reply</span>
+              ✉️ {COMPANY_INFO.email}
+              <span style={{ fontSize: '11px', background: '#EF4444', color: '#fff', padding: '1px 6px', borderRadius: '4px', fontWeight: 700 }}>Official</span>
+            </a>
+            <a
+              href={`mailto:${COMPANY_INFO.secondaryEmail}`}
+              style={{
+                width: '100%',
+                background: 'rgba(255, 255, 255, 0.04)',
+                border: '1px solid rgba(255, 255, 255, 0.14)',
+                color: '#E5E7EB',
+                padding: '12px',
+                borderRadius: '12px',
+                fontWeight: 600,
+                fontSize: '13px',
+                textAlign: 'center',
+                boxSizing: 'border-box',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                textDecoration: 'none',
+              }}
+            >
+              📧 {COMPANY_INFO.secondaryEmail}
             </a>
             <a
               href={COMPANY_INFO.instagramUrl}

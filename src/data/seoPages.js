@@ -100,7 +100,7 @@ export const SEO_ROUTES = [
       {
         question: 'Can the chatbot pass conversations to our human team when needed?',
         answer:
-          'Yes. Whenever a customer asks for a VIP discount or requests human assistance, the bot sends an instant alert to WhatsApp, Slack, or your email (such as htm69404@gmail.com) with the full conversation summary.',
+          'Yes. Whenever a customer asks for a VIP discount or requests human assistance, the bot sends an instant alert to WhatsApp, Slack, or your email (such as tahir@htmaiautomation.com / htm69404@gmail.com) with the full conversation summary.',
       },
       {
         question: 'How long does custom AI chatbot development take?',
@@ -578,7 +578,7 @@ export const SEO_ROUTES = [
       'You Own Your Infrastructure: We connect to your WhatsApp Business API, your n8n/database, and your domain—no permanent vendor lock-in.',
     ],
     processNote:
-      'Book your Free 30-Minute ROI & Architecture Audit today—or message us your requirements on WhatsApp (+92 336 3925950) or htm69404@gmail.com for a same-day estimate.',
+      'Book your Free 30-Minute ROI & Architecture Audit today—or message us your requirements on WhatsApp (+92 336 3925950) or tahir@htmaiautomation.com / htm69404@gmail.com for a same-day estimate.',
     serviceName: 'AI Automation & Chatbot Packages',
     faqs: [
       {
@@ -595,6 +595,41 @@ export const SEO_ROUTES = [
         question: 'Do you accept both Pakistani and International clients?',
         answer:
           'Yes! We work globally across the USA, UK, UAE, Saudi Arabia, Europe, and Pakistan (Karachi, Lahore, Islamabad) with flexible milestone billing.',
+      },
+    ],
+  },
+  {
+    id: 'contact',
+    path: '/contact/',
+    navLabel: 'Contact Us',
+    shortLabel: 'Contact Us',
+    priority: '0.9',
+    changefreq: 'weekly',
+    title: 'Contact HTM AI Automation | Free AI Audit & WhatsApp Desk',
+    description:
+      'Contact HTM AI Automation via email (tahir@htmaiautomation.com, htm69404@gmail.com) or 24/7 WhatsApp (+92 336 3925950). Book a free 30-minute AI automation audit.',
+    keywords:
+      'Contact HTM AI Automation, tahir@htmaiautomation.com, htm69404@gmail.com, AI automation agency contact Pakistan, book AI chatbot consultation, WhatsApp chatbot inquiry',
+    badge: '24/7 CONSULTATION & INQUIRY DESK',
+    h1: 'Contact HTM AI Automation — Book Your Free Workflow Audit',
+    heroLead:
+      'Fill out the Contact Us form below or reach us directly via our official domain email (tahir@htmaiautomation.com), Gmail (htm69404@gmail.com), or 24/7 WhatsApp. Our engineering team responds within minutes with an actionable automation plan.',
+    serviceName: 'AI Automation Consultation & Support',
+    faqs: [
+      {
+        question: 'What happens after I submit the Contact Us form on htmaiautomation.com?',
+        answer:
+          'Your inquiry is delivered directly to tahir@htmaiautomation.com and htm69404@gmail.com with your workflow requirements and contact details. Our senior automation consultant contacts you via email or WhatsApp to schedule your free 30-minute consultation.',
+      },
+      {
+        question: 'Which email and WhatsApp numbers are best for urgent business inquiries?',
+        answer:
+          'Email our official business inbox tahir@htmaiautomation.com or support Gmail htm69404@gmail.com, or message WhatsApp directly on +92 336 3925950 (primary) or +92 314 1151571 (secondary priority desk).',
+      },
+      {
+        question: 'Do you work with international clients outside Pakistan?',
+        answer:
+          'Yes! While we proudly serve businesses in Karachi, Lahore, and Islamabad, we engineer AI chatbots, voice agents, n8n workflows, and web systems for clients worldwide across the USA, UK, UAE, Saudi Arabia, and Europe.',
       },
     ],
   },
@@ -670,7 +705,7 @@ export function buildSchemaGraph(pathname = '/') {
           '@type': 'ContactPoint',
           telephone: '+923141151571',
           contactType: 'customer support',
-          email: COMPANY_INFO.email,
+          email: COMPANY_INFO.secondaryEmail,
           availableLanguage: ['English', 'Urdu'],
         },
       ],
@@ -720,7 +755,7 @@ export function buildSchemaGraph(pathname = '/') {
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
     {
-      '@type': 'WebPage',
+      '@type': route.id === 'contact' ? 'ContactPage' : 'WebPage',
       '@id': `${canonical}#webpage`,
       url: canonical,
       name: route.title,

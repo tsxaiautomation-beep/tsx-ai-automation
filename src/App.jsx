@@ -7,6 +7,7 @@ import { BeforeAfter, ServicesSection } from './components/ServicesSection';
 import { CaseStudiesAndTestimonials } from './components/CaseStudiesAndTestimonials';
 import { ProcessSection, WhySection, FaqSection } from './components/ProcessSection';
 import { ServiceDetailPage } from './components/ServiceDetailPage';
+import { ContactPage } from './components/ContactPage';
 import { ContactSection, FooterSection } from './components/ContactSection';
 import { ConsultationModal, MobileBottomBar } from './components/ConsultationModal';
 import AiChatWidget from './components/AiChatWidget';
@@ -128,12 +129,16 @@ export default function App({ initialPath = '/' }) {
             <ProcessSection />
             <WhySection onNavigate={navigate} />
             <FaqSection onNavigate={navigate} />
+            <ContactSection onOpenModal={handleOpenModal} />
           </>
+        ) : route.id === 'contact' ? (
+          <ContactPage route={route} onNavigate={navigate} />
         ) : (
-          <ServiceDetailPage route={route} onOpenModal={handleOpenModal} onNavigate={navigate} />
+          <>
+            <ServiceDetailPage route={route} onOpenModal={handleOpenModal} onNavigate={navigate} />
+            <ContactSection onOpenModal={handleOpenModal} />
+          </>
         )}
-
-        <ContactSection onOpenModal={handleOpenModal} />
       </main>
 
       <FooterSection onNavigate={navigate} />
