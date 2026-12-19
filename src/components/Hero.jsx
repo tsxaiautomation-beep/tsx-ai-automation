@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowRight,
   Check,
@@ -8,6 +8,7 @@ import {
   Mic,
   ShieldCheck,
   Zap,
+  RotateCcw,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
@@ -124,20 +125,78 @@ const INTEGRATIONS_MARQUEE = [
 
 export default function Hero({ onOpenModal, onNavigate }) {
   const [langMode, setLangMode] = useState('en');
-  const [typingSim, setTypingSim] = useState(false);
+  // Start with all 4 rendered so SSR HTML & search bots always receive full text
+  const [visibleCount, setVisibleCount] = useState(4);
+  const [isTyping, setIsTyping] = useState(false);
+  const [replaySeed, setReplaySeed] = useState(0);
+  const chatBodyRef = useRef(null);
+
   const activeConvo = CONVERSATIONS[langMode];
 
-  const handleModeChange = (mode) => {
-    if (mode === langMode) return;
-    setLangMode(mode);
-    setTypingSim(true);
-  };
-
+  // Sequential WhatsApp animation loop (pops in messages + real typing indicator)
   useEffect(() => {
-    if (!typingSim) return;
-    const t = setTimeout(() => setTypingSim(false), 550);
-    return () => clearTimeout(t);
-  }, [typingSim]);
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisibleCount(4);
+      setIsTyping(false);
+      return;
+    }
+
+    const timers = [];
+    setVisibleCount(1);
+    setIsTyping(true);
+
+    // 1. Bot typing -> Bot reply 1
+    timers.push(
+      setTimeout(() => {
+        setIsTyping(false);
+        setVisibleCount(2);
+      }, 950)
+    );
+
+    // 2. Customer reply 2 arrives
+    timers.push(
+      setTimeout(() => {
+        setVisibleCount(3);
+      }, 2100)
+    );
+
+    // 3. Bot starts typing for reply 2
+    timers.push(
+      setTimeout(() => {
+        setIsTyping(true);
+      }, 2450)
+    );
+
+    // 4. Bot reply 2 arrives & calendar syncs
+    timers.push(
+      setTimeout(() => {
+        setIsTyping(false);
+        setVisibleCount(4);
+      }, 3550)
+    );
+
+    // 5. Pause so visitor reads cleanly, then loop again
+    timers.push(
+      setTimeout(() => {
+        setReplaySeed((s) => s + 1);
+      }, 9200)
+    );
+
+    return () => timers.forEach(clearTimeout);
+  }, [langMode, replaySeed]);
+
+  // Gently keep WhatsApp viewport scrolled to latest animated message
+  useEffect(() => {
+    if (chatBodyRef.current) {
+      chatBodyRef.current.scrollTop = chatBodyRef.current.scrollHeight;
+    }
+  }, [visibleCount, isTyping]);
+
+  const handleModeChange = (mode) => {
+    setLangMode(mode);
+    setReplaySeed((s) => s + 1);
+  };
 
   const handleHowItWorks = (e) => {
     e.preventDefault();
@@ -148,6 +207,8 @@ export default function Hero({ onOpenModal, onNavigate }) {
       onNavigate('/#how-it-works');
     }
   };
+
+  const displayedMessages = activeConvo.messages.slice(0, visibleCount);
 
   return (
     <section
@@ -241,33 +302,43 @@ export default function Hero({ onOpenModal, onNavigate }) {
             </div>
           </div>
 
-          {/* Right Column — Animated Interactive Business Assistant Card */}
+          {/* Right Column — Live Animated WhatsApp Chat Mockup */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-[#121215]/95 border border-white/12 shadow-[0_24px_80px_rgba(0,0,0,0.72),0_0_50px_rgba(225,29,72,0.12)] overflow-hidden backdrop-blur-md">
-              {/* Mockup Top Bar */}
-              <div className="px-4 py-3.5 bg-[#16161B] border-b border-white/[0.07] flex items-center justify-between gap-2 flex-wrap">
+            <div className="rounded-2xl bg-[#121215] border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.75),0_0_50px_rgba(16,185,129,0.08)] overflow-hidden">
+              {/* WhatsApp Header */}
+              <div className="px-4 py-3.5 bg-[#1B2428] border-b border-white/[0.08] flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2.5">
-                  <img
-                    src={COMPANY_INFO.logoUrl}
-                    alt="HTM Assistant"
-                    width={36}
-                    height={36}
-                    className="w-9 h-9 rounded-full object-cover border border-red-500/45"
-                  />
+                  <div className="relative">
+                    <img
+                      src={COMPANY_INFO.logoUrl}
+                      alt="HTM Assistant"
+                      width={36}
+                      height={36}
+                      className="w-9 h-9 rounded-full object-cover border border-emerald-500/45"
+                    />
+                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#1B2428]" />
+                  </div>
                   <div>
                     <div className="text-sm font-semibold text-white leading-tight">
                       Your Business Assistant
                     </div>
                     <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 mt-0.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      <span>online</span>
-                      <span className="text-zinc-500">• {activeConvo.channel}</span>
+                      {isTyping ? (
+                        <span className="font-semibold text-emerald-300 animate-pulse">
+                          typing...
+                        </span>
+                      ) : (
+                        <>
+                          <span>online</span>
+                          <span className="text-zinc-400">• {activeConvo.channel}</span>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
 
-                {/* Interactive Scenario Tabs */}
-                <div className="inline-flex rounded-lg bg-[#09090B] p-0.5 border border-white/10 text-[11px] font-medium">
+                {/* Scenario Selector */}
+                <div className="inline-flex rounded-lg bg-[#0B1014] p-0.5 border border-white/10 text-[11px] font-medium">
                   {Object.entries(CONVERSATIONS).map(([key, cfg]) => (
                     <button
                       key={key}
@@ -275,7 +346,7 @@ export default function Hero({ onOpenModal, onNavigate }) {
                       onClick={() => handleModeChange(key)}
                       className={`px-2 py-1 rounded-md transition-all cursor-pointer ${
                         langMode === key
-                          ? 'bg-red-600 text-white shadow-sm'
+                          ? 'bg-emerald-600 text-white shadow-sm'
                           : 'text-zinc-400 hover:text-white'
                       }`}
                     >
@@ -285,26 +356,34 @@ export default function Hero({ onOpenModal, onNavigate }) {
                 </div>
               </div>
 
-              {/* Conversation Thread */}
-              <div className="p-4 space-y-3 bg-[#0D0D10] min-h-[290px]">
-                {activeConvo.messages.map((msg, idx) => (
+              {/* WhatsApp Dark Wallpaper Thread */}
+              <div
+                ref={chatBodyRef}
+                className="p-4 space-y-3 h-[335px] overflow-y-auto scroll-smooth"
+                style={{
+                  backgroundColor: '#0B1014',
+                  backgroundImage:
+                    'radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px)',
+                  backgroundSize: '18px 18px',
+                }}
+              >
+                {displayedMessages.map((msg, idx) => (
                   <div
-                    key={`${langMode}-${idx}`}
-                    style={{ animationDelay: `${idx * 75}ms` }}
+                    key={`${langMode}-${replaySeed}-${idx}`}
                     className={`htm-chat-bubble flex ${msg.from === 'bot' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed ${
+                      className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-sm ${
                         msg.from === 'bot'
-                          ? 'bg-[#1F1216] border border-red-500/25 text-zinc-100 rounded-br-sm'
-                          : 'bg-[#19191E] border border-white/[0.08] text-zinc-200 rounded-bl-sm'
+                          ? 'bg-[#0D382F] border border-emerald-500/30 text-zinc-100 rounded-tr-sm'
+                          : 'bg-[#1D242B] border border-white/[0.08] text-zinc-100 rounded-tl-sm'
                       }`}
                     >
                       {msg.isVoice ? (
                         <div className="space-y-1.5">
-                          <div className="flex items-center gap-2 text-red-400">
+                          <div className="flex items-center gap-2 text-emerald-400">
                             <Mic className="w-3.5 h-3.5 shrink-0" />
-                            <div className="htm-voice-wave flex items-center gap-1 h-4 flex-1 text-red-400">
+                            <div className="htm-voice-wave flex items-center gap-1 h-4 flex-1 text-emerald-400">
                               {[0.4, 0.9, 0.6, 1, 0.5, 0.85, 0.45, 0.95, 0.65, 0.8, 0.5, 0.7].map(
                                 (h, bi) => (
                                   <span
@@ -317,46 +396,63 @@ export default function Hero({ onOpenModal, onNavigate }) {
                                 )
                               )}
                             </div>
-                            <span className="text-[10px] font-mono text-zinc-400">{msg.duration}</span>
+                            <span className="text-[10px] font-mono text-zinc-300">{msg.duration}</span>
                           </div>
-                          <p className="m-0 text-[11px] text-zinc-400 italic">{msg.transcript}</p>
+                          <p className="m-0 text-[11px] text-zinc-300 italic">{msg.transcript}</p>
                         </div>
                       ) : (
                         <p className="m-0">{msg.text}</p>
                       )}
-                      <div className="flex items-center justify-end gap-1 mt-1 text-[10px] text-zinc-500">
+                      <div className="flex items-center justify-end gap-1 mt-1 text-[10px] text-zinc-400">
                         <span>{msg.time}</span>
-                        {msg.from === 'bot' && <CheckCheck className="w-3 h-3 text-emerald-400" />}
+                        {msg.from === 'bot' && <CheckCheck className="w-3.5 h-3.5 text-sky-400" />}
                       </div>
                     </div>
                   </div>
                 ))}
 
-                {typingSim && (
-                  <div className="flex justify-end">
-                    <div className="px-3.5 py-2 rounded-2xl bg-[#1F1216] border border-red-500/25 inline-flex items-center gap-1.5">
-                      <span className="typing-dot-1 w-1.5 h-1.5 rounded-full bg-red-400" />
-                      <span className="typing-dot-2 w-1.5 h-1.5 rounded-full bg-red-400" />
-                      <span className="typing-dot-3 w-1.5 h-1.5 rounded-full bg-red-400" />
+                {isTyping && (
+                  <div className="htm-chat-bubble flex justify-end">
+                    <div className="px-4 py-2.5 rounded-2xl rounded-tr-sm bg-[#0D382F] border border-emerald-500/30 inline-flex items-center gap-1.5">
+                      <span className="typing-dot-1 w-1.5 h-1.5 rounded-full bg-emerald-300" />
+                      <span className="typing-dot-2 w-1.5 h-1.5 rounded-full bg-emerald-300" />
+                      <span className="typing-dot-3 w-1.5 h-1.5 rounded-full bg-emerald-300" />
                     </div>
                   </div>
                 )}
               </div>
 
               {/* Card Bottom Telemetry Bar */}
-              <div className="px-4 py-3 bg-[#151519] border-t border-white/[0.07] flex items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2 text-zinc-300 font-medium">
-                  <Calendar className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>{activeConvo.status}</span>
+              <div className="px-4 py-3 bg-[#151B1F] border-t border-white/[0.08] flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 font-medium">
+                  <Calendar
+                    className={`w-3.5 h-3.5 ${
+                      visibleCount >= 4 ? 'text-emerald-400' : 'text-zinc-500'
+                    }`}
+                  />
+                  <span className={visibleCount >= 4 ? 'text-emerald-300' : 'text-zinc-400'}>
+                    {visibleCount >= 4 ? activeConvo.status : 'Qualifying lead in real time...'}
+                  </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal && onOpenModal('WhatsApp AI Agent Demo')}
-                  className="inline-flex items-center gap-1 text-red-400 hover:text-red-300 font-semibold cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Build mine</span>
-                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setReplaySeed((s) => s + 1)}
+                    aria-label="Replay chat animation"
+                    title="Replay animation"
+                    className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal && onOpenModal('WhatsApp AI Agent Demo')}
+                    className="inline-flex items-center gap-1 text-red-400 hover:text-red-300 font-semibold cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Build mine</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

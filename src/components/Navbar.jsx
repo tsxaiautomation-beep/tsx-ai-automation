@@ -210,19 +210,20 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
         </div>
       </nav>
 
-      {/* Clean Slide-Down Drawer (Matches ht.pdf Menu + All SEO Routes) */}
+      {/* High-Contrast Opaque Slide-Down Drawer */}
       {drawerOpen && (
         <div
-          className="fixed inset-x-0 top-16 z-50 bg-[#09090B]/98 backdrop-blur-xl border-b border-white/10 shadow-2xl max-h-[85vh] overflow-y-auto"
+          className="htm-chat-bubble fixed inset-x-0 top-16 bottom-0 z-[60] border-t border-white/15 shadow-2xl overflow-y-auto"
+          style={{ backgroundColor: '#0A0A0E' }}
           role="dialog"
           aria-label="Site Navigation Menu"
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-28 grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-red-400 mb-3 px-1">
                 Core Sections
               </div>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 {[
                   { label: 'Home Overview', path: '/' },
                   { label: 'Three Core Systems', id: 'services' },
@@ -231,82 +232,97 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
                   { label: 'Pricing & Scope', path: '/pricing/' },
                   { label: 'FAQs', id: 'faq' },
                   { label: 'Contact Us', path: '/contact/' },
-                ].map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.path || `/#${item.id}`}
-                    onClick={(e) => (item.path ? handleRoute(e, item.path) : handleAnchor(e, item.id))}
-                    className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      item.path && currentPath === item.path
-                        ? 'bg-red-500/15 text-red-400 border border-red-500/25'
-                        : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                ))}
+                ].map((item) => {
+                  const isActive = item.path && currentPath === item.path;
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.path || `/#${item.id}`}
+                      onClick={(e) => (item.path ? handleRoute(e, item.path) : handleAnchor(e, item.id))}
+                      className={`px-4 py-3 rounded-xl text-sm font-semibold border transition-colors ${
+                        isActive
+                          ? 'bg-[#2A1016] text-white border-red-500/60 shadow-[0_0_20px_rgba(225,29,72,0.18)]'
+                          : 'bg-[#131318] text-zinc-100 border-white/[0.08] hover:border-red-500/45 hover:bg-[#191920]'
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                })}
               </div>
             </div>
 
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-red-400 mb-3 px-1">
                 AI Solutions & Industries
               </div>
-              <div className="flex flex-col gap-1.5">
-                {SERVICE_LINKS.map((item) => (
-                  <a
-                    key={item.path}
-                    href={item.path}
-                    onClick={(e) => handleRoute(e, item.path)}
-                    className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors ${
-                      currentPath === item.path
-                        ? 'bg-red-500/15 text-red-400 border border-red-500/25'
-                        : 'text-zinc-300 hover:text-white hover:bg-white/[0.04]'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
-                  </a>
-                ))}
+              <div className="flex flex-col gap-2">
+                {SERVICE_LINKS.map((item) => {
+                  const isActive = currentPath === item.path;
+                  return (
+                    <a
+                      key={item.path}
+                      href={item.path}
+                      onClick={(e) => handleRoute(e, item.path)}
+                      className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold border transition-colors ${
+                        isActive
+                          ? 'bg-[#2A1016] text-white border-red-500/60'
+                          : 'bg-[#131318] text-zinc-100 border-white/[0.08] hover:border-red-500/45 hover:bg-[#191920]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-red-500/15 text-red-300 border border-red-500/25">
+                          {item.tag}
+                        </span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
+                      </span>
+                    </a>
+                  );
+                })}
                 <a
                   href="/industries/"
                   onClick={(e) => handleRoute(e, '/industries/')}
-                  className="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold border transition-colors ${
+                    currentPath === '/industries/'
+                      ? 'bg-[#2A1016] text-white border-red-500/60'
+                      : 'bg-[#131318] text-zinc-100 border-white/[0.08] hover:border-red-500/45 hover:bg-[#191920]'
+                  }`}
                 >
                   <span>Industries We Serve</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
                 </a>
               </div>
             </div>
 
-            <div className="bg-[#121215] border border-white/10 rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div className="bg-[#131318] border border-white/12 rounded-2xl p-5 flex flex-col justify-between gap-4 h-fit">
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-red-400 mb-2">
+                <div className="text-xs font-bold uppercase tracking-wider text-red-400 mb-2">
                   Direct Global Desk
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed mb-4">
+                <p className="text-xs text-zinc-300 leading-relaxed mb-4">
                   Now onboarding clients worldwide — serving businesses across the USA, UK, UAE, Saudi Arabia, Europe, and Pakistan.
                 </p>
-                <div className="space-y-2 text-xs text-zinc-300">
+                <div className="space-y-2.5 text-xs text-zinc-100 font-medium">
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
-                    className="flex items-center gap-2 hover:text-white"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[#0A0A0E] border border-white/[0.07] hover:border-red-500/40"
                   >
                     <Mail className="w-3.5 h-3.5 text-red-400 shrink-0" />
-                    <span>{COMPANY_INFO.email}</span>
+                    <span className="truncate">{COMPANY_INFO.email}</span>
                   </a>
                   <a
                     href={`mailto:${COMPANY_INFO.secondaryEmail}`}
-                    className="flex items-center gap-2 hover:text-white"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[#0A0A0E] border border-white/[0.07] hover:border-red-500/40"
                   >
                     <Mail className="w-3.5 h-3.5 text-red-400 shrink-0" />
-                    <span>{COMPANY_INFO.secondaryEmail}</span>
+                    <span className="truncate">{COMPANY_INFO.secondaryEmail}</span>
                   </a>
                   <a
                     href={COMPANY_INFO.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 hover:text-white"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[#0A0A0E] border border-white/[0.07] hover:border-emerald-500/40"
                   >
                     <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span>WhatsApp {COMPANY_INFO.formattedPhone}</span>
@@ -315,7 +331,7 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
                     href={COMPANY_INFO.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 hover:text-white"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[#0A0A0E] border border-white/[0.07] hover:border-pink-500/40"
                   >
                     <Instagram className="w-3.5 h-3.5 text-pink-400 shrink-0" />
                     <span>Instagram {COMPANY_INFO.instagramHandle}</span>
@@ -329,7 +345,7 @@ export function Navbar({ onOpenModal, onNavigate, currentPath = '/' }) {
                   setDrawerOpen(false);
                   onOpenModal && onOpenModal('Book Free 30-Min Call');
                 }}
-                className="w-full htm-btn-primary py-2.5 px-4 rounded-lg text-sm font-semibold cursor-pointer"
+                className="w-full htm-btn-primary py-3 px-4 rounded-xl text-sm font-semibold cursor-pointer"
               >
                 Book a free 30-minute call
               </button>
