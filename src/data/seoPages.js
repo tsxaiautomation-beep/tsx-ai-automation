@@ -1,4 +1,4 @@
-import { COMPANY_INFO, FAQS, TESTIMONIALS } from './companyData';
+import { COMPANY_INFO, FAQS } from './companyData';
 
 export const SITE_URL = 'https://htmaiautomation.com';
 
@@ -798,7 +798,7 @@ export function buildSchemaGraph(pathname = '/') {
     },
   ];
 
-  // Add OfferCatalog & visible verified Reviews ONLY on homepage where TESTIMONIALS & all services are visibly rendered
+  // Add OfferCatalog ONLY on homepage where core AI automation systems are visibly rendered
   if (isHome) {
     graph[0].hasOfferCatalog = { '@id': `${SITE_URL}/#catalog` };
     graph.push({
@@ -813,31 +813,6 @@ export function buildSchemaGraph(pathname = '/') {
         description: r.description,
       })),
     });
-
-    graph[0].aggregateRating = {
-      '@type': 'AggregateRating',
-      ratingValue: '5.0',
-      bestRating: '5',
-      worstRating: '1',
-      ratingCount: String(TESTIMONIALS.length),
-      reviewCount: String(TESTIMONIALS.length),
-    };
-
-    graph[0].review = TESTIMONIALS.map((t) => ({
-      '@type': 'Review',
-      author: {
-        '@type': 'Person',
-        name: t.name,
-      },
-      datePublished: t.datePublished,
-      reviewBody: t.quote,
-      reviewRating: {
-        '@type': 'Rating',
-        ratingValue: String(t.rating),
-        bestRating: '5',
-        worstRating: '1',
-      },
-    }));
   }
 
   return {

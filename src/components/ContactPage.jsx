@@ -1,616 +1,427 @@
 import React, { useState } from 'react';
-import { COMPANY_INFO, CORE_SOLUTIONS } from '../data/companyData';
+import {
+  ArrowLeft,
+  Mail,
+  MessageCircle,
+  Instagram,
+  MapPin,
+  Clock,
+  Send,
+  CheckCircle2,
+  Loader2,
+  AlertCircle,
+  ChevronDown,
+  ShieldCheck,
+} from 'lucide-react';
+import { COMPANY_INFO } from '../data/companyData';
 import { submitLead } from '../utils/submitLead';
 
-export function ContactPage({ route, onNavigate }) {
-  const [formData, setFormData] = useState({
+const SERVICE_OPTIONS = [
+  'WhatsApp AI Agent (Official Cloud API)',
+  'Custom Website / RAG AI Chatbot',
+  '24/7 AI Voice & Call Agent',
+  'n8n / Make.com / CRM Automation',
+  'AI-Powered Website / E-Commerce Store',
+  'AI Email Follow-Ups & Lead Nurturing',
+  'Full Business AI Suite (Custom)',
+];
+
+export default function ContactPage({ route, onNavigate }) {
+  const [form, setForm] = useState({
     name: '',
-    phone: '',
     email: '',
+    phone: '',
     company: '',
-    service: 'Custom AI Chatbots & WhatsApp Bots',
+    service: SERVICE_OPTIONS[0],
     message: '',
   });
-  const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [openFaq, setOpenFaq] = useState(0);
 
-  const handleNav = (e, to) => {
-    if (onNavigate) {
-      e.preventDefault();
-      onNavigate(to);
-    }
+  const handleLink = (e, path) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(path);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
+    if (!form.name.trim() || !form.email.trim() || !form.phone.trim() || !form.message.trim()) {
+      setStatus('error');
+      setErrorMsg('Please fill in your Name, Email, WhatsApp/Phone, and Project Details.');
+      return;
+    }
+
+    setStatus('sending');
     setErrorMsg('');
+
     try {
       await submitLead({
-        name: formData.name,
-        phone: formData.phone,
-        email: formData.email,
-        company: formData.company,
-        service: formData.service,
-        message: formData.message,
-        source: 'HTM AI Automation — Dedicated Contact Us Page (/contact/)',
-        subjectPrefix: 'New Contact Us Inquiry',
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        company: form.company.trim(),
+        service: form.service,
+        message: form.message.trim(),
+        source: 'Contact Us Page (/contact/)',
+        subjectPrefix: 'Contact Us Submission',
       });
-      setSubmitted(true);
+      setStatus('success');
     } catch (err) {
+      setStatus('error');
       setErrorMsg(
-        'Direct email delivery could not be verified automatically. Please use WhatsApp or click direct email below so we never miss your inquiry.'
+        err?.message ||
+          `Submission failed. Please email us directly at ${COMPANY_INFO.email} or ${COMPANY_INFO.secondaryEmail}.`
       );
-    } finally {
-      setLoading(false);
     }
   };
 
   const whatsappDirect = `https://wa.me/923363925950?text=${encodeURIComponent(
-    `Hello HTM AI Automation! Name: ${formData.name || '-'}, Email: ${formData.email || '-'}, Service: ${formData.service}. ${formData.message || ''}`
+    `Hi HTM AI Automation! Name: ${form.name || 'Client'}, Email: ${form.email || ''}, Service: ${
+      form.service
+    }. Details: ${form.message || 'Interested in automating my business.'}`
   )}`;
 
-  const inputStyle = {
-    width: '100%',
-    padding: '13px 15px',
-    borderRadius: '12px',
-    background: 'rgba(255,255,255,0.04)',
-    border: '1px solid rgba(239,68,68,0.28)',
-    color: '#FFFFFF',
-    fontSize: '14.5px',
-    outline: 'none',
-    boxSizing: 'border-box',
-    fontFamily: "'Plus Jakarta Sans', sans-serif",
-  };
-
-  const labelStyle = {
-    display: 'block',
-    fontSize: '12px',
-    fontWeight: 700,
-    color: '#E5E7EB',
-    marginBottom: '6px',
-    letterSpacing: '0.3px',
-  };
-
   return (
-    <div style={{ position: 'relative', overflow: 'hidden' }}>
-      {/* Ambient Background Glow */}
-      <div
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: '-120px',
-          width: '960px',
-          height: '520px',
-          marginLeft: '-480px',
-          background: 'radial-gradient(closest-side, rgba(220,38,38,0.32), rgba(0,0,0,0))',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
+    <div className="bg-[#09090B] text-zinc-100">
+      {/* Header Banner */}
+      <section className="relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-14 border-b border-white/[0.06]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full opacity-20 blur-[130px]"
+          style={{ background: 'radial-gradient(circle, rgba(225,29,72,0.7) 0%, rgba(9,9,11,0) 72%)' }}
+        />
 
-      {/* HEADER + CONTACT FORM GRID */}
-      <section
-        aria-labelledby="contact-page-h1"
-        style={{
-          position: 'relative',
-          zIndex: 1,
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '44px 20px 64px',
-          boxSizing: 'border-box',
-        }}
-      >
-        <nav
-          aria-label="Breadcrumb"
-          style={{
-            marginBottom: '22px',
-            fontSize: '13px',
-            color: '#9CA3AF',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            flexWrap: 'wrap',
-          }}
-        >
-          <a href="/" onClick={(e) => handleNav(e, '/')} style={{ color: '#FCA5A5', fontWeight: 600 }}>
-            Home
-          </a>
-          <span aria-hidden="true">/</span>
-          <span style={{ color: '#E5E7EB', fontWeight: 600 }}>Contact Us</span>
-        </nav>
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-zinc-400">
+            <a
+              href="/"
+              onClick={(e) => handleLink(e, '/')}
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Home</span>
+            </a>
+            <span className="text-zinc-600">/</span>
+            <span className="text-white font-semibold">Contact Us</span>
+          </nav>
 
-        <div style={{ maxWidth: '820px', marginBottom: '40px' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              background: 'rgba(239,68,68,0.12)',
-              border: '1px solid rgba(239,68,68,0.4)',
-              borderRadius: '999px',
-              padding: '6px 16px',
-              fontSize: '11.5px',
-              fontWeight: 700,
-              color: '#FCA5A5',
-              letterSpacing: '1.5px',
-              textTransform: 'uppercase',
-              marginBottom: '16px',
-            }}
-          >
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#EF4444', boxShadow: '0 0 8px #EF4444' }} />
-            {route.badge}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/25 text-xs font-semibold uppercase tracking-wider text-red-400">
+            <span>{route?.badge || 'GLOBAL AI AUTOMATION DESK'}</span>
           </div>
 
-          <h1
-            id="contact-page-h1"
-            style={{
-              margin: '0 0 14px',
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
-              fontWeight: 800,
-              fontSize: 'clamp(30px, 5vw, 54px)',
-              lineHeight: 1.12,
-              letterSpacing: '-0.03em',
-              color: '#FFFFFF',
-            }}
-          >
-            {route.h1}
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight max-w-4xl leading-[1.1]">
+            {route?.h1 || 'Contact HTM AI Automation'}
           </h1>
 
-          <p style={{ margin: 0, fontSize: 'clamp(15px, 1.8vw, 18px)', lineHeight: 1.65, color: '#D1D5DB' }}>
-            {route.heroLead}
+          <p className="text-base sm:text-lg text-zinc-400 max-w-3xl leading-relaxed">
+            {route?.heroLead ||
+              `Reach our engineers directly for AI chatbots, WhatsApp Cloud API agents, AI voice receptionists, n8n workflows, and AI-powered web systems. Every inquiry is delivered straight to ${COMPANY_INFO.email} and ${COMPANY_INFO.secondaryEmail}.`}
           </p>
         </div>
+      </section>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '28px',
-            alignItems: 'start',
-          }}
-        >
-          {/* LEFT: CONTACT US FORM (Direct to tahir@htmaiautomation.com + htm69404@gmail.com) */}
-          <div
-            style={{
-              background: 'linear-gradient(155deg, rgba(18, 14, 26, 0.94), rgba(9, 8, 13, 0.98))',
-              border: '1px solid rgba(239,68,68,0.42)',
-              borderRadius: '26px',
-              padding: 'clamp(24px, 4vw, 36px)',
-              boxShadow: '0 24px 70px rgba(220,38,38,0.18), inset 0 1px 0 rgba(255,255,255,0.08)',
-              boxSizing: 'border-box',
-            }}
-          >
-            {submitted ? (
-              <div style={{ textAlign: 'center', padding: '24px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px' }}>
-                <div
-                  style={{
-                    width: '62px',
-                    height: '62px',
-                    borderRadius: '50%',
-                    background: 'rgba(34,197,94,0.15)',
-                    border: '1.5px solid rgba(34,197,94,0.5)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '28px',
-                  }}
-                >
-                  ✅
+      {/* Main Contact Form + Direct Channels */}
+      <section className="py-14 sm:py-16 border-b border-white/[0.06]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Contact Form (7 cols) */}
+          <div className="lg:col-span-7 rounded-2xl bg-[#121215] border border-white/10 p-6 sm:p-8 shadow-2xl">
+            {status === 'success' ? (
+              <div className="py-10 text-center space-y-4">
+                <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h2 style={{ margin: 0, fontSize: '24px', fontWeight: 800, color: '#FFFFFF' }}>
-                  Message Sent to HTM AI Automation!
-                </h2>
-                <p style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.65, color: '#D1D5DB', maxWidth: '460px' }}>
-                  Thank you, <strong style={{ color: '#FFFFFF' }}>{formData.name}</strong>! Your inquiry has been dispatched to{' '}
-                  <strong style={{ color: '#FCA5A5' }}>{COMPANY_INFO.email}</strong> &amp;{' '}
-                  <strong style={{ color: '#FCA5A5' }}>{COMPANY_INFO.secondaryEmail}</strong>. Our automation engineer will reply shortly.
+                <h2 className="text-2xl font-bold text-white">Inquiry Received Successfully</h2>
+                <p className="text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
+                  Thank you, <strong className="text-white">{form.name}</strong>! Your submission has been sent directly to{' '}
+                  <strong className="text-zinc-200">{COMPANY_INFO.email}</strong> and{' '}
+                  <strong className="text-zinc-200">{COMPANY_INFO.secondaryEmail}</strong>. Our engineering team usually responds within 15–30 minutes.
                 </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', justifyContent: 'center', marginTop: '8px' }}>
+
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
                   <a
                     href={whatsappDirect}
                     target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      background: 'linear-gradient(135deg, rgba(34,197,94,0.28), rgba(21,128,61,0.48))',
-                      border: '1px solid rgba(34,197,94,0.55)',
-                      color: '#FFFFFF',
-                      padding: '12px 20px',
-                      borderRadius: '12px',
-                      fontWeight: 700,
-                      fontSize: '14px',
-                      textDecoration: 'none',
-                    }}
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors"
                   >
-                    Instant Reply on WhatsApp →
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Also message us on WhatsApp</span>
                   </a>
                   <button
                     type="button"
                     onClick={() => {
-                      setSubmitted(false);
-                      setFormData({
+                      setForm({
                         name: '',
-                        phone: '',
                         email: '',
+                        phone: '',
                         company: '',
-                        service: 'Custom AI Chatbots & WhatsApp Bots',
+                        service: SERVICE_OPTIONS[0],
                         message: '',
                       });
+                      setStatus('idle');
                     }}
-                    style={{
-                      background: 'rgba(255,255,255,0.06)',
-                      border: '1px solid rgba(255,255,255,0.16)',
-                      color: '#FFFFFF',
-                      padding: '12px 20px',
-                      borderRadius: '12px',
-                      fontWeight: 600,
-                      fontSize: '14px',
-                      cursor: 'pointer',
-                    }}
+                    className="htm-btn-secondary px-5 py-3 rounded-xl text-sm font-medium cursor-pointer"
                   >
-                    Send Another Message
+                    Send another message
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <div>
-                  <h2 style={{ margin: '0 0 6px', fontSize: '22px', fontWeight: 800, color: '#FFFFFF' }}>
-                    Send Us a Direct Inquiry
-                  </h2>
-                  <p style={{ margin: 0, fontSize: '13.5px', color: '#9CA3AF' }}>
-                    Every message goes directly to our founder &amp; engineering inbox ({COMPANY_INFO.email}).
+                  <h2 className="text-xl font-bold text-white">Send a Project Inquiry</h2>
+                  <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                    Routes immediately to {COMPANY_INFO.email} & {COMPANY_INFO.secondaryEmail}.
                   </p>
                 </div>
 
-                {errorMsg && (
-                  <div
-                    role="alert"
-                    style={{
-                      background: 'rgba(239,68,68,0.14)',
-                      border: '1px solid rgba(239,68,68,0.5)',
-                      borderRadius: '12px',
-                      padding: '12px 14px',
-                      fontSize: '13px',
-                      color: '#FECACA',
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    {errorMsg}{' '}
-                    <a href={`mailto:${COMPANY_INFO.email}`} style={{ color: '#FFFFFF', fontWeight: 700, textDecoration: 'underline' }}>
-                      Email {COMPANY_INFO.email} directly
-                    </a>
-                  </div>
-                )}
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="cp-name" style={labelStyle}>Full Name *</label>
+                    <label htmlFor="contact-name" className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                      Full Name *
+                    </label>
                     <input
-                      id="cp-name"
+                      id="contact-name"
                       type="text"
                       required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Tahir / Ahmed Khan"
-                      style={inputStyle}
+                      placeholder="Your full name"
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-red-500 text-sm text-white placeholder-zinc-600 outline-none"
                     />
                   </div>
+
                   <div>
-                    <label htmlFor="cp-phone" style={labelStyle}>WhatsApp / Phone *</label>
+                    <label htmlFor="contact-email" className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                      Email Address *
+                    </label>
                     <input
-                      id="cp-phone"
-                      type="tel"
+                      id="contact-email"
+                      type="email"
                       required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+92 336 3925950"
-                      style={inputStyle}
+                      placeholder="name@business.com"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-red-500 text-sm text-white placeholder-zinc-600 outline-none"
                     />
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="cp-email" style={labelStyle}>Email Address *</label>
+                    <label htmlFor="contact-phone" className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                      WhatsApp / Phone Number *
+                    </label>
                     <input
-                      id="cp-email"
-                      type="email"
+                      id="contact-phone"
+                      type="tel"
                       required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="you@company.com"
-                      style={inputStyle}
+                      placeholder="+92 3XX XXXXXXX or international"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-red-500 text-sm text-white placeholder-zinc-600 outline-none"
                     />
                   </div>
+
                   <div>
-                    <label htmlFor="cp-company" style={labelStyle}>Company / Website</label>
+                    <label htmlFor="contact-company" className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                      Company / Website (Optional)
+                    </label>
                     <input
-                      id="cp-company"
+                      id="contact-company"
                       type="text"
-                      value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      placeholder="Optional business name"
-                      style={inputStyle}
+                      placeholder="e.g. yourbrand.com"
+                      value={form.company}
+                      onChange={(e) => setForm({ ...form, company: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-red-500 text-sm text-white placeholder-zinc-600 outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="cp-service" style={labelStyle}>What Would You Like to Automate? *</label>
+                  <label htmlFor="contact-service" className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                    Service Needed
+                  </label>
                   <select
-                    id="cp-service"
-                    value={formData.service}
-                    onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    style={{ ...inputStyle, background: '#0E0B15' }}
+                    id="contact-service"
+                    value={form.service}
+                    onChange={(e) => setForm({ ...form, service: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-red-500 text-sm text-white outline-none"
                   >
-                    <option value="Custom AI Chatbots & WhatsApp Bots">Custom AI Chatbots &amp; WhatsApp Business API Bots</option>
-                    {CORE_SOLUTIONS.map((s) => (
-                      <option key={s.id} value={s.title}>
-                        {s.title}
+                    {SERVICE_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt} className="bg-[#121215] text-white">
+                        {opt}
                       </option>
                     ))}
-                    <option value="AI-Powered Website & E-Commerce Development">AI-Powered Website &amp; E-Commerce Development</option>
-                    <option value="Complete Custom Automation Architecture">Complete Custom Automation Architecture</option>
                   </select>
                 </div>
 
                 <div>
-                  <label htmlFor="cp-message" style={labelStyle}>Project Details &amp; Goals *</label>
+                  <label htmlFor="contact-message" className="block text-xs font-semibold text-zinc-300 mb-1.5">
+                    Project Details *
+                  </label>
                   <textarea
-                    id="cp-message"
+                    id="contact-message"
                     rows={4}
                     required
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell us about your business, daily inquiries, WhatsApp/website setup, or goals..."
-                    style={{ ...inputStyle, resize: 'vertical' }}
+                    placeholder="Tell us about your current customer inquiry volume, tools (Shopify, HubSpot, Sheets, WhatsApp), and what you want to automate..."
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-red-500 text-sm text-white placeholder-zinc-600 outline-none resize-none"
                   />
                 </div>
 
+                {status === 'error' && errorMsg && (
+                  <div className="flex items-start gap-2 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  disabled={loading}
-                  style={{
-                    width: '100%',
-                    padding: '15px 24px',
-                    borderRadius: '14px',
-                    background: 'linear-gradient(135deg, #EF4444, #B91C1C)',
-                    boxShadow: '0 10px 30px rgba(239,68,68,0.45)',
-                    color: '#FFFFFF',
-                    fontWeight: 700,
-                    fontSize: '15.5px',
-                    border: '1px solid rgba(254,202,202,0.25)',
-                    cursor: loading ? 'wait' : 'pointer',
-                  }}
+                  disabled={status === 'sending'}
+                  className="w-full htm-btn-primary py-3.5 px-6 rounded-xl text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
-                  {loading ? 'Sending to HTM AI Team...' : 'Submit Contact Inquiry →'}
+                  {status === 'sending' ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Delivering message...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Submit Inquiry to Email Desk</span>
+                    </>
+                  )}
                 </button>
               </form>
             )}
           </div>
 
-          {/* RIGHT: OFFICIAL CONTACT CHANNELS */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <div
-              style={{
-                background: 'linear-gradient(145deg, rgba(16, 14, 24, 0.88), rgba(9, 8, 14, 0.96))',
-                border: '1px solid rgba(239,68,68,0.28)',
-                borderRadius: '22px',
-                padding: '24px',
-              }}
-            >
-              <div style={{ fontSize: '11px', fontWeight: 800, color: '#EF4444', letterSpacing: '1.5px', textTransform: 'uppercase', marginBottom: '12px' }}>
-                OFFICIAL EMAIL INBOXES
+          {/* Direct Contact Info Cards (5 cols) */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="htm-card p-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
+                <Mail className="w-4 h-4" />
+                <span>Direct Email Channels</span>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <a
-                  href={`mailto:${COMPANY_INFO.email}`}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '3px',
-                    padding: '12px 14px',
-                    borderRadius: '12px',
-                    background: 'rgba(239,68,68,0.1)',
-                    border: '1px solid rgba(239,68,68,0.35)',
-                    color: '#FFFFFF',
-                  }}
-                >
-                  <span style={{ fontSize: '15px', fontWeight: 700, wordBreak: 'break-all' }}>{COMPANY_INFO.email}</span>
-                  <span style={{ fontSize: '11.5px', color: '#FCA5A5' }}>Official Business Domain Email (Fastest Response)</span>
-                </a>
-
-                <a
-                  href={`mailto:${COMPANY_INFO.secondaryEmail}`}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '3px',
-                    padding: '12px 14px',
-                    borderRadius: '12px',
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    color: '#E5E7EB',
-                  }}
-                >
-                  <span style={{ fontSize: '14.5px', fontWeight: 700, wordBreak: 'break-all' }}>{COMPANY_INFO.secondaryEmail}</span>
-                  <span style={{ fontSize: '11.5px', color: '#9CA3AF' }}>Direct Support Gmail (All Form Copies Delivered Here Too)</span>
-                </a>
+              <div className="space-y-3">
+                <div>
+                  <div className="text-xs text-zinc-500">Official Business Email</div>
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="text-base font-bold text-white hover:text-red-400 break-all"
+                  >
+                    {COMPANY_INFO.email}
+                  </a>
+                </div>
+                <div>
+                  <div className="text-xs text-zinc-500">Primary Gmail Desk</div>
+                  <a
+                    href={`mailto:${COMPANY_INFO.secondaryEmail}`}
+                    className="text-base font-bold text-white hover:text-red-400 break-all"
+                  >
+                    {COMPANY_INFO.secondaryEmail}
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div
-              style={{
-                background: 'linear-gradient(145deg, rgba(16, 14, 24, 0.88), rgba(9, 8, 14, 0.96))',
-                border: '1px solid rgba(34,197,94,0.3)',
-                borderRadius: '22px',
-                padding: '24px',
-              }}
-            >
-              <div style={{ fontSize: '11px', fontWeight: 800, color: '#4ADE80', letterSpacing: '1.5px', textTransform: 'uppercase', marginBottom: '12px' }}>
-                24/7 WHATSAPP &amp; CALL DESK
+            <div className="htm-card p-6 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                <MessageCircle className="w-4 h-4" />
+                <span>Instant WhatsApp Lines</span>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px' }}>
+              <div className="space-y-2.5 text-sm">
                 <a
                   href={COMPANY_INFO.whatsappUrl}
                   target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    padding: '11px 14px',
-                    borderRadius: '12px',
-                    background: 'rgba(34,197,94,0.12)',
-                    border: '1px solid rgba(34,197,94,0.35)',
-                    color: '#FFFFFF',
-                    fontWeight: 700,
-                  }}
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-white font-semibold hover:bg-emerald-500/20 transition-colors"
                 >
-                  <span>WhatsApp 1: {COMPANY_INFO.formattedPhone}</span>
-                  <span style={{ color: '#4ADE80', fontSize: '12px' }}>Chat →</span>
+                  <span>Primary: {COMPANY_INFO.formattedPhone}</span>
+                  <span className="text-xs text-emerald-400">Chat Now</span>
                 </a>
                 <a
                   href={COMPANY_INFO.whatsappUrl2}
                   target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    padding: '11px 14px',
-                    borderRadius: '12px',
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.1)',
-                    color: '#E5E7EB',
-                    fontWeight: 600,
-                  }}
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-zinc-200 font-medium hover:border-emerald-500/35 transition-colors"
                 >
-                  <span>WhatsApp 2: {COMPANY_INFO.formattedPhone2}</span>
-                  <span style={{ color: '#4ADE80', fontSize: '12px' }}>Chat →</span>
-                </a>
-                <a
-                  href={COMPANY_INFO.instagramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    padding: '11px 14px',
-                    borderRadius: '12px',
-                    background: 'rgba(236,72,153,0.08)',
-                    border: '1px solid rgba(236,72,153,0.3)',
-                    color: '#F9A8D4',
-                    fontWeight: 600,
-                  }}
-                >
-                  <span>Instagram: {COMPANY_INFO.instagramHandle}</span>
-                  <span style={{ fontSize: '12px' }}>Open →</span>
+                  <span>Desk 2: {COMPANY_INFO.formattedPhone2}</span>
+                  <span className="text-xs text-zinc-400">Chat Now</span>
                 </a>
               </div>
             </div>
 
-            <div
-              style={{
-                background: 'linear-gradient(145deg, rgba(16, 14, 24, 0.88), rgba(9, 8, 14, 0.96))',
-                border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: '22px',
-                padding: '22px 24px',
-                fontSize: '13.8px',
-                lineHeight: 1.6,
-                color: '#D1D5DB',
-              }}
-            >
-              <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: '6px' }}>
-                Service Regions &amp; Working Hours
-              </strong>
-              Serving Pakistan (<strong>Karachi, Lahore, Islamabad</strong>) and international businesses across the{' '}
-              <strong>USA, UK, UAE, Saudi Arabia &amp; Europe</strong> — 24/7 automated monitoring &amp; fast consultation scheduling.
+            <div className="htm-card p-6 space-y-3 text-sm">
+              <div className="flex items-center gap-2.5 text-zinc-200 font-semibold">
+                <Instagram className="w-4 h-4 text-pink-400 shrink-0" />
+                <a
+                  href={COMPANY_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-pink-400"
+                >
+                  Instagram: {COMPANY_INFO.instagramHandle}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5 text-zinc-300">
+                <MapPin className="w-4 h-4 text-red-400 shrink-0" />
+                <span>Karachi, Pakistan — serving clients worldwide</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-zinc-300">
+                <Clock className="w-4 h-4 text-zinc-400 shrink-0" />
+                <span>24/7 Automated Desk & Global Monitoring</span>
+              </div>
+              <div className="flex items-center gap-2.5 text-xs text-zinc-400 pt-2 border-t border-white/[0.06]">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Fixed milestone quotes delivered within 24 hours of discovery.</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CONTACT FAQ */}
-      {route.faqs && route.faqs.length > 0 && (
-        <section
-          aria-labelledby="contact-faq-heading"
-          style={{
-            borderTop: '1px solid rgba(239,68,68,0.15)',
-            background: '#07060A',
-            padding: 'clamp(48px, 6vw, 76px) 20px',
-          }}
-        >
-          <div style={{ maxWidth: '940px', margin: '0 auto' }}>
-            <h2
-              id="contact-faq-heading"
-              style={{
-                margin: '0 0 24px',
-                textAlign: 'center',
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                fontWeight: 800,
-                fontSize: 'clamp(22px, 3.6vw, 34px)',
-                color: '#FFFFFF',
-              }}
-            >
-              Questions Before Reaching Out
+      {/* Contact Page FAQs matching Schema */}
+      {route?.faqs && route.faqs.length > 0 && (
+        <section className="py-14 sm:py-16">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-6">
+              Frequently Asked Contact & Onboarding Questions
             </h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div className="space-y-3">
               {route.faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <article
+                  <div
                     key={faq.question}
-                    style={{
-                      background: 'linear-gradient(145deg, rgba(16,14,24,0.88), rgba(9,8,14,0.96))',
-                      border: isOpen ? '1px solid rgba(239,68,68,0.5)' : '1px solid rgba(239,68,68,0.2)',
-                      borderRadius: '18px',
-                      overflow: 'hidden',
-                    }}
+                    className="rounded-xl bg-[#121215] border border-white/[0.08] overflow-hidden"
                   >
-                    <h3 style={{ margin: 0 }}>
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                        style={{
-                          width: '100%',
-                          textAlign: 'left',
-                          padding: '18px 22px',
-                          background: 'transparent',
-                          border: 'none',
-                          color: '#FFFFFF',
-                          fontSize: '16px',
-                          fontWeight: 700,
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: '12px',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        <span>{faq.question}</span>
-                        <span style={{ color: '#EF4444', fontSize: '20px', flexShrink: 0 }}>
-                          {isOpen ? '−' : '+'}
-                        </span>
-                      </button>
-                    </h3>
-                    <div
-                      style={{
-                        display: isOpen ? 'block' : 'none',
-                        padding: '0 22px 18px',
-                        fontSize: '14.5px',
-                        lineHeight: 1.65,
-                        color: '#D1D5DB',
-                      }}
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-white/[0.02] cursor-pointer"
                     >
-                      {faq.answer}
-                    </div>
-                  </article>
+                      <span className="text-sm sm:text-base font-semibold text-white">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-zinc-400 shrink-0 transition-transform ${
+                          isOpen ? 'rotate-180 text-red-400' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-5 pt-1 text-sm text-zinc-400 leading-relaxed border-t border-white/[0.05]">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>

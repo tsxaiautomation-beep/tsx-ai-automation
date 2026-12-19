@@ -1,14 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import SparklingStarsCanvas from './components/SparklingStarsCanvas';
-import { AnnouncementBar, Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { ToolsStrip, NumbersBand, IndustriesBand, HubDiagram } from './components/ToolsStrip';
-import { BeforeAfter, ServicesSection } from './components/ServicesSection';
-import { CaseStudiesAndTestimonials } from './components/CaseStudiesAndTestimonials';
-import { ProcessSection, WhySection, FaqSection } from './components/ProcessSection';
-import { ServiceDetailPage } from './components/ServiceDetailPage';
-import { ContactPage } from './components/ContactPage';
-import { ContactSection, FooterSection } from './components/ContactSection';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import PdfSections from './components/PdfSections';
+import ServiceDetailPage from './components/ServiceDetailPage';
+import ContactPage from './components/ContactPage';
+import ContactSection, { FooterSection } from './components/ContactSection';
 import { ConsultationModal, MobileBottomBar } from './components/ConsultationModal';
 import AiChatWidget from './components/AiChatWidget';
 import { getRouteConfig, normalizePath, buildSchemaGraph, SITE_URL } from './data/seoPages';
@@ -16,11 +12,15 @@ import { getRouteConfig, normalizePath, buildSchemaGraph, SITE_URL } from './dat
 export default function App({ initialPath = '/' }) {
   const [currentPath, setCurrentPath] = useState(() => normalizePath(initialPath));
   const [modalOpen, setModalOpen] = useState(false);
+  const [modalTopic, setModalTopic] = useState('');
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const route = getRouteConfig(currentPath);
 
-  const handleOpenModal = () => setModalOpen(true);
+  const handleOpenModal = (topic) => {
+    setModalTopic(typeof topic === 'string' ? topic : '');
+    setModalOpen(true);
+  };
   const handleCloseModal = () => setModalOpen(false);
 
   const navigate = useCallback((to) => {
@@ -89,20 +89,19 @@ export default function App({ initialPath = '/' }) {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <div style={{
-      width: '100%',
-      minHeight: '100vh',
-      background: '#050508',
-      color: '#FFFFFF',
-      fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-      boxSizing: 'border-box',
-      overflowX: 'clip',
-      paddingBottom: '60px',
-      position: 'relative',
-    }}>
-      {/* Dynamic Sparkling Stars Cosmic Background */}
-      <SparklingStarsCanvas />
-
+    <div
+      className="pb-16 md:pb-0"
+      style={{
+        width: '100%',
+        minHeight: '100vh',
+        background: '#09090B',
+        color: '#FAFAFA',
+        fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+        boxSizing: 'border-box',
+        overflowX: 'clip',
+        position: 'relative',
+      }}
+    >
       {/* STICKY HEADER */}
       <header style={{
         position: 'sticky',
@@ -111,7 +110,6 @@ export default function App({ initialPath = '/' }) {
         width: '100%',
         boxSizing: 'border-box',
       }}>
-        <AnnouncementBar onOpenModal={handleOpenModal} />
         <Navbar onOpenModal={handleOpenModal} onNavigate={navigate} currentPath={route.path} />
       </header>
 
@@ -119,24 +117,15 @@ export default function App({ initialPath = '/' }) {
         {route.id === 'home' ? (
           <>
             <Hero onOpenModal={handleOpenModal} onNavigate={navigate} />
-            <ToolsStrip />
-            <NumbersBand />
-            <IndustriesBand onNavigate={navigate} />
-            <HubDiagram />
-            <BeforeAfter />
-            <ServicesSection onNavigate={navigate} />
-            <CaseStudiesAndTestimonials onOpenModal={handleOpenModal} onNavigate={navigate} />
-            <ProcessSection />
-            <WhySection onNavigate={navigate} />
-            <FaqSection onNavigate={navigate} />
-            <ContactSection onOpenModal={handleOpenModal} />
+            <PdfSections onOpenModal={handleOpenModal} onNavigate={navigate} />
+            <ContactSection onOpenModal={handleOpenModal} onNavigate={navigate} />
           </>
         ) : route.id === 'contact' ? (
           <ContactPage route={route} onNavigate={navigate} />
         ) : (
           <>
             <ServiceDetailPage route={route} onOpenModal={handleOpenModal} onNavigate={navigate} />
-            <ContactSection onOpenModal={handleOpenModal} />
+            <ContactSection onOpenModal={handleOpenModal} onNavigate={navigate} />
           </>
         )}
       </main>
@@ -150,7 +139,7 @@ export default function App({ initialPath = '/' }) {
       <AiChatWidget onOpenModal={handleOpenModal} />
 
       {/* CONSULTATION MODAL */}
-      <ConsultationModal isOpen={modalOpen} onClose={handleCloseModal} />
+      <ConsultationModal isOpen={modalOpen} onClose={handleCloseModal} initialTopic={modalTopic} />
 
       {/* SCROLL TO TOP BUTTON */}
       <button
