@@ -161,6 +161,6 @@ if (fs.existsSync(distDir)) {
 
 app.listen(PORT, () => {
   console.log(`🚀 HTM AI Automation Backend running on http://localhost:${PORT}`);
-  console.log(`📞 Contact: 03363925950 / 03141151571 | 📧 tahir@htmaiautomation.com & htm69404@gmail.com | 🌍 Global Operations`);
+  console.log(`📞 Contact: +92 336 3925950 | 📧 tahir@htmaiautomation.com & htm69404@gmail.com | 🌍 Global Operations`);
 });
 

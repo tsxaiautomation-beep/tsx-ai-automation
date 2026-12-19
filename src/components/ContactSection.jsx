@@ -107,7 +107,7 @@ export default function ContactSection({ onOpenModal, onNavigate }) {
               <div className="flex items-center gap-3">
                 <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>
-                  WhatsApp: {COMPANY_INFO.formattedPhone} • {COMPANY_INFO.formattedPhone2}
+                  WhatsApp: {COMPANY_INFO.formattedPhone}
                 </span>
               </div>
               <div className="flex items-center gap-3">
@@ -315,14 +315,6 @@ export default function ContactSection({ onOpenModal, onNavigate }) {
                 className="text-white font-semibold hover:text-emerald-400 block"
               >
                 {COMPANY_INFO.formattedPhone}
-              </a>
-              <a
-                href={COMPANY_INFO.whatsappUrl2}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-zinc-400 text-xs hover:text-emerald-400 block mt-0.5"
-              >
-                {COMPANY_INFO.formattedPhone2}
               </a>
             </div>
 

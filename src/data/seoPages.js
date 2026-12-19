@@ -624,7 +624,7 @@ export const SEO_ROUTES = [
       {
         question: 'Which email and WhatsApp numbers are best for urgent business inquiries?',
         answer:
-          'Email our official business inbox tahir@htmaiautomation.com or support Gmail htm69404@gmail.com, or message WhatsApp directly on +92 336 3925950 (primary) or +92 314 1151571 (secondary priority desk).',
+          'Email our official business inbox tahir@htmaiautomation.com or support Gmail htm69404@gmail.com, or message WhatsApp directly on +92 336 3925950.',
       },
       {
         question: 'Do you work with international clients outside Pakistan?',
@@ -672,7 +672,7 @@ export function buildSchemaGraph(pathname = '/') {
         height: 630,
       },
       description: COMPANY_INFO.description,
-      telephone: ['+923363925950', '+923141151571'],
+      telephone: '+923363925950',
       email: COMPANY_INFO.email,
       priceRange: '$$',
       areaServed: [
@@ -703,7 +703,7 @@ export function buildSchemaGraph(pathname = '/') {
         },
         {
           '@type': 'ContactPoint',
-          telephone: '+923141151571',
+          telephone: '+923363925950',
           contactType: 'customer support',
           email: COMPANY_INFO.secondaryEmail,
           availableLanguage: ['English', 'Urdu'],
@@ -728,7 +728,6 @@ export function buildSchemaGraph(pathname = '/') {
       sameAs: [
         'https://www.instagram.com/htmautomation/',
         'https://wa.me/923363925950',
-        'https://wa.me/923141151571',
       ],
       knowsAbout: [
         'AI Automation',

@@ -333,7 +333,7 @@ export default function ContactPage({ route, onNavigate }) {
             <div className="htm-card p-6 space-y-4">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
                 <MessageCircle className="w-4 h-4" />
-                <span>Instant WhatsApp Lines</span>
+                <span>Instant WhatsApp Line</span>
               </div>
               <div className="space-y-2.5 text-sm">
                 <a
@@ -342,17 +342,8 @@ export default function ContactPage({ route, onNavigate }) {
                   rel="noopener noreferrer"
                   className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-white font-semibold hover:bg-emerald-500/20 transition-colors"
                 >
-                  <span>Primary: {COMPANY_INFO.formattedPhone}</span>
+                  <span>WhatsApp: {COMPANY_INFO.formattedPhone}</span>
                   <span className="text-xs text-emerald-400">Chat Now</span>
-                </a>
-                <a
-                  href={COMPANY_INFO.whatsappUrl2}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-zinc-200 font-medium hover:border-emerald-500/35 transition-colors"
-                >
-                  <span>Desk 2: {COMPANY_INFO.formattedPhone2}</span>
-                  <span className="text-xs text-zinc-400">Chat Now</span>
                 </a>
               </div>
             </div>

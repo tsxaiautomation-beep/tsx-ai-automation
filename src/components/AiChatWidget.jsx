@@ -18,7 +18,7 @@ function generateReply(query) {
     return 'We work with fixed milestones across three tiers: Starter (single-channel website or WhatsApp AI bot), Growth (Recommended — full WhatsApp Cloud API agent + CRM pipeline + automated booking), and Custom (AI voice receptionists, e-commerce stores & ERP/n8n systems). Book a free 30-min call for an exact quote!';
   }
   if (q.includes('email') || q.includes('contact') || q.includes('insta') || q.includes('phone') || q.includes('whatsapp')) {
-    return `Reach our global desk anytime: Official Email: ${COMPANY_INFO.email} | Gmail: ${COMPANY_INFO.secondaryEmail} | WhatsApp: ${COMPANY_INFO.formattedPhone} & ${COMPANY_INFO.formattedPhone2} | Instagram: ${COMPANY_INFO.instagramHandle}.`;
+    return `Reach our global desk anytime: Official Email: ${COMPANY_INFO.email} | Gmail: ${COMPANY_INFO.secondaryEmail} | WhatsApp: ${COMPANY_INFO.formattedPhone} | Instagram: ${COMPANY_INFO.instagramHandle}.`;
   }
   if (q.includes('voice') || q.includes('call') || q.includes('receptionist')) {
     return 'Our 24/7 AI Voice Agents handle inbound support calls and outbound appointment confirmations automatically with human-like pacing, qualifying leads directly into your CRM.';

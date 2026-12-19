@@ -12,15 +12,8 @@ export const COMPANY_INFO = {
   bannerUrl: "/htm-banner.jpg",
   phone: "03363925950",
   formattedPhone: "+92 336 3925950",
-  phone2: "03141151571",
-  formattedPhone2: "+92 314 1151571",
-  secondaryPhone: "03141151571",
-  formattedSecondaryPhone: "+92 314 1151571",
-  bothPhones: "+92 336 3925950 | +92 314 1151571 (Global Desk)",
   whatsappUrl:
     "https://wa.me/923363925950?text=Hi%20HTM%20AI%20Automation!%20I%20want%20to%20automate%20my%20business%20workflows.",
-  whatsappUrl2:
-    "https://wa.me/923141151571?text=Hi%20HTM%20AI%20Automation!%20I%20want%20to%20automate%20my%20business%20workflows.",
   instagramUrl: "https://www.instagram.com/htmautomation/",
   instagramHandle: "@htmautomation",
   email: "tahir@htmaiautomation.com",
@@ -360,6 +353,6 @@ export const FAQS = [
   {
     question: "Where does HTM AI Automation operate and how quickly can we launch?",
     answer:
-      "HTM AI Automation is an international AI automation agency and custom AI software development company serving clients worldwide—across the USA, UK, UAE, Saudi Arabia, Europe, and Pakistan (including AI bot & chatbot development in Karachi, Lahore, and Islamabad). Standard chatbots launch in 3–7 days and full business automation suites go live within 7–14 days. Reach our AI developers at tahir@htmaiautomation.com, htm69404@gmail.com, or WhatsApp +92 336 3925950 / +92 314 1151571.",
+      "HTM AI Automation is an international AI automation agency and custom AI software development company serving clients worldwide—across the USA, UK, UAE, Saudi Arabia, Europe, and Pakistan (including AI bot & chatbot development in Karachi, Lahore, and Islamabad). Standard chatbots launch in 3–7 days and full business automation suites go live within 7–14 days. Reach our AI developers at tahir@htmaiautomation.com, htm69404@gmail.com, or WhatsApp +92 336 3925950.",
   },
 ];
