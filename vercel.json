@@ -4,17 +4,6 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.htmaiautomation.com"
-        }
-      ],
-      "destination": "https://htmaiautomation.com/:path*",
-      "statusCode": 301
-    },
-    {
       "source": "/index.html",
       "destination": "/",
       "statusCode": 301
